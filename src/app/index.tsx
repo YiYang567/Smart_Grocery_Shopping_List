@@ -1,9 +1,83 @@
-import { Text, View, StyleSheet } from "react-native";
+import { useState } from "react";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 
-export default function Index() {
+import ShoppingItem from "../components/ShoppingItem";
+
+// 1. (Mock Data)
+const MOCK_DATA = [
+  {
+    id: "1",
+    name: "Semi-skimmed milk",
+    quantity: 2,
+    category: "dairy",
+    estimatedPrice: 5.99,
+    isPurchased: false,
+  },
+  {
+    id: "2",
+    name: "wheat toast",
+    quantity: 1,
+    category: "Baking",
+    estimatedPrice: 3.49,
+    isPurchased: true,
+  },
+  {
+    id: "3",
+    name: "salmon",
+    quantity: 1,
+    category: "seafood",
+    estimatedPrice: 12.5,
+    isPurchased: false,
+  },
+  {
+    id: "4",
+    name: "apple",
+    quantity: 6,
+    category: "fruit",
+    estimatedPrice: 4.2,
+    isPurchased: false,
+  },
+];
+
+export default function TestListScreen() {
+  // 2. 使用 useState 管理假数据状态，
+  const [items, setItems] = useState(MOCK_DATA);
+
+  // 3. 模拟“切换购买状态”的核心逻辑
+  const handleTogglePurchase = (id: string) => {
+    setItems((prevItems) =>
+      prevItems.map((item) =>
+        item.id === id ? { ...item, isPurchased: !item.isPurchased } : item,
+      ),
+    );
+  };
+
+  // 模拟点击卡片
+  const handlePress = (id: string) => {
+    console.log("Preparing to navigate to the edit page, product ID:", id);
+  };
+
   return (
     <View style={styles.container}>
-      <Text>Smart Grocery Shopping List</Text>
+      <Text style={styles.header}>Checklist Preview</Text>
+
+      <FlatList
+        data={items}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <ShoppingItem
+            id={item.id}
+            name={item.name}
+            quantity={item.quantity}
+            category={item.category}
+            estimatedPrice={item.estimatedPrice}
+            isPurchased={item.isPurchased}
+            onTogglePurchase={handleTogglePurchase}
+            onPress={handlePress}
+          />
+        )}
+        contentContainerStyle={styles.listContent}
+      />
     </View>
   );
 }
@@ -11,7 +85,17 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: "#F8FAFC",
+  },
+  header: {
+    fontSize: 24,
+    fontWeight: "700",
+    color: "#0F172A",
+    paddingHorizontal: 16,
+    paddingTop: 60,
+    paddingBottom: 20,
+  },
+  listContent: {
+    paddingBottom: 40,
   },
 });
