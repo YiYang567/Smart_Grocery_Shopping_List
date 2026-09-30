@@ -1,5 +1,3 @@
-// src/context/ThemeContext.tsx
-
 import {
     createContext,
     ReactNode,
@@ -11,7 +9,7 @@ import {
     darkTheme,
     lightTheme,
     Theme,
-} from "../constants/Theme";
+} from "../constants/theme";
 
 type ThemeContextType = {
   theme: Theme;

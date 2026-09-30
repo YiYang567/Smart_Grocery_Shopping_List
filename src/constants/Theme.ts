@@ -1,5 +1,3 @@
-// src/constants/Theme.ts
-
 export const lightColors = {
   background: "#FFFFFF",
   surface: "#F5F5F5",
