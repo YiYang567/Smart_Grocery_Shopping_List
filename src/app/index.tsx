@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 
+import { ThemeProvider } from "@/context/themeContext";
 import ShoppingItem from "../components/ShoppingItem";
 
-// 1. (Mock Data)
+//  (Mock Data)
 const MOCK_DATA = [
   {
     id: "1",
@@ -40,10 +41,8 @@ const MOCK_DATA = [
 ];
 
 export default function TestListScreen() {
-  // 2. 使用 useState 管理假数据状态，
   const [items, setItems] = useState(MOCK_DATA);
 
-  // 3. 模拟“切换购买状态”的核心逻辑
   const handleTogglePurchase = (id: string) => {
     setItems((prevItems) =>
       prevItems.map((item) =>
@@ -52,33 +51,36 @@ export default function TestListScreen() {
     );
   };
 
-  // 模拟点击卡片
   const handlePress = (id: string) => {
     console.log("Preparing to navigate to the edit page, product ID:", id);
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.header}>Checklist Preview</Text>
+    <ThemeProvider>
+      <View style={styles.container}>
+        <View style={styles.headerContainer}>
+          <Text style={styles.header}>Checklist Preview</Text>
+        </View>
 
-      <FlatList
-        data={items}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <ShoppingItem
-            id={item.id}
-            name={item.name}
-            quantity={item.quantity}
-            category={item.category}
-            estimatedPrice={item.estimatedPrice}
-            isPurchased={item.isPurchased}
-            onTogglePurchase={handleTogglePurchase}
-            onPress={handlePress}
-          />
-        )}
-        contentContainerStyle={styles.listContent}
-      />
-    </View>
+        <FlatList
+          data={items}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => (
+            <ShoppingItem
+              id={item.id}
+              name={item.name}
+              quantity={item.quantity}
+              category={item.category}
+              estimatedPrice={item.estimatedPrice}
+              isPurchased={item.isPurchased}
+              onTogglePurchase={handleTogglePurchase}
+              onPress={handlePress}
+            />
+          )}
+          contentContainerStyle={styles.listContent}
+        />
+      </View>
+    </ThemeProvider>
   );
 }
 
@@ -87,13 +89,18 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#F8FAFC",
   },
-  header: {
-    fontSize: 24,
-    fontWeight: "700",
-    color: "#0F172A",
+  headerContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 16,
     paddingTop: 60,
     paddingBottom: 20,
+  },
+  header: {
+    fontSize: 24,
+    fontWeight: "700",
+    color: "#222222",
   },
   listContent: {
     paddingBottom: 40,

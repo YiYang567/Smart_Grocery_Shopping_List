@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-// 将 COLORS 从 theme.ts 中引入
-// import { COLORS } from '../constants/theme';
 
+import { lightTheme } from "../constants/Theme";
 export interface ShoppingItemProps {
   id: string;
   name: string;
@@ -58,7 +57,7 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: lightTheme.colors.card,
     padding: 16,
     marginVertical: 6,
     marginHorizontal: 16,
@@ -70,7 +69,7 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   cardPurchased: {
-    backgroundColor: "#F8FAFC",
+    backgroundColor: lightTheme.colors.card,
     opacity: 0.7,
   },
   checkbox: {
@@ -78,17 +77,17 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: "#CBD5E1",
+    borderColor: lightTheme.colors.card,
     alignItems: "center",
     justifyContent: "center",
     marginRight: 12,
   },
   checkboxPurchased: {
-    backgroundColor: "#16A34A",
-    borderColor: "#16A34A",
+    backgroundColor: lightTheme.colors.card,
+    borderColor: lightTheme.colors.card,
   },
   checkmark: {
-    color: "#FFFFFF",
+    color: lightTheme.colors.card,
     fontSize: 14,
     fontWeight: "bold",
   },
@@ -96,22 +95,22 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   name: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#0F172A",
+    fontSize: lightTheme.fontSizes.medium,
+    fontWeight: lightTheme.fontWeights.bold,
+    color: lightTheme.colors.text,
     marginBottom: 4,
   },
   subtext: {
-    fontSize: 13,
-    color: "#64748B",
+    fontSize: lightTheme.fontSizes.small,
+    color: lightTheme.colors.secondaryText,
   },
   price: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#0F172A",
+    fontSize: lightTheme.fontSizes.medium,
+    fontWeight: lightTheme.fontWeights.bold,
+    color: lightTheme.colors.text,
   },
   textPurchased: {
     textDecorationLine: "line-through",
-    color: "#94A3B8",
+    color: lightTheme.colors.secondaryText,
   },
 });

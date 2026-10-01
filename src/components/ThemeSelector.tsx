@@ -1,18 +1,9 @@
-import {
-    StyleSheet,
-    Switch,
-    Text,
-    View,
-} from "react-native";
+import { StyleSheet, Switch, Text, View } from "react-native";
 
 import { useTheme } from "../context/themeContext";
 
 export default function ThemeSelector() {
-  const {
-    theme,
-    isDarkMode,
-    toggleTheme,
-  } = useTheme();
+  const { theme, isDarkMode, toggleTheme } = useTheme();
 
   return (
     <View

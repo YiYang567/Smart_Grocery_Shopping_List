@@ -1,15 +1,6 @@
-import {
-    createContext,
-    ReactNode,
-    useContext,
-    useState,
-} from "react";
+import { createContext, ReactNode, useContext, useState } from "react";
 
-import {
-    darkTheme,
-    lightTheme,
-    Theme,
-} from "../constants/theme";
+import { darkTheme, lightTheme, Theme } from "../constants/Theme";
 
 type ThemeContextType = {
   theme: Theme;
@@ -17,17 +8,13 @@ type ThemeContextType = {
   toggleTheme: () => void;
 };
 
-const ThemeContext = createContext<ThemeContextType | undefined>(
-  undefined
-);
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 type ThemeProviderProps = {
   children: ReactNode;
 };
 
-export function ThemeProvider({
-  children,
-}: ThemeProviderProps) {
+export function ThemeProvider({ children }: ThemeProviderProps) {
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   const toggleTheme = () => {
@@ -53,9 +40,7 @@ export function useTheme() {
   const context = useContext(ThemeContext);
 
   if (!context) {
-    throw new Error(
-      "useTheme must be used inside ThemeProvider"
-    );
+    throw new Error("useTheme must be used inside ThemeProvider");
   }
 
   return context;
