@@ -1,10 +1,11 @@
 import { StyleSheet, Text, View } from "react-native";
-
 import ShoppingListCard from "../../components/ShoppingListCard";
 import { useTheme } from "../../context/themeContext";
 
 export default function Lists() {
   const { colors } = useTheme();
+
+  
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>

@@ -1,9 +1,4 @@
-import {
-    StyleSheet,
-    Switch,
-    Text,
-    View,
-} from "react-native";
+import { StyleSheet, Switch, Text, View } from "react-native";
 
 import { useTheme } from "../context/themeContext";
 
