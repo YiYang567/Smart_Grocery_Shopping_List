@@ -3,15 +3,15 @@ import { StyleSheet, Switch, Text, View } from "react-native";
 import { useTheme } from "../context/themeContext";
 
 export default function ThemeSelector() {
-  const { theme, isDarkMode, toggleTheme } = useTheme();
+  const { scheme, colors, toggleTheme } = useTheme();
 
   return (
     <View
       style={[
         styles.container,
         {
-          backgroundColor: theme.colors.card,
-          borderColor: theme.colors.border,
+          backgroundColor: colors.card,
+          borderColor: colors.border,
         },
       ]}
     >
@@ -20,8 +20,7 @@ export default function ThemeSelector() {
           style={[
             styles.title,
             {
-              color: theme.colors.text,
-              fontSize: theme.fontSizes.medium,
+              color: colors.text,
             },
           ]}
         >
@@ -32,23 +31,22 @@ export default function ThemeSelector() {
           style={[
             styles.subtitle,
             {
-              color: theme.colors.secondaryText,
-              fontSize: theme.fontSizes.small,
+              color: colors.mutedText,
             },
           ]}
         >
-          {isDarkMode ? "Dark theme" : "Light theme"}
+          {scheme === "dark" ? "Dark theme" : "Light theme"}
         </Text>
       </View>
 
       <Switch
-        value={isDarkMode}
+        value={scheme === "dark"}
         onValueChange={toggleTheme}
         trackColor={{
-          false: theme.colors.border,
-          true: theme.colors.primary,
+          false: colors.border,
+          true: colors.primary,
         }}
-        thumbColor={theme.colors.card}
+        thumbColor={colors.card}
       />
     </View>
   );
