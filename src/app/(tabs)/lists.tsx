@@ -5,12 +5,19 @@ import { useTheme } from "../context/themeContext";
 export default function Lists() {
   const { colors } = useTheme();
 
+  const { colors } = useTheme();
+
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <Text style={[styles.title, { color: colors.text }]}>
         My Shopping Lists
       </Text>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <Text style={[styles.title, { color: colors.text }]}>
+        My Shopping Lists
+      </Text>
 
+      <Text style={[styles.subtitle, { color: colors.mutedText }]}>
       <Text style={[styles.subtitle, { color: colors.mutedText }]}>
         Create and manage your shopping lists.
       </Text>
