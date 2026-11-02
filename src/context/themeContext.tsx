@@ -1,62 +1,41 @@
-import {
-    createContext,
-    ReactNode,
-    useContext,
-    useState,
-} from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
+import { useColorScheme } from "react-native";
 
-import {
-    darkTheme,
-    lightTheme,
-    Theme,
-} from "../constants/theme";
+import { Colors, type ThemeColors } from "../constants/colors";
+
+type Scheme = "light" | "dark";
 
 type ThemeContextType = {
-  theme: Theme;
-  isDarkMode: boolean;
+  scheme: Scheme;
+  colors: ThemeColors;
   toggleTheme: () => void;
 };
 
-const ThemeContext = createContext<ThemeContextType | undefined>(
-  undefined
+const ThemeContext = createContext<ThemeContextType | null>(null)
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+const systemScheme = useColorScheme();
+const [scheme,setScheme] = useState<Scheme>(
+  systemScheme === "dark" ? "dark" : "light",
 );
 
-type ThemeProviderProps = {
-  children: ReactNode;
-};
+const toggleTheme = () => 
+  setScheme((current) => (current === "dark" ? "light" : "dark"));
 
-export function ThemeProvider({
-  children,
-}: ThemeProviderProps) {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  const toggleTheme = () => {
-    setIsDarkMode((previous) => !previous);
-  };
-
-  const theme = isDarkMode ? darkTheme : lightTheme;
-
-  return (
-    <ThemeContext.Provider
-      value={{
-        theme,
-        isDarkMode,
-        toggleTheme,
-      }}
+return (
+  <ThemeContext.Provider
+    value={{ scheme, colors: Colors[scheme], toggleTheme }}
     >
       {children}
     </ThemeContext.Provider>
-  );
+);
 }
 
-export function useTheme() {
+export function useTheme(){
   const context = useContext(ThemeContext);
-
   if (!context) {
-    throw new Error(
-      "useTheme must be used inside ThemeProvider"
-    );
-  }
-
+    throw new Error("useTheme must be used within a ThemeProvider");
+  } 
   return context;
 }
+

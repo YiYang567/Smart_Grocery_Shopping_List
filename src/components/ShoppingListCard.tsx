@@ -1,5 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 
+import { useTheme } from "../context/themeContext";
+
 type ShoppingListCardProps = {
   title: string;
   itemCount: number;
@@ -9,10 +11,19 @@ export default function ShoppingListCard({
   title,
   itemCount,
 }: ShoppingListCardProps) {
+  const { colors } = useTheme();
+
   return (
-    <View style={styles.card}>
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.itemCount}>{itemCount} items</Text>
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: colors.card, borderColor: colors.border },
+      ]}
+    >
+      <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
+      <Text style={[styles.itemCount, { color: colors.mutedText }]}>
+        {itemCount} items
+      </Text>
     </View>
   );
 }
