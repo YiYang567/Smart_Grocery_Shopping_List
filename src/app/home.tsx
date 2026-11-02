@@ -1,15 +1,21 @@
 import { StyleSheet, Text, View } from "react-native";
 
-export default function Home() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Smart Grocery Shopping List</Text>
+import { useTheme } from "../../context/themeContext";
 
-      <Text style={styles.welcome}>
+export default function Home() {
+  const { colors } = useTheme();
+
+  return (
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <Text style={[styles.title, { color: colors.text }]}>
+        Smart Grocery Shopping List
+      </Text>
+
+      <Text style={[styles.welcome, { color: colors.text }]}>
         Welcome to your smart grocery shopping list!
       </Text>
 
-      <Text style={styles.description}>
+      <Text style={[styles.description, { color: colors.mutedText }]}>
         Create and manage your shopping lists easily.
       </Text>
     </View>
