@@ -4,6 +4,7 @@ import { useTheme } from "../../context/themeContext";
 
 export default function Home() {
   const { colors } = useTheme();
+  const { t } = useTranslation();
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -20,6 +21,10 @@ export default function Home() {
       </Text>
     </View>
   );
+}
+
+function useTranslation(): { t: (key: string) => string } {
+  return { t: (key) => key };
 }
 
 const styles = StyleSheet.create({
@@ -48,3 +53,5 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
 });
+
+

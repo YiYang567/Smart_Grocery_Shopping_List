@@ -1,6 +1,7 @@
 import { Tabs } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { Pressable } from "react-native";
+import { Pressable, View } from "react-native";
+import  LanguageSelector from "../../components/LanguageSelector";
 
 import { Icon } from "../../components/icon";
 import { useTheme } from "../../context/themeContext";
@@ -36,7 +37,12 @@ export default function TabLayout() {
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.text,
           headerTitleStyle: { color: colors.text },
-          headerRight: () => <ThemeToggle />,
+          headerRight: () => (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              <LanguageSelector />
+              <ThemeToggle />
+            </View>
+          ),
           tabBarStyle: {
             backgroundColor: colors.card,
             borderTopColor: colors.border,

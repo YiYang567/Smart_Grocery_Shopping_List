@@ -1,5 +1,7 @@
 import { Stack } from "expo-router";
 
+
+import "../../i18next/i18next";
 import { ThemeProvider } from "../context/themeContext";
 
 export default function RootLayout() {
