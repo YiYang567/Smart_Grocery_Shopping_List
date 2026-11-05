@@ -1,12 +1,19 @@
 import { StyleSheet, Text, View } from "react-native";
-import ShoppingListCard from "../components/ShoppingListCard";
+import ShoppingListCard from "../../components/ShoppingListCard";
+import { useTheme } from "../../context/themeContext";
 
 export default function Lists() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>My Shopping Lists</Text>
+  const { colors } = useTheme();
 
-      <Text style={styles.subtitle}>
+  
+
+  return (
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <Text style={[styles.title, { color: colors.text }]}>
+        My Shopping Lists
+      </Text>
+
+      <Text style={[styles.subtitle, { color: colors.mutedText }]}>
         Create and manage your shopping lists.
       </Text>
 
