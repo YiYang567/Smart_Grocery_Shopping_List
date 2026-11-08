@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import ShoppingListCard from "../../components/ShoppingListCard";
 import { useTheme } from "../../context/themeContext";
@@ -5,7 +6,12 @@ import { useTheme } from "../../context/themeContext";
 export default function Lists() {
   const { colors } = useTheme();
 
-  
+  const openList = (id: string) => {
+    router.push({
+      pathname: "/list/[id]",
+      params: { id },
+    });
+  };
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -17,9 +23,17 @@ export default function Lists() {
         Create and manage your shopping lists.
       </Text>
 
-      <ShoppingListCard title="Weekly Groceries" itemCount={5} />
+      <ShoppingListCard
+        title="Weekly Groceries"
+        itemCount={5}
+        onPress={() => openList("weekly")}
+      />
 
-      <ShoppingListCard title="Weekend Shopping" itemCount={3} />
+      <ShoppingListCard
+        title="Weekend Shopping"
+        itemCount={3}
+        onPress={() => openList("we")}
+      />
     </View>
   );
 }
