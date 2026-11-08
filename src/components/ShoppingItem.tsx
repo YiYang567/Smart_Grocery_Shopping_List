@@ -1,4 +1,3 @@
-
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { useTheme } from "../context/themeContext";
@@ -25,114 +24,130 @@ export default function ShoppingItem({
   onPress,
 }: ShoppingItemProps) {
   const { colors } = useTheme();
-  const styles = createStyles(colors);
 
   return (
-    <Pressable
-      style={[styles.card, isPurchased && styles.cardPurchased]}
-      onPress={() => onPress(id)}
+    <View
+      style={[
+        styles.card,
+        {
+          backgroundColor: colors.card,
+          borderColor: colors.border,
+        },
+        isPurchased && styles.cardPurchased,
+      ]}
     >
+      {/* Purchase checkbox */}
       <Pressable
-        style={[styles.checkbox, isPurchased && styles.checkboxPurchased]}
-        onPress={(event) => {
-          event.stopPropagation();
-          onTogglePurchase(id);
-        }}
         accessibilityRole="checkbox"
+        accessibilityLabel={`Mark ${name} as purchased`}
         accessibilityState={{ checked: isPurchased }}
-        accessibilityLabel={`Mark ${name} as ${
-          isPurchased ? "not purchased" : "purchased"
-        }`}
+        hitSlop={8}
+        onPress={() => onTogglePurchase(id)}
+        style={[
+          styles.checkbox,
+          {
+            borderColor: colors.primary,
+            backgroundColor: isPurchased ? colors.primary : colors.card,
+          },
+        ]}
       >
-        {isPurchased && <Text style={styles.checkmark}>✓</Text>}
+        {isPurchased && (
+          <Text style={[styles.checkmark, { color: colors.onPrimary }]}>✓</Text>
+        )}
       </Pressable>
 
-      <View style={styles.infoContainer}>
-        <Text style={[styles.name, isPurchased && styles.textPurchased]}>
-          {name}
-        </Text>
+      {/* Tap product information to edit */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Edit ${name}`}
+        onPress={() => onPress(id)}
+        style={styles.details}
+      >
+        <View style={styles.infoContainer}>
+          <Text
+            style={[
+              styles.name,
+              { color: isPurchased ? colors.mutedText : colors.text },
+              isPurchased && styles.textPurchased,
+            ]}
+          >
+            {name}
+          </Text>
 
-        <Text style={styles.subtext}>
-          Category: {category} | Quantity: {quantity}
-        </Text>
-      </View>
+          <Text style={[styles.subtext, { color: colors.mutedText }]}>
+            Category: {category} | Quantity: {quantity}
+          </Text>
+        </View>
 
-      <Text style={[styles.price, isPurchased && styles.textPurchased]}>
-        €{estimatedPrice.toFixed(2)}
-      </Text>
-    </Pressable>
+        <Text
+          style={[
+            styles.price,
+            { color: isPurchased ? colors.mutedText : colors.text },
+            isPurchased && styles.textPurchased,
+          ]}
+        >
+          €{estimatedPrice.toFixed(2)}
+        </Text>
+      </Pressable>
+    </View>
   );
 }
 
-const createStyles = (colors: ReturnType<typeof useTheme>["colors"]) =>
-  StyleSheet.create({
-    card: {
-      flexDirection: "row",
-      alignItems: "center",
-      backgroundColor: colors.card,
-      padding: 16,
-      marginVertical: 6,
-      marginHorizontal: 16,
-      borderRadius: 12,
-      borderWidth: 1,
-      borderColor: colors.border,
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.05,
-      shadowRadius: 3,
-      elevation: 2,
-    },
-
-    cardPurchased: {
-      opacity: 0.7,
-    },
-
-    checkbox: {
-      width: 24,
-      height: 24,
-      borderRadius: 12,
-      borderWidth: 2,
-      borderColor: colors.mutedText,
-      alignItems: "center",
-      justifyContent: "center",
-      marginRight: 12,
-    },
-
-    checkboxPurchased: {
-      backgroundColor: colors.primary,
-      borderColor: colors.primary,
-    },
-
-    checkmark: {
-      color: colors.onPrimary,
-      fontSize: 14,
-      fontWeight: "bold",
-    },
-
-    infoContainer: {
-      flex: 1,
-    },
-
-    name: {
-      fontSize: 16,
-      fontWeight: "bold",
-      color: colors.text,
-      marginBottom: 4,
-    },
-
-    subtext: {
-      fontSize: 13,
-      color: colors.mutedText,
-    },
-
-    price: {
-      fontSize: 16,
-      fontWeight: "bold",
-      color: colors.text,
-    },
-
-    textPurchased: {
-      textDecorationLine: "line-through",
-      color: colors.mutedText,
-    },
-  });
+const styles = StyleSheet.create({
+  card: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 16,
+    marginVertical: 6,
+    marginHorizontal: 16,
+    borderRadius: 12,
+    borderWidth: 1,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 2,
+  },
+  cardPurchased: {
+    opacity: 0.7,
+  },
+  checkbox: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 2,
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 12,
+  },
+  checkmark: {
+    fontSize: 14,
+    fontWeight: "bold",
+  },
+  details: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingVertical: 4,
+  },
+  infoContainer: {
+    flex: 1,
+  },
+  name: {
+    fontSize: 16,
+    fontWeight: "bold",
+    marginBottom: 4,
+  },
+  subtext: {
+    fontSize: 12,
+  },
+  price: {
+    fontSize: 16,
+    fontWeight: "bold",
+    flexShrink: 0,
+  },
+  textPurchased: {
+    textDecorationLine: "line-through",
+  },
+});
