@@ -46,11 +46,27 @@ export default function TabLayout() {
           tabBarInactiveTintColor: colors.mutedText,
         }}
       >
-        <Tabs.Screen name="index" options={{ href: null }} />
-        <Tabs.Screen name="home" options={{ title: "Home" }} />
-        <Tabs.Screen name="lists" options={{ title: "List" }} />
-        <Tabs.Screen name="profile" options={{ title: "Profile" }} />
-      </Tabs>
+      <Tabs.Screen
+      name="list/create"
+      options={{
+      href: null,
+      headerShown: false,
+    }}
+  />
+
+    <Tabs.Screen
+    name="list/[id]"
+    options={{
+    href: null,
+    headerShown: false,
+  }}
+/>
+
+    <Tabs.Screen name="index" options={{ href: null }} />
+    <Tabs.Screen name="home" options={{ title: "Home" }} />
+    <Tabs.Screen name="lists" options={{ title: "List" }} />
+    <Tabs.Screen name="profile" options={{ title: "Profile" }} />
+  </Tabs>
     </>
   );
 }
