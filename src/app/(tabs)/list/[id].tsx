@@ -4,6 +4,7 @@ import { useLocalSearchParams } from "expo-router";
 
 import ListHeader from "../../../components/ListHeader";
 import { useTheme } from "../../../context/themeContext";
+import EmptyState from "../../../components/EmptyState";
 
 export default function ListDetails() {
   const { id, title, itemCount } = useLocalSearchParams<{
@@ -38,9 +39,10 @@ export default function ListDetails() {
           },
         ]}
       >
-        <Text style={[styles.message, { color: colors.mutedText }]}>
-          No items in this shopping list yet.
-        </Text>
+        <EmptyState
+        title="No items yet"
+        message="Add items to your shopping list to get started."
+        />
       </View>
     </View>
   );
