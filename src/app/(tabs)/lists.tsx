@@ -1,25 +1,32 @@
 import { StyleSheet, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
+
 import ShoppingListCard from "../../components/ShoppingListCard";
 import { useTheme } from "../../context/themeContext";
 
 export default function Lists() {
+  const { t } = useTranslation();
   const { colors } = useTheme();
-
-  
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <Text style={[styles.title, { color: colors.text }]}>
-        My Shopping Lists
+        {t("listsScreen.title")}
       </Text>
 
       <Text style={[styles.subtitle, { color: colors.mutedText }]}>
-        Create and manage your shopping lists.
+        {t("listsScreen.subtitle")}
       </Text>
 
-      <ShoppingListCard title="Weekly Groceries" itemCount={5} />
+      <ShoppingListCard
+        title={t("listsScreen.weeklyGroceries")}
+        itemCount={5}
+      />
 
-      <ShoppingListCard title="Weekend Shopping" itemCount={3} />
+      <ShoppingListCard
+        title={t("listsScreen.weekendShopping")}
+        itemCount={3}
+      />
     </View>
   );
 }

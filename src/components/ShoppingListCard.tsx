@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 import { useTheme } from "../context/themeContext";
 
@@ -11,6 +12,7 @@ export default function ShoppingListCard({
   title,
   itemCount,
 }: ShoppingListCardProps) {
+  const { t } = useTranslation();
   const { colors } = useTheme();
 
   return (
@@ -22,7 +24,7 @@ export default function ShoppingListCard({
     >
       <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
       <Text style={[styles.itemCount, { color: colors.mutedText }]}>
-        {itemCount} items
+        {t("shopping.item", { count: itemCount })}
       </Text>
     </View>
   );

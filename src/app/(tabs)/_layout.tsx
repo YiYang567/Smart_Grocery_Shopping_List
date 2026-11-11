@@ -1,8 +1,9 @@
 import { Tabs } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
-import  LanguageSelector from "../../components/LanguageSelector";
 
+import LanguageSelector from "../../components/LanguageSelector";
 import { Icon } from "../../components/icon";
 import { useTheme } from "../../context/themeContext";
 
@@ -27,6 +28,7 @@ function ThemeToggle() {
 }
 
 export default function TabLayout() {
+  const { t } = useTranslation();
   const { scheme, colors } = useTheme();
 
   return (
@@ -51,9 +53,10 @@ export default function TabLayout() {
           tabBarInactiveTintColor: colors.mutedText,
         }}
       >
-        <Tabs.Screen name="index" options={{ title: "Home" }} />
-        <Tabs.Screen name="lists" options={{ title: "List" }} />
-        <Tabs.Screen name="profile" options={{ title: "Profile" }} />
+        <Tabs.Screen name="index" options={{ title: t("navigation.home") }} />
+        <Tabs.Screen name="lists" options={{ title: t("navigation.lists") }} />
+        <Tabs.Screen name="favourites" options={{ title: t("navigation.favourites") }} />
+        <Tabs.Screen name="profile" options={{ title: t("navigation.profile") }} />
       </Tabs>
     </>
   );

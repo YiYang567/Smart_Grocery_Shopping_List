@@ -1,22 +1,24 @@
 import { StyleSheet, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 import { useTheme } from "../../context/themeContext";
 
 export default function Home() {
+  const { t } = useTranslation();
   const { colors } = useTheme();
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <Text style={[styles.title, { color: colors.text }]}>
-        Smart Grocery Shopping List
+        {t("home.title")}
       </Text>
 
       <Text style={[styles.welcome, { color: colors.text }]}>
-        Welcome to your smart grocery shopping list!
+        {t("home.welcome")}
       </Text>
 
       <Text style={[styles.description, { color: colors.mutedText }]}>
-        Create and manage your shopping lists easily.
+        {t("home.description")}
       </Text>
     </View>
   );

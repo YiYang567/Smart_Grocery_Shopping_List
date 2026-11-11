@@ -16,9 +16,23 @@ const fi = {
     settings: "Asetukset",
   },
 
+  home: {
+    title: "Älykäs ostoslista",
+    welcome: "Tervetuloa käyttämään älykästä ostoslistaa!",
+    description: "Luo ja hallinnoi ostoslistojasi helposti.",
+  },
+
+  listsScreen: {
+    title: "Ostoslistani",
+    subtitle: "Luo ja hallinnoi ostoslistojasi.",
+    weeklyGroceries: "Viikon ruokaostokset",
+    weekendShopping: "Viikonlopun ostokset",
+  },
+
   settings: {
     title: "Asetukset",
     language: "Kieli",
+    changeLanguage: "Vaihda kieltä",
     english: "Englanti",
     finnish: "Suomi",
   },
@@ -29,6 +43,8 @@ const fi = {
     remaining: "Jäljellä",
     purchased: "Ostettu",
     total: "Yhteensä",
+    item_one: "{{count}} tuote",
+    item_other: "{{count}} tuotetta",
   },
 };
 
