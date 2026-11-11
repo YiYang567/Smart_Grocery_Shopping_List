@@ -32,7 +32,7 @@ export default function Lists() {
       <ShoppingListCard
         title="Weekend Shopping"
         itemCount={3}
-        onPress={() => openList("we")}
+        onPress={() => openList("weekend")}
       />
     </View>
   );
