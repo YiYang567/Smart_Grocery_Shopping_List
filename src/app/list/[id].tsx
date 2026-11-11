@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Alert, FlatList, StyleSheet, Text } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
+import PriceSummary from "../../components/PriceSummary";
 import ShoppingItem from "../../components/ShoppingItem";
 import { useTheme } from "../../context/themeContext";
 
@@ -73,7 +74,13 @@ export default function ListDetailsScreen() {
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.content}
         ListHeaderComponent={
-          <Text style={[styles.heading, { color: colors.text }]}>{title}</Text>
+          <>
+            <Text style={[styles.heading, { color: colors.text }]}>
+              {title}
+            </Text>
+
+            <PriceSummary items={listItems} />
+          </>
         }
         ListEmptyComponent={
           <Text style={[styles.empty, { color: colors.mutedText }]}>
