@@ -29,6 +29,7 @@ export default function ShoppingListCard({
       ]}
     >
       <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
+
       <Text style={[styles.itemCount, { color: colors.mutedText }]}>
         {itemCount} items
       </Text>

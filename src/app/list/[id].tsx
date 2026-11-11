@@ -10,7 +10,7 @@ import { useTheme } from "../../context/themeContext";
 const MOCK_ITEMS = [
   {
     id: "1",
-    listId: "weekly",
+    listId: "1",
     name: "Semi-skimmed milk",
     quantity: 2,
     category: "Dairy",
@@ -19,7 +19,7 @@ const MOCK_ITEMS = [
   },
   {
     id: "2",
-    listId: "weekly",
+    listId: "1",
     name: "Wheat toast",
     quantity: 1,
     category: "Bakery",
@@ -43,9 +43,9 @@ export default function ListDetailsScreen() {
   const [items, setItems] = useState(MOCK_ITEMS);
 
   const title =
-    id === "weekly"
+    id === "1"
       ? "Weekly Groceries"
-      : id === "weekend"
+      : id === "2"
         ? "Weekend Shopping"
         : "Shopping list";
 
