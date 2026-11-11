@@ -1,65 +1,34 @@
 import PriceSummary from "@/components/PriceSummary";
-import { useState } from "react";
+import { Link } from "expo-router";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import ShoppingItem from "../components/ShoppingItem";
-
-const MOCK_DATA = [
-  {
-    id: "1",
-    name: "Semi-skimmed milk",
-    quantity: 2,
-    category: "dairy",
-    estimatedPrice: 5.99,
-    isPurchased: false,
-  },
-  {
-    id: "2",
-    name: "wheat toast",
-    quantity: 1,
-    category: "Baking",
-    estimatedPrice: 3.49,
-    isPurchased: true,
-  },
-  {
-    id: "3",
-    name: "salmon",
-    quantity: 1,
-    category: "seafood",
-    estimatedPrice: 12.5,
-    isPurchased: false,
-  },
-  {
-    id: "4",
-    name: "apple",
-    quantity: 6,
-    category: "fruit",
-    estimatedPrice: 4.2,
-    isPurchased: false,
-  },
-];
+import { useShoppingItems } from "../context/shoppingItemsContext";
 
 export default function ItemTestScreen() {
-  const [items, setItems] = useState(MOCK_DATA);
+  const { items, togglePurchased } = useShoppingItems();
 
-  const handleTogglePurchase = (id: string) => {
-    setItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, isPurchased: !item.isPurchased } : item,
-      ),
-    );
-  };
+  const testItems = items.filter((item) => item.listId === "test");
 
   return (
     <View style={styles.container}>
       <Text style={styles.header}>Checklist Test Preview</Text>
+      <Link
+        href={{
+          pathname: "/add-item",
+          params: { listId: "test" },
+        }}
+        style={{ padding: 16, color: "#2563EB", fontSize: 16 }}
+      >
+        + Add Item
+      </Link>
       <FlatList
-        data={items}
+        data={testItems}
         keyExtractor={(item) => item.id}
-        ListHeaderComponent={<PriceSummary items={items} />}
+        ListHeaderComponent={<PriceSummary items={testItems} />}
         renderItem={({ item }) => (
           <ShoppingItem
             {...item}
-            onTogglePurchase={handleTogglePurchase}
+            onTogglePurchase={togglePurchased}
             onPress={() => {}}
           />
         )}
