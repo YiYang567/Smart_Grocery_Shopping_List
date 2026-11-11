@@ -1,3 +1,4 @@
+import PriceSummary from "@/components/PriceSummary";
 import { useState } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import ShoppingItem from "../components/ShoppingItem";
@@ -50,10 +51,11 @@ export default function ItemTestScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.header}>清单测试预览</Text>
+      <Text style={styles.header}>Checklist Test Preview</Text>
       <FlatList
         data={items}
         keyExtractor={(item) => item.id}
+        ListHeaderComponent={<PriceSummary items={items} />}
         renderItem={({ item }) => (
           <ShoppingItem
             {...item}

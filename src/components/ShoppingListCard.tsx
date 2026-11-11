@@ -1,3 +1,4 @@
+
 import { Pressable, StyleSheet, Text } from "react-native";
 
 import { useTheme } from "../context/themeContext";
@@ -17,18 +18,15 @@ export default function ShoppingListCard({
 
   return (
     <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={({ pressed }) => [
+      style={[
         styles.card,
-        {
-          backgroundColor: colors.card,
-          borderColor: colors.border,
-          opacity: pressed ? 0.7 : 1,
-        },
+        { backgroundColor: colors.card, borderColor: colors.border },
       ]}
+      onPress={onPress}
     >
-      <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
+      <Text style={[styles.title, { color: colors.text }]}>
+        {title}
+      </Text>
 
       <Text style={[styles.itemCount, { color: colors.mutedText }]}>
         {itemCount} items
