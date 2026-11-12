@@ -1,10 +1,11 @@
 import PriceSummary from "@/components/PriceSummary";
-import { Link } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import ShoppingItem from "../components/ShoppingItem";
 import { useShoppingItems } from "../context/shoppingItemsContext";
 
 export default function ItemTestScreen() {
+  const router = useRouter();
   const { items, togglePurchased } = useShoppingItems();
 
   const testItems = items.filter((item) => item.listId === "test");
@@ -29,7 +30,12 @@ export default function ItemTestScreen() {
           <ShoppingItem
             {...item}
             onTogglePurchase={togglePurchased}
-            onPress={() => {}}
+            onPress={(id) =>
+              router.push({
+                pathname: "/edit-item",
+                params: { id },
+              })
+            }
           />
         )}
       />

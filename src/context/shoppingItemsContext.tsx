@@ -24,7 +24,8 @@ const INITIAL_ITEMS: ShoppingItemData[] = [
     name: "Semi-skimmed milk",
     quantity: 2,
     category: "Dairy",
-    estimatedPrice: 5.99,
+    unitPrice: 2.99,
+    estimatedPrice: 5.98,
     isPurchased: false,
   },
   {
@@ -33,6 +34,7 @@ const INITIAL_ITEMS: ShoppingItemData[] = [
     name: "Wheat toast",
     quantity: 1,
     category: "Bakery",
+    unitPrice: 3.49,
     estimatedPrice: 3.49,
     isPurchased: true,
   },

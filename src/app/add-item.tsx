@@ -104,6 +104,7 @@ export default function AddItemScreen() {
       name: name.trim(),
       quantity: quantityValue,
       category: category.trim(),
+      unitPrice: unitPriceCents / 100,
       estimatedPrice: subtotalCents / 100,
     });
 
