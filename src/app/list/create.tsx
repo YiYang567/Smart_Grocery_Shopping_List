@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { useRouter } from "expo-router";
 
-import { useTheme } from "../../../context/themeContext";
+import { useTheme } from "../../context/themeContext";
 
 export default function CreateList() {
   const router = useRouter();

@@ -5,6 +5,7 @@ const icon = {
     check: { ios: "checkmark", android: "check", web: "check" },
     sun: {ios: "sun.max.fill", android: "light_mode", web: "light_mode" },
     moon: {ios: "moon.fill", android: "dark_mode", web: "dark_mode" },
+    globe: { ios: "globe", android: "language", web: "language" },
 } satisfies Record<string, SymbolViewProps["name"]>;
 
 export type IconName = keyof typeof icon;

@@ -12,6 +12,7 @@ import {
 import { useTheme } from "../../context/themeContext";
 
 export default function Profile() {
+  const { t } = useTranslation();
   const { colors } = useTheme();
 
   const [name, setName] = useState("Test User");

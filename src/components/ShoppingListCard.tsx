@@ -1,5 +1,6 @@
 
 import { Pressable, StyleSheet, Text } from "react-native";
+import { useTranslation } from "react-i18next";
 
 import { useTheme } from "../context/themeContext";
 
@@ -14,6 +15,7 @@ export default function ShoppingListCard({
   itemCount,
   onPress,
 }: ShoppingListCardProps) {
+  const { t } = useTranslation();
   const { colors } = useTheme();
 
   return (
@@ -29,7 +31,7 @@ export default function ShoppingListCard({
       </Text>
 
       <Text style={[styles.itemCount, { color: colors.mutedText }]}>
-        {itemCount} items
+        {t("shopping.item", { count: itemCount })}
       </Text>
     </Pressable>
   );

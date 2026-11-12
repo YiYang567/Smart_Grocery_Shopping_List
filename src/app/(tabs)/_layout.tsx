@@ -1,8 +1,10 @@
 
 import { Tabs } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { Pressable } from "react-native";
+import { useTranslation } from "react-i18next";
+import { Pressable, View } from "react-native";
 
+import LanguageSelector from "../../components/LanguageSelector";
 import { Icon } from "../../components/icon";
 import { useTheme } from "../../context/themeContext";
 
@@ -27,6 +29,7 @@ function ThemeToggle() {
 }
 
 export default function TabLayout() {
+  const { t } = useTranslation();
   const { scheme, colors } = useTheme();
 
   return (
@@ -37,7 +40,12 @@ export default function TabLayout() {
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.text,
           headerTitleStyle: { color: colors.text },
-          headerRight: () => <ThemeToggle />,
+          headerRight: () => (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              <LanguageSelector />
+              <ThemeToggle />
+            </View>
+          ),
           tabBarStyle: {
             backgroundColor: colors.card,
             borderTopColor: colors.border,
@@ -46,14 +54,6 @@ export default function TabLayout() {
           tabBarInactiveTintColor: colors.mutedText,
         }}
       >
-      <Tabs.Screen
-      name="list/create"
-      options={{
-      href: null,
-      headerShown: false,
-    }}
-  />
-
     <Tabs.Screen
     name="list/[id]"
     options={{
@@ -61,11 +61,11 @@ export default function TabLayout() {
     headerShown: false,
   }}
 />
-
     <Tabs.Screen name="index" options={{ href: null }} />
-    <Tabs.Screen name="home" options={{ title: "Home" }} />
-    <Tabs.Screen name="lists" options={{ title: "List" }} />
-    <Tabs.Screen name="profile" options={{ title: "Profile" }} />
+    <Tabs.Screen name="home" options={{ title: t("navigation.home") }} />
+    <Tabs.Screen name="lists" options={{ title: t("navigation.lists") }} />
+        <Tabs.Screen name="favourites" options={{ title: t("navigation.favourites") }} />
+    <Tabs.Screen name="profile" options={{ title: t("navigation.profile") }} />
   </Tabs>
     </>
   );

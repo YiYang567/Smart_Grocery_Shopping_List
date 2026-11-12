@@ -1,7 +1,8 @@
-
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
+
+import { useTranslation } from "react-i18next";
 
 import ShoppingListCard from "../../components/ShoppingListCard";
 import { useTheme } from "../../context/themeContext";
@@ -13,6 +14,7 @@ type ShoppingList = {
 };
 
 export default function Lists() {
+  const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
   const { newList } = useLocalSearchParams<{ newList?: string }>();
@@ -45,11 +47,11 @@ export default function Lists() {
       ]}
     >
       <Text style={[styles.title, { color: colors.text }]}>
-        My Shopping Lists
+        {t("listsScreen.title")}
       </Text>
 
       <Text style={[styles.subtitle, { color: colors.mutedText }]}>
-        Create and manage your shopping lists.
+        {t("listsScreen.subtitle")}
       </Text>
 
       <Pressable
