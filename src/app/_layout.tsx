@@ -1,3 +1,4 @@
+import { ShoppingItemsProvider } from "@/context/shoppingItemsContext";
 import { Stack } from "expo-router";
 
 
