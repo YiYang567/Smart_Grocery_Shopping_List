@@ -1,7 +1,6 @@
-
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
 
 import ShoppingListCard from "../../components/ShoppingListCard";
 import { useTheme } from "../../context/themeContext";
@@ -38,49 +37,38 @@ export default function Lists() {
   }, [newList, router]);
 
   return (
-    <View
-      style={[
-        styles.container,
-        { backgroundColor: colors.background },
-      ]}
-    >
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
       <Text style={[styles.title, { color: colors.text }]}>
         My Shopping Lists
       </Text>
-
       <Text style={[styles.subtitle, { color: colors.mutedText }]}>
         Create and manage your shopping lists.
       </Text>
-
       <Pressable
-        style={[
-          styles.createButton,
-          { backgroundColor: colors.primary },
-        ]}
-        onPress={() => router.push("/list/create")}
+        style={[styles.createButton, { backgroundColor: colors.primary }]}
+        onPress={() => router.push("/(tabs)/list/create")}
       >
         <Text style={[styles.buttonText, { color: colors.onPrimary }]}>
           + Create New List
         </Text>
       </Pressable>
-
       {shoppingLists.map((list) => (
-      <ShoppingListCard
-      key={list.id}
-      title={list.title}
-      itemCount={list.itemCount}
-      onPress={() =>
-        router.push({
-          pathname: "/list/[id]",
-          params: {
-            id: list.id,
-            title: list.title,
-          itemCount: list.itemCount.toString(),
-        },
-      })
-    }
-  />
-))}
+        <ShoppingListCard
+          key={list.id}
+          title={list.title}
+          itemCount={list.itemCount}
+          onPress={() => {
+            router.push({
+              pathname: "/(tabs)/list/[id]",
+              params: {
+                id: list.id,
+                title: list.title,
+                itemCount: list.itemCount.toString(),
+              },
+            });
+          }}
+        />
+      ))}
     </View>
   );
 }

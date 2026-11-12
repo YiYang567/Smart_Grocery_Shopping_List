@@ -1,4 +1,3 @@
-
 import { Tabs } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { Pressable } from "react-native";
@@ -46,27 +45,21 @@ export default function TabLayout() {
           tabBarInactiveTintColor: colors.mutedText,
         }}
       >
-      <Tabs.Screen
-      name="list/create"
-      options={{
-      href: null,
-      headerShown: false,
-    }}
-  />
+        <Tabs.Screen
+          name="list"
+          options={{
+            headerShown: false,
+            tabBarItemStyle: {
+              display: "none",
+            },
+          }}
+        />
 
-    <Tabs.Screen
-    name="list/[id]"
-    options={{
-    href: null,
-    headerShown: false,
-  }}
-/>
-
-    <Tabs.Screen name="index" options={{ href: null }} />
-    <Tabs.Screen name="home" options={{ title: "Home" }} />
-    <Tabs.Screen name="lists" options={{ title: "List" }} />
-    <Tabs.Screen name="profile" options={{ title: "Profile" }} />
-  </Tabs>
+        <Tabs.Screen name="index" options={{ href: null }} />
+        <Tabs.Screen name="home" options={{ title: "Home" }} />
+        <Tabs.Screen name="lists" options={{ title: "List" }} />
+        <Tabs.Screen name="profile" options={{ title: "Profile" }} />
+      </Tabs>
     </>
   );
 }
