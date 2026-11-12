@@ -8,11 +8,12 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from "react-native";
 
 import { useTheme } from "../context/themeContext";
+import AuthInput from "../components/AuthInput";
+import CustomButton from "../components/CustomButton";
 
 export default function Register() {
   const { colors } = useTheme();
@@ -86,20 +87,9 @@ export default function Register() {
           </Text>
 
           <View style={styles.form}>
-            <Text style={[styles.label, { color: colors.text }]}>
-              Full Name
-            </Text>
-
-            <TextInput
-              style={[
-                styles.input,
-                {
-                  color: colors.text,
-                  borderColor: colors.mutedText,
-                },
-              ]}
+            <AuthInput
+              label="Full Name"
               placeholder="Enter your full name"
-              placeholderTextColor={colors.mutedText}
               value={name}
               onChangeText={(value) => {
                 setName(value);
@@ -108,20 +98,9 @@ export default function Register() {
               autoCapitalize="words"
             />
 
-            <Text style={[styles.label, { color: colors.text }]}>
-              Email
-            </Text>
-
-            <TextInput
-              style={[
-                styles.input,
-                {
-                  color: colors.text,
-                  borderColor: colors.mutedText,
-                },
-              ]}
+            <AuthInput
+              label="Email"
               placeholder="Enter your email"
-              placeholderTextColor={colors.mutedText}
               value={email}
               onChangeText={(value) => {
                 setEmail(value);
@@ -132,23 +111,10 @@ export default function Register() {
               autoCorrect={false}
             />
 
-            <Text style={[styles.label, { color: colors.text }]}>
-              Password
-            </Text>
-
-            <View
-              style={[
-                styles.passwordContainer,
-                { borderColor: colors.mutedText },
-              ]}
-            >
-              <TextInput
-                style={[
-                  styles.passwordInput,
-                  { color: colors.text },
-                ]}
+            <View style={styles.passwordSection}>
+              <AuthInput
+                label="Password"
                 placeholder="At least 6 characters"
-                placeholderTextColor={colors.mutedText}
                 value={password}
                 onChangeText={(value) => {
                   setPassword(value);
@@ -156,9 +122,11 @@ export default function Register() {
                 }}
                 secureTextEntry={!showPassword}
                 autoCapitalize="none"
+                containerStyle={styles.passwordInputContainer}
               />
 
               <Pressable
+                style={styles.showPasswordButton}
                 onPress={() => setShowPassword(!showPassword)}
               >
                 <Text style={styles.showPasswordText}>
@@ -167,20 +135,9 @@ export default function Register() {
               </Pressable>
             </View>
 
-            <Text style={[styles.label, { color: colors.text }]}>
-              Confirm Password
-            </Text>
-
-            <TextInput
-              style={[
-                styles.input,
-                {
-                  color: colors.text,
-                  borderColor: colors.mutedText,
-                },
-              ]}
+            <AuthInput
+              label="Confirm Password"
               placeholder="Confirm your password"
-              placeholderTextColor={colors.mutedText}
               value={confirmPassword}
               onChangeText={(value) => {
                 setConfirmPassword(value);
@@ -190,14 +147,11 @@ export default function Register() {
               autoCapitalize="none"
             />
 
-            <Pressable
-              style={styles.registerButton}
+            <CustomButton
+              title="Register"
               onPress={handleRegister}
-            >
-              <Text style={styles.registerButtonText}>
-                Register
-              </Text>
-            </Pressable>
+              style={styles.registerButton}
+            />
 
             {message !== "" && (
               <Text style={styles.message}>
@@ -263,56 +217,29 @@ const styles = StyleSheet.create({
     width: "100%",
   },
 
-  label: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 8,
+  passwordSection: {
+    position: "relative",
   },
 
-  input: {
-    height: 50,
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingHorizontal: 14,
-    marginBottom: 18,
-    fontSize: 16,
-  },
-
-  passwordContainer: {
-    height: 50,
-    borderWidth: 1,
-    borderRadius: 8,
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 14,
+  passwordInputContainer: {
     marginBottom: 18,
   },
 
-  passwordInput: {
-    flex: 1,
-    fontSize: 16,
-    height: "100%",
+  showPasswordButton: {
+    position: "absolute",
+    right: 14,
+    top: 38,
+    zIndex: 1,
   },
 
   showPasswordText: {
     color: "#4A90E2",
     fontWeight: "600",
-    marginLeft: 10,
   },
 
   registerButton: {
     backgroundColor: "#4A90E2",
-    height: 50,
-    borderRadius: 8,
-    alignItems: "center",
-    justifyContent: "center",
     marginTop: 8,
-  },
-
-  registerButtonText: {
-    color: "#FFFFFF",
-    fontSize: 17,
-    fontWeight: "bold",
   },
 
   message: {

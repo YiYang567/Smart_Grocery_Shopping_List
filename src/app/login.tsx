@@ -8,11 +8,12 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from "react-native";
 
 import { useTheme } from "../context/themeContext";
+import AuthInput from "../components/AuthInput";
+import CustomButton from "../components/CustomButton";
 
 export default function Login() {
   const { colors } = useTheme();
@@ -69,20 +70,9 @@ export default function Login() {
           </Text>
 
           <View style={styles.form}>
-            <Text style={[styles.label, { color: colors.text }]}>
-              Email
-            </Text>
-
-            <TextInput
-              style={[
-                styles.input,
-                {
-                  color: colors.text,
-                  borderColor: colors.mutedText,
-                },
-              ]}
+            <AuthInput
+              label="Email"
               placeholder="Enter your email"
-              placeholderTextColor={colors.mutedText}
               value={email}
               onChangeText={(value) => {
                 setEmail(value);
@@ -93,23 +83,10 @@ export default function Login() {
               autoCorrect={false}
             />
 
-            <Text style={[styles.label, { color: colors.text }]}>
-              Password
-            </Text>
-
-            <View
-              style={[
-                styles.passwordContainer,
-                { borderColor: colors.mutedText },
-              ]}
-            >
-              <TextInput
-                style={[
-                  styles.passwordInput,
-                  { color: colors.text },
-                ]}
+            <View style={styles.passwordSection}>
+              <AuthInput
+                label="Password"
                 placeholder="Enter your password"
-                placeholderTextColor={colors.mutedText}
                 value={password}
                 onChangeText={(value) => {
                   setPassword(value);
@@ -117,9 +94,11 @@ export default function Login() {
                 }}
                 secureTextEntry={!showPassword}
                 autoCapitalize="none"
+                containerStyle={styles.passwordInputContainer}
               />
 
               <Pressable
+                style={styles.showPasswordButton}
                 onPress={() => setShowPassword(!showPassword)}
               >
                 <Text style={styles.showPasswordText}>
@@ -128,14 +107,11 @@ export default function Login() {
               </Pressable>
             </View>
 
-            <Pressable
-              style={styles.loginButton}
+            <CustomButton
+              title="Login"
               onPress={handleLogin}
-            >
-              <Text style={styles.loginButtonText}>
-                Login
-              </Text>
-            </Pressable>
+              style={styles.loginButton}
+            />
 
             {message !== "" && (
               <Text style={styles.message}>
@@ -201,55 +177,28 @@ const styles = StyleSheet.create({
     width: "100%",
   },
 
-  label: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 8,
+  passwordSection: {
+    position: "relative",
   },
 
-  input: {
-    height: 50,
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingHorizontal: 14,
-    marginBottom: 22,
-    fontSize: 16,
-  },
-
-  passwordContainer: {
-    height: 50,
-    borderWidth: 1,
-    borderRadius: 8,
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 14,
+  passwordInputContainer: {
     marginBottom: 25,
   },
 
-  passwordInput: {
-    flex: 1,
-    fontSize: 16,
-    height: "100%",
+  showPasswordButton: {
+    position: "absolute",
+    right: 14,
+    top: 38,
+    zIndex: 1,
   },
 
   showPasswordText: {
     color: "#4A90E2",
     fontWeight: "600",
-    marginLeft: 10,
   },
 
   loginButton: {
     backgroundColor: "#4A90E2",
-    height: 50,
-    borderRadius: 8,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  loginButtonText: {
-    color: "#FFFFFF",
-    fontSize: 17,
-    fontWeight: "bold",
   },
 
   message: {
