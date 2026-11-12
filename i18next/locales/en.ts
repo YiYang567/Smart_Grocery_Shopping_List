@@ -36,7 +36,7 @@ const en = {
 
   profile:{
     title:"My Profile",
-    subtitle:"This is my profile"
+    subtitle:"This is my profile."
   },
 
   settings: {

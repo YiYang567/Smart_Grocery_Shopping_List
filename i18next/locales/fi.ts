@@ -28,6 +28,14 @@ const fi = {
     weeklyGroceries: "Viikon ruokaostokset",
     weekendShopping: "Viikonlopun ostokset",
   },
+  faviourites: {
+    title: "Suosikit",
+    subtitle: "Luo ja hallinnoi suosikkilistojasi.",
+  },
+  profile: {
+    title: "Profiili",
+    subtitle: "Tämä on mun profiili.",
+  },
 
   settings: {
     title: "Asetukset",

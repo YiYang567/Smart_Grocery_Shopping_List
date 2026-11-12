@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { lightTheme } from "../constants/Theme";
+import { useTheme } from "../context/themeContext";
+
 export interface ShoppingItemProps {
   id: string;
   name: string;
@@ -22,34 +23,73 @@ export default function ShoppingItem({
   onTogglePurchase,
   onPress,
 }: ShoppingItemProps) {
+  const { colors } = useTheme();
+
   return (
-    <Pressable
-      style={[styles.card, isPurchased && styles.cardPurchased]}
-      onPress={() => onPress(id)}
+    <View
+      style={[
+        styles.card,
+        {
+          backgroundColor: colors.card,
+          borderColor: colors.border,
+        },
+        isPurchased && styles.cardPurchased,
+      ]}
     >
-      {/* Left side: Purchase status checkbox */}
+      {/* Purchase checkbox */}
       <Pressable
-        style={[styles.checkbox, isPurchased && styles.checkboxPurchased]}
+        accessibilityRole="checkbox"
+        accessibilityLabel={`Mark ${name} as purchased`}
+        accessibilityState={{ checked: isPurchased }}
+        hitSlop={8}
         onPress={() => onTogglePurchase(id)}
+        style={[
+          styles.checkbox,
+          {
+            borderColor: colors.primary,
+            backgroundColor: isPurchased ? colors.primary : colors.card,
+          },
+        ]}
       >
-        {isPurchased && <Text style={styles.checkmark}>✓</Text>}
+        {isPurchased && (
+          <Text style={[styles.checkmark, { color: colors.onPrimary }]}>✓</Text>
+        )}
       </Pressable>
 
-      {/* Center: Core product information */}
-      <View style={styles.infoContainer}>
-        <Text style={[styles.name, isPurchased && styles.textPurchased]}>
-          {name}
-        </Text>
-        <Text style={styles.subtext}>
-          Classification: {category} | quantity: {quantity}
-        </Text>
-      </View>
+      {/* Tap product information to edit */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Edit ${name}`}
+        onPress={() => onPress(id)}
+        style={styles.details}
+      >
+        <View style={styles.infoContainer}>
+          <Text
+            style={[
+              styles.name,
+              { color: isPurchased ? colors.mutedText : colors.text },
+              isPurchased && styles.textPurchased,
+            ]}
+          >
+            {name}
+          </Text>
 
-      {/* Right side: Price display */}
-      <Text style={[styles.price, isPurchased && styles.textPurchased]}>
-        €{estimatedPrice.toFixed(2)}
-      </Text>
-    </Pressable>
+          <Text style={[styles.subtext, { color: colors.mutedText }]}>
+            Category: {category} | Quantity: {quantity}
+          </Text>
+        </View>
+
+        <Text
+          style={[
+            styles.price,
+            { color: isPurchased ? colors.mutedText : colors.text },
+            isPurchased && styles.textPurchased,
+          ]}
+        >
+          €{estimatedPrice.toFixed(2)}
+        </Text>
+      </Pressable>
+    </View>
   );
 }
 
@@ -57,11 +97,11 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: lightTheme.colors.card,
     padding: 16,
     marginVertical: 6,
     marginHorizontal: 16,
     borderRadius: 12,
+    borderWidth: 1,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
@@ -69,7 +109,6 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   cardPurchased: {
-    backgroundColor: lightTheme.colors.card,
     opacity: 0.7,
   },
   checkbox: {
@@ -77,40 +116,38 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: lightTheme.colors.card,
     alignItems: "center",
     justifyContent: "center",
     marginRight: 12,
   },
-  checkboxPurchased: {
-    backgroundColor: lightTheme.colors.card,
-    borderColor: lightTheme.colors.card,
-  },
   checkmark: {
-    color: lightTheme.colors.card,
     fontSize: 14,
     fontWeight: "bold",
+  },
+  details: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingVertical: 4,
   },
   infoContainer: {
     flex: 1,
   },
   name: {
-    fontSize: lightTheme.fontSizes.medium,
-    fontWeight: lightTheme.fontWeights.bold,
-    color: lightTheme.colors.text,
+    fontSize: 16,
+    fontWeight: "bold",
     marginBottom: 4,
   },
   subtext: {
-    fontSize: lightTheme.fontSizes.small,
-    color: lightTheme.colors.secondaryText,
+    fontSize: 12,
   },
   price: {
-    fontSize: lightTheme.fontSizes.medium,
-    fontWeight: lightTheme.fontWeights.bold,
-    color: lightTheme.colors.text,
+    fontSize: 16,
+    fontWeight: "bold",
+    flexShrink: 0,
   },
   textPurchased: {
     textDecorationLine: "line-through",
-    color: lightTheme.colors.secondaryText,
   },
 });

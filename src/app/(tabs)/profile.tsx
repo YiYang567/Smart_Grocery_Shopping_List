@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 
 import { useTheme } from "../../context/themeContext";
 
-export default function Home() {
+export default function Profile() {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
@@ -16,7 +16,6 @@ export default function Home() {
       <Text style={[styles.subtitle, { color: colors.text }]}>
         {t("profile.subtitle")}
       </Text>
-
     </View>
   );
 }
