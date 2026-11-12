@@ -2,6 +2,7 @@ import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import {
   KeyboardAvoidingView,
+  Modal,
   Platform,
   Pressable,
   ScrollView,
@@ -63,13 +64,14 @@ export default function EditItemScreen() {
 function EditItemForm({ item }: { item: ShoppingItemData }) {
   const router = useRouter();
   const { colors } = useTheme();
-  const { updateItem } = useShoppingItems();
+  const { updateItem, deleteItem } = useShoppingItems();
 
   const [name, setName] = useState(item.name);
   const [quantity, setQuantity] = useState(String(item.quantity));
   const [category, setCategory] = useState(item.category);
   const [unitPrice, setUnitPrice] = useState(item.unitPrice.toFixed(2));
   const [error, setError] = useState("");
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const quantityText = quantity.trim().replace(",", ".");
   const quantityValue = Number(quantityText);
@@ -101,6 +103,11 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
     } else {
       router.replace("/item-test");
     }
+  };
+  const handleConfirmDelete = () => {
+    setShowDeleteConfirm(false);
+    deleteItem(item.id);
+    goBack();
   };
 
   const handleSave = () => {
@@ -270,8 +277,77 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
               Cancel
             </Text>
           </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => setShowDeleteConfirm(true)}
+            style={[
+              styles.button,
+              {
+                borderWidth: 1,
+                borderColor: colors.danger,
+                marginTop: 28,
+              },
+            ]}
+          >
+            <Text style={[styles.buttonText, { color: colors.danger }]}>
+              Delete Item
+            </Text>
+          </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>
+      <Modal
+        visible={showDeleteConfirm}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowDeleteConfirm(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View
+            accessibilityViewIsModal
+            style={[
+              styles.modalCard,
+              {
+                backgroundColor: colors.card,
+                borderColor: colors.border,
+              },
+            ]}
+          >
+            <Text style={[styles.modalTitle, { color: colors.text }]}>
+              Delete item?
+            </Text>
+
+            <Text style={[styles.modalMessage, { color: colors.mutedText }]}>
+              Delete "{item.name}"? This cannot be undone.
+            </Text>
+
+            <Pressable
+              accessibilityRole="button"
+              onPress={handleConfirmDelete}
+              style={[styles.button, { backgroundColor: colors.danger }]}
+            >
+              <Text style={[styles.buttonText, { color: "#FFFFFF" }]}>
+                Delete
+              </Text>
+            </Pressable>
+
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => setShowDeleteConfirm(false)}
+              style={[
+                styles.button,
+                {
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                },
+              ]}
+            >
+              <Text style={[styles.buttonText, { color: colors.text }]}>
+                Keep Item
+              </Text>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -319,5 +395,28 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 16,
     fontWeight: "600",
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 24,
+  },
+  modalCard: {
+    width: "100%",
+    maxWidth: 400,
+    padding: 24,
+    borderRadius: 16,
+    borderWidth: 1,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    marginBottom: 12,
+  },
+  modalMessage: {
+    fontSize: 16,
+    lineHeight: 24,
   },
 });

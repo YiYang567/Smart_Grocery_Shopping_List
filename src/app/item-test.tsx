@@ -38,6 +38,11 @@ export default function ItemTestScreen() {
             }
           />
         )}
+        ListEmptyComponent={
+          <Text style={styles.emptyText}>
+            No items yet. Tap Add Item to create one.
+          </Text>
+        }
       />
     </View>
   );
@@ -46,4 +51,10 @@ export default function ItemTestScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#F8FAFC" },
   header: { fontSize: 24, fontWeight: "700", padding: 16, paddingTop: 60 },
+  emptyText: {
+    padding: 20,
+    textAlign: "center",
+    color: "#6B7280",
+    fontSize: 16,
+  },
 });
