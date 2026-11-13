@@ -1,8 +1,10 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Alert, FlatList, StyleSheet, Text } from "react-native";
-
+import { Alert, FlatList, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+import EmptyState from "../../components/EmptyState";
+import ListHeader from "../../components/ListHeader";
 import PriceSummary from "../../components/PriceSummary";
 import ShoppingItem from "../../components/ShoppingItem";
 import { useTheme } from "../../context/themeContext";
@@ -28,7 +30,7 @@ const MOCK_ITEMS = [
   },
   {
     id: "3",
-    listId: "weekend",
+    listId: "2",
     name: "Salmon",
     quantity: 1,
     category: "Seafood",
@@ -38,19 +40,27 @@ const MOCK_ITEMS = [
 ];
 
 export default function ListDetailsScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, title, itemCount } = useLocalSearchParams<{
+    id: string;
+    title?: string;
+    itemCount?: string;
+  }>();
+
   const { colors } = useTheme();
   const [items, setItems] = useState(MOCK_ITEMS);
 
-  const title =
+  const listTitle = title || (
     id === "1"
       ? "Weekly Groceries"
       : id === "2"
         ? "Weekend Shopping"
-        : "Shopping list";
+        : "Shopping list"
+  );
 
-  // Only display items belonging to the selected list.
   const listItems = items.filter((item) => item.listId === id);
+
+  const totalItems =
+    itemCount !== undefined ? Number(itemCount) : listItems.length;
 
   const handleTogglePurchase = (itemId: string) => {
     setItems((current) =>
@@ -67,25 +77,27 @@ export default function ListDetailsScreen() {
       edges={["top", "bottom"]}
       style={[styles.container, { backgroundColor: colors.background }]}
     >
-      <Stack.Screen options={{ title }} />
+      <Stack.Screen options={{ title: listTitle }} />
 
       <FlatList
         data={listItems}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.content}
         ListHeaderComponent={
-          <>
-            <Text style={[styles.heading, { color: colors.text }]}>
-              {title}
-            </Text>
+          <View>
+            <ListHeader
+              title={listTitle}
+              itemCount={totalItems}
+            />
 
             <PriceSummary items={listItems} />
-          </>
+          </View>
         }
         ListEmptyComponent={
-          <Text style={[styles.empty, { color: colors.mutedText }]}>
-            No items in this list.
-          </Text>
+          <EmptyState
+            title="No items yet"
+            message="Add items to your shopping list to get started."
+          />
         }
         renderItem={({ item }) => (
           <ShoppingItem
@@ -106,16 +118,6 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    paddingVertical: 16,
-  },
-  heading: {
-    fontSize: 24,
-    fontWeight: "bold",
-    marginHorizontal: 16,
-    marginBottom: 16,
-  },
-  empty: {
-    marginHorizontal: 16,
-    fontSize: 16,
+    padding: 20,
   },
 });
