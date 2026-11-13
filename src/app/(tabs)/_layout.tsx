@@ -1,4 +1,3 @@
-
 import { Tabs } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useTranslation } from "react-i18next";
@@ -54,13 +53,7 @@ export default function TabLayout() {
           tabBarInactiveTintColor: colors.mutedText,
         }}
       >
-    <Tabs.Screen
-    name="list/[id]"
-    options={{
-    href: null,
-    headerShown: false,
-  }}
-/>
+
     <Tabs.Screen name="index" options={{ href: null }} />
     <Tabs.Screen name="home" options={{ title: t("navigation.home") }} />
     <Tabs.Screen name="lists" options={{ title: t("navigation.lists") }} />
