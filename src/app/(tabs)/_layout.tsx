@@ -57,7 +57,7 @@ export default function TabLayout() {
     <Tabs.Screen name="index" options={{ href: null }} />
     <Tabs.Screen name="home" options={{ title: t("navigation.home") }} />
     <Tabs.Screen name="lists" options={{ title: t("navigation.lists") }} />
-        <Tabs.Screen name="favourites" options={{ title: t("navigation.favourites") }} />
+    <Tabs.Screen name="favourites" options={{ title: t("navigation.favourites") }} />
     <Tabs.Screen name="profile" options={{ title: t("navigation.profile") }} />
   </Tabs>
     </>

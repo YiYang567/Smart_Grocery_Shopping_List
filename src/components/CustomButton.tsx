@@ -4,6 +4,7 @@ import {
   StyleSheet,
   Text,
   type StyleProp,
+  type TextStyle,
   type ViewStyle,
 } from "react-native";
 
@@ -12,6 +13,7 @@ type CustomButtonProps = {
   onPress: () => void;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
+  textStyle?: StyleProp<TextStyle>;
 };
 
 export default function CustomButton({
@@ -19,9 +21,11 @@ export default function CustomButton({
   onPress,
   disabled = false,
   style,
+  textStyle,
 }: CustomButtonProps) {
   return (
     <Pressable
+      accessibilityRole="button"
       onPress={onPress}
       disabled={disabled}
       style={({ pressed }) => [
@@ -31,7 +35,7 @@ export default function CustomButton({
         style,
       ]}
     >
-      <Text style={styles.buttonText}>{title}</Text>
+      <Text style={[styles.buttonText, textStyle]}>{title}</Text>
     </Pressable>
   );
 }

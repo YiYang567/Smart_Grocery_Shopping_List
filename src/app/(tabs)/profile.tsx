@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Alert,
   Pressable,
@@ -10,6 +11,7 @@ import {
 } from "react-native";
 
 import { useTheme } from "../../context/themeContext";
+
 
 export default function Profile() {
   const { t } = useTranslation();
