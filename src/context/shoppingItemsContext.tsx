@@ -38,6 +38,36 @@ const INITIAL_ITEMS: ShoppingItemData[] = [
     estimatedPrice: 3.49,
     isPurchased: true,
   },
+  {
+    id: "weekly-1",
+    listId: "1",
+    name: "Semi-skimmed milk",
+    quantity: 2,
+    category: "Dairy",
+    unitPrice: 2.99,
+    estimatedPrice: 5.98,
+    isPurchased: false,
+  },
+  {
+    id: "weekly-2",
+    listId: "1",
+    name: "Wheat toast",
+    quantity: 1,
+    category: "Bakery",
+    unitPrice: 3.49,
+    estimatedPrice: 3.49,
+    isPurchased: true,
+  },
+  {
+    id: "weekend-1",
+    listId: "2",
+    name: "Salmon",
+    quantity: 1,
+    category: "Seafood",
+    unitPrice: 12.5,
+    estimatedPrice: 12.5,
+    isPurchased: false,
+  },
 ];
 
 export function ShoppingItemsProvider({ children }: { children: ReactNode }) {
