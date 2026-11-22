@@ -1,83 +1,62 @@
-import { Stack, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
-import { Alert, FlatList, StyleSheet, View } from "react-native";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useShoppingItems } from "@/context/shoppingItemsContext";
 import EmptyState from "../../components/EmptyState";
 import ListHeader from "../../components/ListHeader";
 import PriceSummary from "../../components/PriceSummary";
 import ShoppingItem from "../../components/ShoppingItem";
 import { useTheme } from "../../context/themeContext";
 
-const MOCK_ITEMS = [
-  {
-    id: "1",
-    listId: "1",
-    name: "Semi-skimmed milk",
-    quantity: 2,
-    category: "Dairy",
-    estimatedPrice: 5.99,
-    isPurchased: false,
-  },
-  {
-    id: "2",
-    listId: "1",
-    name: "Wheat toast",
-    quantity: 1,
-    category: "Bakery",
-    estimatedPrice: 3.49,
-    isPurchased: true,
-  },
-  {
-    id: "3",
-    listId: "2",
-    name: "Salmon",
-    quantity: 1,
-    category: "Seafood",
-    estimatedPrice: 12.5,
-    isPurchased: false,
-  },
-];
-
 export default function ListDetailsScreen() {
-  const { id, title, itemCount } = useLocalSearchParams<{
+  const router = useRouter();
+  const { id, title } = useLocalSearchParams<{
     id: string;
     title?: string;
-    itemCount?: string;
   }>();
 
   const { colors } = useTheme();
-  const [items, setItems] = useState(MOCK_ITEMS);
+  const { items, togglePurchased } = useShoppingItems();
 
-  const listTitle = title || (
-    id === "1"
+  const listTitle =
+    title ||
+    (id === "1"
       ? "Weekly Groceries"
       : id === "2"
         ? "Weekend Shopping"
-        : "Shopping list"
-  );
+        : "Shopping list");
 
   const listItems = items.filter((item) => item.listId === id);
 
-  const totalItems =
-    itemCount !== undefined ? Number(itemCount) : listItems.length;
+  const handleAddItem = () => {
+    router.push({
+      pathname: "/add-item",
+      params: { listId: id },
+    });
+  };
 
-  const handleTogglePurchase = (itemId: string) => {
-    setItems((current) =>
-      current.map((item) =>
-        item.id === itemId && item.listId === id
-          ? { ...item, isPurchased: !item.isPurchased }
-          : item,
-      ),
-    );
+  const handleEditItem = (itemId: string) => {
+    router.push({
+      pathname: "/edit-item",
+      params: { id: itemId },
+    });
   };
 
   return (
     <SafeAreaView
-      edges={["top", "bottom"]}
+      edges={["bottom", "left", "right"]}
       style={[styles.container, { backgroundColor: colors.background }]}
     >
-      <Stack.Screen options={{ title: listTitle }} />
+      <Stack.Screen
+        options={{
+          title: listTitle,
+          headerShown: true,
+          headerTransparent: false,
+          headerStyle: { backgroundColor: colors.background },
+          headerTintColor: colors.text,
+        }}
+      />
 
       <FlatList
         data={listItems}
@@ -85,10 +64,23 @@ export default function ListDetailsScreen() {
         contentContainerStyle={styles.content}
         ListHeaderComponent={
           <View>
-            <ListHeader
-              title={listTitle}
-              itemCount={totalItems}
-            />
+            <ListHeader title={listTitle} itemCount={listItems.length} />
+
+            <Pressable
+              accessibilityRole="button"
+              onPress={handleAddItem}
+              style={({ pressed }) => [
+                styles.addButton,
+                {
+                  backgroundColor: colors.primary,
+                  opacity: pressed ? 0.7 : 1,
+                },
+              ]}
+            >
+              <Text style={[styles.addButtonText, { color: colors.onPrimary }]}>
+                + Add Item
+              </Text>
+            </Pressable>
 
             <PriceSummary items={listItems} />
           </View>
@@ -96,16 +88,14 @@ export default function ListDetailsScreen() {
         ListEmptyComponent={
           <EmptyState
             title="No items yet"
-            message="Add items to your shopping list to get started."
+            message="Tap Add Item to add your first item."
           />
         }
         renderItem={({ item }) => (
           <ShoppingItem
             {...item}
-            onTogglePurchase={handleTogglePurchase}
-            onPress={(itemId) =>
-              Alert.alert("Edit item", `Selected item: ${itemId}`)
-            }
+            onTogglePurchase={togglePurchased}
+            onPress={handleEditItem}
           />
         )}
       />
@@ -119,5 +109,16 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 20,
+    paddingBottom: 40,
+  },
+  addButton: {
+    alignItems: "center",
+    padding: 14,
+    borderRadius: 10,
+    marginBottom: 16,
+  },
+  addButtonText: {
+    fontSize: 16,
+    fontWeight: "600",
   },
 });
