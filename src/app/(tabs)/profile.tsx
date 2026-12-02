@@ -10,6 +10,7 @@ import {
   View,
 } from "react-native";
 
+import ProfileHeader from "../../components/ProfileHeader";
 import { useAuth } from "../../context/authContext";
 import { useTheme } from "../../context/themeContext";
 
@@ -139,11 +140,11 @@ export default function Profile() {
       keyboardShouldPersistTaps="handled"
     >
       <View style={styles.content}>
-        <Text style={[styles.title, { color: colors.text }]}>My Profile</Text>
-
-        <View style={styles.avatar}>
-          <Text style={styles.avatarText}>{initials}</Text>
-        </View>
+        <ProfileHeader
+          name={name}
+          initials={initials}
+          textColor={colors.text}
+        />
 
         <Text style={[styles.label, { color: colors.text }]}>Name</Text>
 
@@ -260,31 +261,6 @@ const styles = StyleSheet.create({
   content: {
     width: "100%",
     maxWidth: 500,
-  },
-
-  title: {
-    fontSize: 26,
-    fontWeight: "bold",
-    marginTop: 30,
-    marginBottom: 30,
-    textAlign: "center",
-  },
-
-  avatar: {
-    width: 90,
-    height: 90,
-    borderRadius: 45,
-    backgroundColor: "#4A90E2",
-    alignItems: "center",
-    justifyContent: "center",
-    alignSelf: "center",
-    marginBottom: 30,
-  },
-
-  avatarText: {
-    color: "#FFFFFF",
-    fontSize: 28,
-    fontWeight: "bold",
   },
 
   label: {
