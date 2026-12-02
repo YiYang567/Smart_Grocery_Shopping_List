@@ -1,6 +1,5 @@
-
-import { useState } from "react";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -11,35 +10,50 @@ import {
   View,
 } from "react-native";
 
-import { useTheme } from "../context/themeContext";
 import AuthInput from "../components/AuthInput";
 import CustomButton from "../components/CustomButton";
+import { useAuth } from "../context/authContext";
+import { useTheme } from "../context/themeContext";
 
 export default function Login() {
   const { colors } = useTheme();
+  const { signIn } = useAuth();
   const router = useRouter();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     setMessage("");
 
-    if (!email.trim() || !password.trim()) {
+    if (!email.trim() || !password) {
       setMessage("Please enter your email and password.");
       return;
     }
 
-    if (!email.includes("@")) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setMessage("Please enter a valid email address.");
       return;
     }
 
-    setMessage(
-      "Login function will be connected to the backend later."
-    );
+    try {
+      setIsLoading(true);
+
+      await signIn(email.trim().toLowerCase(), password);
+
+      router.replace("/(tabs)/home");
+    } catch (error) {
+      if (error instanceof Error) {
+        setMessage(error.message);
+      } else {
+        setMessage("Login failed. Please try again.");
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleRegister = () => {
@@ -48,10 +62,7 @@ export default function Login() {
 
   return (
     <KeyboardAvoidingView
-      style={[
-        styles.container,
-        { backgroundColor: colors.background },
-      ]}
+      style={[styles.container, { backgroundColor: colors.background }]}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
@@ -108,16 +119,13 @@ export default function Login() {
             </View>
 
             <CustomButton
-              title="Login"
+              title={isLoading ? "Logging in..." : "Login"}
               onPress={handleLogin}
+              disabled={isLoading}
               style={styles.loginButton}
             />
 
-            {message !== "" && (
-              <Text style={styles.message}>
-                {message}
-              </Text>
-            )}
+            {message !== "" && <Text style={styles.message}>{message}</Text>}
 
             <View style={styles.registerContainer}>
               <Text style={{ color: colors.mutedText }}>
@@ -125,9 +133,7 @@ export default function Login() {
               </Text>
 
               <Pressable onPress={handleRegister}>
-                <Text style={styles.registerText}>
-                  {" "}Register
-                </Text>
+                <Text style={styles.registerText}> Register</Text>
               </Pressable>
             </View>
           </View>

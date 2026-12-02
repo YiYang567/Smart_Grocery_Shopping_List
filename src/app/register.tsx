@@ -1,6 +1,5 @@
-
-import { useState } from "react";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -11,12 +10,14 @@ import {
   View,
 } from "react-native";
 
-import { useTheme } from "../context/themeContext";
 import AuthInput from "../components/AuthInput";
 import CustomButton from "../components/CustomButton";
+import { useAuth } from "../context/authContext";
+import { useTheme } from "../context/themeContext";
 
 export default function Register() {
   const { colors } = useTheme();
+  const { signUp } = useAuth();
   const router = useRouter();
 
   const [name, setName] = useState("");
@@ -25,27 +26,23 @@ export default function Register() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleRegister = () => {
+  const handleRegister = async () => {
     setMessage("");
 
-    if (
-      !name.trim() ||
-      !email.trim() ||
-      !password ||
-      !confirmPassword
-    ) {
+    if (!name.trim() || !email.trim() || !password || !confirmPassword) {
       setMessage("Please fill in all fields.");
       return;
     }
 
-    if (!email.includes("@")) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setMessage("Please enter a valid email address.");
       return;
     }
 
-    if (password.length < 6) {
-      setMessage("Password must be at least 6 characters.");
+    if (password.length < 8) {
+      setMessage("Password must be at least 8 characters.");
       return;
     }
 
@@ -54,9 +51,21 @@ export default function Register() {
       return;
     }
 
-    setMessage(
-      "Registration function will be connected to the backend later."
-    );
+    try {
+      setIsLoading(true);
+
+      await signUp(name.trim(), email.trim().toLowerCase(), password);
+
+      router.replace("/(tabs)/home");
+    } catch (error) {
+      if (error instanceof Error) {
+        setMessage(error.message);
+      } else {
+        setMessage("Registration failed. Please try again.");
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleLogin = () => {
@@ -65,10 +74,7 @@ export default function Register() {
 
   return (
     <KeyboardAvoidingView
-      style={[
-        styles.container,
-        { backgroundColor: colors.background },
-      ]}
+      style={[styles.container, { backgroundColor: colors.background }]}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
@@ -114,7 +120,7 @@ export default function Register() {
             <View style={styles.passwordSection}>
               <AuthInput
                 label="Password"
-                placeholder="At least 6 characters"
+                placeholder="At least 8 characters"
                 value={password}
                 onChangeText={(value) => {
                   setPassword(value);
@@ -148,16 +154,13 @@ export default function Register() {
             />
 
             <CustomButton
-              title="Register"
+              title={isLoading ? "Registering..." : "Register"}
               onPress={handleRegister}
+              disabled={isLoading}
               style={styles.registerButton}
             />
 
-            {message !== "" && (
-              <Text style={styles.message}>
-                {message}
-              </Text>
-            )}
+            {message !== "" && <Text style={styles.message}>{message}</Text>}
 
             <View style={styles.loginContainer}>
               <Text style={{ color: colors.mutedText }}>
@@ -165,9 +168,7 @@ export default function Register() {
               </Text>
 
               <Pressable onPress={handleLogin}>
-                <Text style={styles.loginText}>
-                  {" "}Login
-                </Text>
+                <Text style={styles.loginText}> Login</Text>
               </Pressable>
             </View>
           </View>
