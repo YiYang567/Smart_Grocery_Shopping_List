@@ -7,89 +7,83 @@ import {
 } from "react";
 
 import {
-  login as loginUser,
-  logout as logoutUser,
-  register as registerUser,
+  register as apiRegister,
+  login as apiLogin,
+  getMe,
+  logout as apiLogout,
   type User,
-} from "../services/authService";
+} from "../services/auth";
 
-import { getCurrentUser, updateCurrentUser } from "../services/userService";
-
-import { clearTokens, getAccessToken } from "../services/tokenStorage";
+import {
+  initializeSession,
+  endSession,
+} from "../services/api";
 
 type AuthContextType = {
   user: User | null;
-  isLoading: boolean;
-  signIn: (email: string, password: string) => Promise<void>;
-  signUp: (
-    displayName: string,
+  loading: boolean;
+  register: (
     email: string,
     password: string,
+    displayName: string,
   ) => Promise<void>;
-  updateProfile: (displayName: string, bio: string | null) => Promise<void>;
-  signOut: () => Promise<void>;
+  login: (email: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
 };
 
-const AuthContext = createContext<AuthContextType | null>(null);
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const restoreSession = async () => {
+    async function checkSession() {
       try {
-        const accessToken = await getAccessToken();
+        const hasSession = await initializeSession();
 
-        if (accessToken) {
-          const currentUser = await getCurrentUser();
+        if (hasSession) {
+          const currentUser = await getMe();
           setUser(currentUser);
         }
       } catch (error) {
-        console.error("Could not restore session:", error);
-        await clearTokens();
-        setUser(null);
+        console.log("Session check failed:", error);
+        await endSession();
       } finally {
-        setIsLoading(false);
+        setLoading(false);
       }
-    };
+    }
 
-    restoreSession();
+    checkSession();
   }, []);
 
-  const signIn = async (email: string, password: string) => {
-    const loggedInUser = await loginUser(email, password);
+  async function handleLogin(email: string, password: string) {
+    const loggedInUser = await apiLogin(email, password);
     setUser(loggedInUser);
-  };
+  }
 
-  const signUp = async (
-    displayName: string,
+  async function handleRegister(
     email: string,
     password: string,
-  ) => {
-    const newUser = await registerUser(displayName, email, password);
-    setUser(newUser);
-  };
+    displayName: string,
+  ) {
+    const registeredUser = await apiRegister(email, password, displayName);
+    setUser(registeredUser);
+  }
 
-  const updateProfile = async (displayName: string, bio: string | null) => {
-    const updatedUser = await updateCurrentUser(displayName, bio);
-    setUser(updatedUser);
-  };
-
-  const signOut = async () => {
-    await logoutUser();
+  async function handleLogout() {
+    await apiLogout();
     setUser(null);
-  };
+  }
 
   return (
     <AuthContext.Provider
       value={{
         user,
-        isLoading,
-        signIn,
-        signUp,
-        updateProfile,
-        signOut,
+        loading,
+        register: handleRegister,
+        login: handleLogin,
+        logout: handleLogout,
       }}
     >
       {children}
@@ -101,7 +95,7 @@ export function useAuth() {
   const context = useContext(AuthContext);
 
   if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
+    throw new Error("useAuth must be used inside AuthProvider");
   }
 
   return context;
