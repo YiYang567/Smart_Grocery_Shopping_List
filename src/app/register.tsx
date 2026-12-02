@@ -10,13 +10,14 @@ import {
   Text,
   View,
 } from "react-native";
-
 import { useTheme } from "../context/themeContext";
 import AuthInput from "../components/AuthInput";
 import CustomButton from "../components/CustomButton";
+import { useAuth } from "../context/AuthContext";
 
 export default function Register() {
   const { colors } = useTheme();
+  const { register } = useAuth();
   const router = useRouter();
 
   const [name, setName] = useState("");
@@ -25,13 +26,16 @@ export default function Register() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleRegister = () => {
+  const handleRegister = async () => {
     setMessage("");
+    const displayName = name.trim();
+    const normalizedEmail = email.trim();
 
     if (
-      !name.trim() ||
-      !email.trim() ||
+      !displayName ||
+      !normalizedEmail ||
       !password ||
       !confirmPassword
     ) {
@@ -39,7 +43,7 @@ export default function Register() {
       return;
     }
 
-    if (!email.includes("@")) {
+    if (!normalizedEmail.includes("@")) {
       setMessage("Please enter a valid email address.");
       return;
     }
@@ -54,13 +58,24 @@ export default function Register() {
       return;
     }
 
-    setMessage(
-      "Registration function will be connected to the backend later."
-    );
+    setIsSubmitting(true);
+
+    try {
+      await register(normalizedEmail, password, displayName);
+      router.replace("/(tabs)/home");
+    } catch (error: unknown) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Registration failed. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleLogin = () => {
-    router.replace("/login");
+    router.replace("/(tabs)/home");
   };
 
   return (
@@ -148,13 +163,17 @@ export default function Register() {
             />
 
             <CustomButton
-              title="Register"
-              onPress={handleRegister}
+              title={isSubmitting ? "Creating account..." : "Register"}
+              onPress={() => void handleRegister()}
+              disabled={isSubmitting}
               style={styles.registerButton}
             />
 
             {message !== "" && (
-              <Text style={styles.message}>
+              <Text
+                accessibilityRole="alert"
+                style={[styles.message, { color: colors.danger }]}
+              >
                 {message}
               </Text>
             )}
@@ -243,7 +262,6 @@ const styles = StyleSheet.create({
   },
 
   message: {
-    color: "#4A90E2",
     fontSize: 14,
     textAlign: "center",
     marginTop: 16,

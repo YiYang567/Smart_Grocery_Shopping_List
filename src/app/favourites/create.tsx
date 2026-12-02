@@ -14,6 +14,7 @@ import CustomButton from "../../components/CustomButton";
 import { useFavourites } from "../../context/favouritesContext";
 import { useTheme } from "../../context/themeContext";
 import type { Favourite } from "../../types/favourites";
+import { testConnection } from "../../services/testConfiguration";
 
 export default function CreateFavourite() {
   const router = useRouter();
@@ -38,6 +39,7 @@ export default function CreateFavourite() {
   const [price, setPrice] = useState("");
   const [error, setError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+
 
   useEffect(() => {
     if (!existingFavourite) {
@@ -129,6 +131,7 @@ export default function CreateFavourite() {
         >
           <Text style={{ color: colors.text }}>{t("common.cancel")}</Text>
         </Pressable>
+        
       </View>
     );
   }
@@ -147,6 +150,7 @@ export default function CreateFavourite() {
       <Text style={[styles.subtitle, { color: colors.mutedText }]}>
         {t("favouriteForm.subtitle")}
       </Text>
+
 
       <Text style={[styles.label, { color: colors.text }]}>
         {t("favouriteForm.name")}

@@ -3,6 +3,7 @@ import { StatusBar } from "expo-status-bar";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 
+
 import LanguageSelector from "../../components/LanguageSelector";
 import { Icon } from "../../components/icon";
 import { useTheme } from "../../context/themeContext";

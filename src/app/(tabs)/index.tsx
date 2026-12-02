@@ -3,10 +3,12 @@ import { useTranslation } from "react-i18next";
 
 import { useTheme } from "../../context/themeContext";
 
+
+
 export default function Home() {
   const { t } = useTranslation();
   const { colors } = useTheme();
-
+  
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <Text style={[styles.title, { color: colors.text }]}>
@@ -20,6 +22,7 @@ export default function Home() {
       <Text style={[styles.description, { color: colors.mutedText }]}>
         {t("home.description")}
       </Text>
+      
     </View>
   );
 }
