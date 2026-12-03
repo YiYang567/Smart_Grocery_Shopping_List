@@ -3,11 +3,16 @@ import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useShoppingItems } from "@/context/shoppingItemsContext";
+import { useState } from "react";
 import EmptyState from "../../components/EmptyState";
 import ListHeader from "../../components/ListHeader";
 import PriceSummary from "../../components/PriceSummary";
 import ShoppingItem from "../../components/ShoppingItem";
 import { useTheme } from "../../context/themeContext";
+
+type ItemFilter = "All" | "Remaining" | "Purchased";
+
+const FILTER_OPTIONS: ItemFilter[] = ["All", "Remaining", "Purchased"];
 
 export default function ListDetailsScreen() {
   const router = useRouter();
@@ -19,6 +24,8 @@ export default function ListDetailsScreen() {
   const { colors } = useTheme();
   const { items, togglePurchased } = useShoppingItems();
 
+  const [activeFilter, setActiveFilter] = useState<ItemFilter>("All");
+
   const listTitle =
     title ||
     (id === "1"
@@ -28,6 +35,19 @@ export default function ListDetailsScreen() {
         : "Shopping list");
 
   const listItems = items.filter((item) => item.listId === id);
+
+  // Filter items only for display.
+  const filteredItems = listItems.filter((item) => {
+    if (activeFilter === "Remaining") {
+      return !item.isPurchased;
+    }
+
+    if (activeFilter === "Purchased") {
+      return item.isPurchased;
+    }
+
+    return true;
+  });
 
   const handleAddItem = () => {
     router.push({
@@ -41,6 +61,56 @@ export default function ListDetailsScreen() {
       pathname: "/edit-item",
       params: { id: itemId },
     });
+  };
+
+  const renderFilterButton = (filter: ItemFilter) => {
+    const isActive = activeFilter === filter;
+
+    return (
+      <Pressable
+        key={filter}
+        accessibilityRole="button"
+        accessibilityLabel={`Filter ${filter.toLowerCase()} items`}
+        accessibilityState={{ selected: isActive }}
+        onPress={() => setActiveFilter(filter)}
+        style={({ pressed }) => [
+          styles.filterButton,
+          {
+            backgroundColor: isActive ? colors.primary : colors.card,
+            borderColor: isActive ? colors.primary : colors.border,
+            opacity: pressed ? 0.7 : 1,
+          },
+        ]}
+      >
+        <Text
+          style={[
+            styles.filterButtonText,
+            {
+              color: isActive ? colors.onPrimary : colors.text,
+            },
+          ]}
+        >
+          {filter}
+        </Text>
+      </Pressable>
+    );
+  };
+
+  const renderEmptyComponent = () => {
+    if (listItems.length === 0) {
+      return (
+        <EmptyState
+          title="No items yet"
+          message="Tap Add Item to add your first item."
+        />
+      );
+    }
+
+    return (
+      <Text style={[styles.noFilteredItemsText, { color: colors.text }]}>
+        No {activeFilter.toLowerCase()} items.
+      </Text>
+    );
   };
 
   return (
@@ -59,7 +129,7 @@ export default function ListDetailsScreen() {
       />
 
       <FlatList
-        data={listItems}
+        data={filteredItems}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.content}
         ListHeaderComponent={
@@ -82,15 +152,15 @@ export default function ListDetailsScreen() {
               </Text>
             </Pressable>
 
+            {/* Item filters */}
+            <View style={styles.filterContainer}>
+              {FILTER_OPTIONS.map(renderFilterButton)}
+            </View>
+
             <PriceSummary items={listItems} />
           </View>
         }
-        ListEmptyComponent={
-          <EmptyState
-            title="No items yet"
-            message="Tap Add Item to add your first item."
-          />
-        }
+        ListEmptyComponent={renderEmptyComponent}
         renderItem={({ item }) => (
           <ShoppingItem
             {...item}
@@ -120,5 +190,28 @@ const styles = StyleSheet.create({
   addButtonText: {
     fontSize: 16,
     fontWeight: "600",
+  },
+  filterButton: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 12,
+    paddingHorizontal: 8,
+    borderWidth: 1,
+    borderRadius: 10,
+  },
+  filterButtonText: {
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  noFilteredItemsText: {
+    textAlign: "center",
+    padding: 20,
+    fontSize: 16,
+  },
+  filterContainer: {
+    flexDirection: "row",
+    gap: 8,
+    marginBottom: 16,
   },
 });
