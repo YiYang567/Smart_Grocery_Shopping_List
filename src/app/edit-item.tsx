@@ -13,6 +13,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { ITEM_CATEGORIES } from "@/constants/itemCategories";
 import { useShoppingItems } from "../context/shoppingItemsContext";
 import { useTheme } from "../context/themeContext";
 import type { ShoppingItemData } from "../types/shoppingItem";
@@ -68,9 +69,16 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
 
   const [name, setName] = useState(item.name);
   const [quantity, setQuantity] = useState(String(item.quantity));
+
   const [category, setCategory] = useState(item.category);
+  const [categoryDropdownVisible, setCategoryDropdownVisible] = useState(false);
   const [unitPrice, setUnitPrice] = useState(item.unitPrice.toFixed(2));
   const [error, setError] = useState("");
+
+  const selectedCategory = ITEM_CATEGORIES.find(
+    (entry) => entry.value === category,
+  );
+
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const quantityText = quantity.trim().replace(",", ".");
@@ -125,8 +133,8 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
       return;
     }
 
-    if (!category.trim()) {
-      setError("Please enter a category.");
+    if (!category) {
+      setError("Please select a category.");
       return;
     }
 
@@ -214,21 +222,132 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
                 {field.label}
               </Text>
 
-              <TextInput
-                accessibilityLabel={field.label}
-                value={field.value}
-                onChangeText={field.onChangeText}
-                keyboardType={field.keyboardType}
-                maxLength={field.maxLength}
-                style={[
-                  styles.input,
-                  {
-                    color: colors.text,
-                    backgroundColor: colors.card,
-                    borderColor: colors.border,
-                  },
-                ]}
-              />
+              {field.label === "Category" ? (
+                <>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Select category"
+                    accessibilityState={{
+                      expanded: categoryDropdownVisible,
+                    }}
+                    onPress={() =>
+                      setCategoryDropdownVisible(!categoryDropdownVisible)
+                    }
+                    style={[
+                      styles.categoryPicker,
+                      {
+                        backgroundColor: colors.card,
+                        borderColor: colors.border,
+                      },
+                    ]}
+                  >
+                    <View style={styles.categorySelected}>
+                      {selectedCategory && (
+                        <View
+                          style={[
+                            styles.categoryDot,
+                            { backgroundColor: selectedCategory.color },
+                          ]}
+                        />
+                      )}
+
+                      <Text
+                        style={[
+                          styles.categoryPickerText,
+                          {
+                            color: selectedCategory
+                              ? selectedCategory.color
+                              : colors.mutedText,
+                          },
+                        ]}
+                      >
+                        {selectedCategory
+                          ? selectedCategory.label
+                          : "Select a category"}
+                      </Text>
+                    </View>
+
+                    <Text
+                      style={[styles.dropdownArrow, { color: colors.text }]}
+                    >
+                      {categoryDropdownVisible ? "▲" : "▼"}
+                    </Text>
+                  </Pressable>
+
+                  {categoryDropdownVisible && (
+                    <View
+                      style={[
+                        styles.categoryDropdown,
+                        {
+                          backgroundColor: colors.card,
+                          borderColor: colors.border,
+                        },
+                      ]}
+                    >
+                      {ITEM_CATEGORIES.map((entry) => (
+                        <Pressable
+                          key={entry.value}
+                          accessibilityRole="button"
+                          accessibilityLabel={entry.label}
+                          onPress={() => {
+                            setCategory(entry.value);
+                            setCategoryDropdownVisible(false);
+                            setError("");
+                          }}
+                          style={({ pressed }) => [
+                            styles.categoryOption,
+                            {
+                              backgroundColor: pressed
+                                ? colors.background
+                                : "transparent",
+                            },
+                          ]}
+                        >
+                          <View
+                            style={[
+                              styles.categoryDot,
+                              { backgroundColor: entry.color },
+                            ]}
+                          />
+
+                          <Text
+                            style={[
+                              styles.categoryOptionText,
+                              { color: colors.text },
+                            ]}
+                          >
+                            {entry.label}
+                          </Text>
+
+                          {category === entry.value && (
+                            <Text
+                              style={[styles.checkMark, { color: entry.color }]}
+                            >
+                              ✓
+                            </Text>
+                          )}
+                        </Pressable>
+                      ))}
+                    </View>
+                  )}
+                </>
+              ) : (
+                <TextInput
+                  accessibilityLabel={field.label}
+                  value={field.value}
+                  onChangeText={field.onChangeText}
+                  keyboardType={field.keyboardType}
+                  maxLength={field.maxLength}
+                  style={[
+                    styles.input,
+                    {
+                      color: colors.text,
+                      backgroundColor: colors.card,
+                      borderColor: colors.border,
+                    },
+                  ]}
+                />
+              )}
             </View>
           ))}
 
@@ -373,6 +492,57 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 18,
   },
+
+  categoryPicker: {
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    marginBottom: 18,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  categorySelected: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  categoryPickerText: {
+    fontSize: 16,
+    fontWeight: "500",
+  },
+  dropdownArrow: {
+    fontSize: 12,
+  },
+  categoryDropdown: {
+    borderWidth: 1,
+    borderRadius: 10,
+    marginTop: -10,
+    marginBottom: 18,
+    overflow: "hidden",
+  },
+  categoryOption: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    gap: 10,
+  },
+  categoryDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
+  categoryOptionText: {
+    fontSize: 15,
+    flex: 1,
+  },
+  checkMark: {
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+
   subtotal: {
     fontSize: 24,
     fontWeight: "bold",
