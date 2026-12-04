@@ -15,11 +15,16 @@ type ItemFilter = "All" | "Remaining" | "Purchased";
 const FILTER_OPTIONS: ItemFilter[] = ["All", "Remaining", "Purchased"];
 
 export default function ListDetailsScreen() {
+
   const router = useRouter();
-  const { id, title } = useLocalSearchParams<{
-    id: string;
-    title?: string;
+
+  const { id: routeId, title } = useLocalSearchParams<{
+    id: string | string[];
+    title?: string | string[];
   }>();
+
+  const id = Array.isArray(routeId) ? routeId[0] : routeId;
+  const listTitleParam = Array.isArray(title) ? title[0] : title;
 
   const { colors } = useTheme();
   const { items, togglePurchased } = useShoppingItems();
@@ -27,7 +32,7 @@ export default function ListDetailsScreen() {
   const [activeFilter, setActiveFilter] = useState<ItemFilter>("All");
 
   const listTitle =
-    title ||
+    listTitleParam ||
     (id === "1"
       ? "Weekly Groceries"
       : id === "2"
