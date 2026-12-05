@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { useTheme } from "../context/themeContext";
+import CategoryBadge from "./CategoryBadge";
 
 export interface ShoppingItemProps {
   id: string;
@@ -74,15 +75,23 @@ export default function ShoppingItem({
             {name}
           </Text>
 
-          <Text style={[styles.subtext, { color: colors.mutedText }]}>
-            Category: {category} | Quantity: {quantity}
-          </Text>
+          {/* Category badge and quantity */}
+          <View style={styles.metaContainer}>
+            <CategoryBadge category={category} />
+
+            <Text style={[styles.subtext, { color: colors.mutedText }]}>
+              Quantity: {quantity}
+            </Text>
+          </View>
         </View>
 
+        {/* Estimated price */}
         <Text
           style={[
             styles.price,
-            { color: isPurchased ? colors.mutedText : colors.text },
+            {
+              color: isPurchased ? colors.mutedText : colors.text,
+            },
             isPurchased && styles.textPurchased,
           ]}
         >
@@ -137,16 +146,26 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 16,
     fontWeight: "bold",
-    marginBottom: 4,
+    marginBottom: 6,
   },
+
+  metaContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: 8,
+  },
+
   subtext: {
     fontSize: 12,
   },
+
   price: {
     fontSize: 16,
     fontWeight: "bold",
     flexShrink: 0,
   },
+
   textPurchased: {
     textDecorationLine: "line-through",
   },

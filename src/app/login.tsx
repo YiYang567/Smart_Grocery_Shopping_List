@@ -1,7 +1,5 @@
-
-import { useState } from "react";
 import { useRouter } from "expo-router";
-import { useTranslation } from "react-i18next";
+import { useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -12,7 +10,6 @@ import {
   View,
 } from "react-native";
 
-import { useTheme } from "../context/themeContext";
 import AuthInput from "../components/AuthInput";
 import CustomButton from "../components/CustomButton";
 import { authStyles } from "../styles/authStyles";
@@ -27,23 +24,36 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     setMessage("");
 
-    if (!email.trim() || !password.trim()) {
+    if (!email.trim() || !password) {
       setMessage("Please enter your email and password.");
       return;
     }
 
-    if (!email.includes("@")) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setMessage("Please enter a valid email address.");
       return;
     }
 
-    setMessage(
-      "Login function will be connected to the backend later."
-    );
+    try {
+      setIsLoading(true);
+
+      await signIn(email.trim().toLowerCase(), password);
+
+      router.replace("/(tabs)/home");
+    } catch (error) {
+      if (error instanceof Error) {
+        setMessage(error.message);
+      } else {
+        setMessage("Login failed. Please try again.");
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleRegister = () => {
@@ -117,7 +127,7 @@ export default function Login() {
             </View>
 
             <CustomButton
-              title="Login"
+              title={isLoading ? "Logging in..." : "Login"}
               onPress={handleLogin}
               style={{ backgroundColor: colors.primary }}
               textStyle={{ color: colors.onPrimary }}

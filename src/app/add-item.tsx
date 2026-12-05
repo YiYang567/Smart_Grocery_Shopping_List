@@ -16,6 +16,19 @@ import { useShoppingItems } from "../context/shoppingItemsContext";
 import { useTheme } from "../context/themeContext";
 import { sharedStyles } from "../styles/sharedStyles";
 
+const ITEM_CATEGORIES = [
+  { label: "Fruits", value: "Fruits", color: "#4CAF50" },
+  { label: "Vegetables", value: "Vegetables", color: "#2E7D32" },
+  { label: "Dairy", value: "Dairy", color: "#2196F3" },
+  { label: "Meat & Fish", value: "Meat & Fish", color: "#F44336" },
+  { label: "Bakery", value: "Bakery", color: "#FF9800" },
+  { label: "Drinks", value: "Drinks", color: "#00BCD4" },
+  { label: "Snacks", value: "Snacks", color: "#9C27B0" },
+  { label: "Frozen Foods", value: "Frozen Foods", color: "#3F51B5" },
+  { label: "Household", value: "Household", color: "#607D8B" },
+  { label: "Other", value: "Other", color: "#FFC107" },
+];
+
 export default function AddItemScreen() {
   const router = useRouter();
   const { listId } = useLocalSearchParams<{ listId?: string }>();
@@ -26,8 +39,13 @@ export default function AddItemScreen() {
   const [name, setName] = useState("");
   const [quantity, setQuantity] = useState("1");
   const [category, setCategory] = useState("");
+  const [categoryDropdownVisible, setCategoryDropdownVisible] = useState(false);
   const [unitPrice, setUnitPrice] = useState("");
   const [error, setError] = useState("");
+
+  const selectedCategory = ITEM_CATEGORIES.find(
+    (item) => item.value === category,
+  );
 
   const quantityText = quantity.trim().replace(",", ".");
   const quantityValue = Number(quantityText);
@@ -78,6 +96,11 @@ export default function AddItemScreen() {
       setError(
         "Enter a quantity greater than 0 with up to three decimal places.",
       );
+      return;
+    }
+
+    if (!category) {
+      setError("Please select a category.");
       return;
     }
 
@@ -163,16 +186,104 @@ export default function AddItemScreen() {
             placeholderTextColor={colors.mutedText}
           />
 
-          <Text style={[sharedStyles.formLabel, { color: colors.text }]}>Category</Text>
-          <TextInput
-            accessibilityLabel="Category"
-            style={[sharedStyles.itemFormInput, inputColors]}
-            value={category}
-            onChangeText={setCategory}
-            placeholder="e.g. Fruit"
-            placeholderTextColor={colors.mutedText}
-            maxLength={50}
-          />
+          {/* Category dropdown */}
+          <Text style={[styles.label, { color: colors.text }]}>Category</Text>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Select category"
+            accessibilityState={{
+              expanded: categoryDropdownVisible,
+            }}
+            onPress={() => setCategoryDropdownVisible(!categoryDropdownVisible)}
+            style={({ pressed }) => [
+              styles.categoryPicker,
+              inputColors,
+              { opacity: pressed ? 0.7 : 1 },
+            ]}
+          >
+            <View style={styles.categorySelected}>
+              {selectedCategory && (
+                <View
+                  style={[
+                    styles.categoryDot,
+                    { backgroundColor: selectedCategory.color },
+                  ]}
+                />
+              )}
+
+              <Text
+                style={[
+                  styles.categoryPickerText,
+                  {
+                    color: selectedCategory
+                      ? selectedCategory.color
+                      : colors.mutedText,
+                  },
+                ]}
+              >
+                {selectedCategory
+                  ? selectedCategory.label
+                  : "Select a category"}
+              </Text>
+            </View>
+
+            <Text style={[styles.dropdownArrow, { color: colors.text }]}>
+              {categoryDropdownVisible ? "▲" : "▼"}
+            </Text>
+          </Pressable>
+
+          {categoryDropdownVisible && (
+            <View
+              style={[
+                styles.categoryDropdown,
+                {
+                  backgroundColor: colors.card,
+                  borderColor: colors.border,
+                },
+              ]}
+            >
+              {ITEM_CATEGORIES.map((item) => (
+                <Pressable
+                  key={item.value}
+                  accessibilityRole="button"
+                  accessibilityLabel={item.label}
+                  onPress={() => {
+                    setCategory(item.value);
+                    setCategoryDropdownVisible(false);
+                    setError("");
+                  }}
+                  style={({ pressed }) => [
+                    styles.categoryOption,
+                    {
+                      backgroundColor: pressed
+                        ? colors.background
+                        : "transparent",
+                    },
+                  ]}
+                >
+                  <View
+                    style={[
+                      styles.categoryDot,
+                      { backgroundColor: item.color },
+                    ]}
+                  />
+
+                  <Text
+                    style={[styles.categoryOptionText, { color: colors.text }]}
+                  >
+                    {item.label}
+                  </Text>
+
+                  {category === item.value && (
+                    <Text style={[styles.checkMark, { color: item.color }]}>
+                      ✓
+                    </Text>
+                  )}
+                </Pressable>
+              ))}
+            </View>
+          )}
 
           <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
             Unit price (€)
@@ -252,6 +363,85 @@ export default function AddItemScreen() {
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  content: {
+    padding: 20,
+    paddingBottom: 40,
+  },
+  label: {
+    fontSize: 16,
+    fontWeight: "600",
+    marginBottom: 8,
+  },
+  input: {
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 16,
+    marginBottom: 18,
+  },
+
+  categoryPicker: {
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    marginBottom: 18,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  categorySelected: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  categoryPickerText: {
+    fontSize: 16,
+    fontWeight: "500",
+  },
+  dropdownArrow: {
+    fontSize: 12,
+  },
+  categoryDropdown: {
+    borderWidth: 1,
+    borderRadius: 10,
+    marginTop: -10,
+    marginBottom: 18,
+    overflow: "hidden",
+  },
+  categoryOption: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    gap: 10,
+  },
+  categoryDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
+  categoryOptionText: {
+    fontSize: 15,
+    flex: 1,
+  },
+  checkMark: {
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+
+  hint: {
+    fontSize: 13,
+    marginBottom: 16,
+  },
+  error: {
+    fontSize: 14,
+    marginBottom: 16,
+  },
   buttons: {
     gap: 12,
     marginTop: 8,

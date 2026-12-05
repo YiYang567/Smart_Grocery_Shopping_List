@@ -12,12 +12,13 @@ import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useTheme } from "../../context/themeContext";
-import { sharedStyles } from "../../styles/sharedStyles";
+import { useShoppingLists } from "../../context/shoppingListsContext";
 
 export default function CreateList() {
   const router = useRouter();
   const { colors } = useTheme();
   const [listName, setListName] = useState("");
+  const { addList } = useShoppingLists();
 
   const handleCreateList = () => {
     const trimmedName = listName.trim();
@@ -27,10 +28,8 @@ export default function CreateList() {
       return;
     }
 
-    router.push({
-      pathname: "/(tabs)/lists",
-      params: { newList: trimmedName },
-    });
+    addList(trimmedName);
+    router.replace("/(tabs)/lists");
   };
 
   return (
