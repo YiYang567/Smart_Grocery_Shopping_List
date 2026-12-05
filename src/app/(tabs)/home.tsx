@@ -7,19 +7,26 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from "react-native";
 
 import AuthInput from "../../components/AuthInput";
+import AppImage from "../../components/AppImage";
+import AppLogo from "../../components/AppLogo";
 import CustomButton from "../../components/CustomButton";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/themeContext";
+import { authStyles } from "../../styles/authStyles";
+import { sharedStyles } from "../../styles/sharedStyles";
 
 export default function Home() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { user, loading, login } = useAuth();
   const router = useRouter();
+  const { width: screenWidth } = useWindowDimensions();
+  const homeImageWidth = Math.min(screenWidth - 48, 450);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -54,37 +61,71 @@ export default function Home() {
 
   return (
     <KeyboardAvoidingView
-      style={[styles.container, { backgroundColor: colors.background }]}
+      style={[authStyles.container, { backgroundColor: colors.background }]}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={authStyles.scrollContent}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.content}>
-          <Text style={[styles.title, { color: colors.text }]}>
+        <View style={authStyles.content}>
+          <Text
+            style={[
+              sharedStyles.homeTitle,
+              styles.titleFont,
+              { color: colors.brand },
+            ]}
+          >
             {t("home.title")}
           </Text>
 
-          <Text style={[styles.welcome, { color: colors.text }]}>
+          <View style={styles.brandLogo}>
+            <AppLogo size={96} />
+          </View>
+
+          <Text style={[sharedStyles.homeWelcome, { color: colors.text }]}>
             {t("home.welcome")}
           </Text>
 
-          <Text style={[styles.description, { color: colors.mutedText }]}>
+          <Text
+            style={[
+              sharedStyles.homeDescription,
+              styles.descriptionSpacing,
+              { color: colors.mutedText },
+            ]}
+          >
             {t("home.description")}
           </Text>
+
+          <View style={styles.imageContainer}>
+            <AppImage
+              source={require("../../../assets/images/home-page.jpeg")}
+              width={homeImageWidth}
+              height={homeImageWidth * 0.56}
+              resizeMode="cover"
+            />
+          </View>
 
           {loading ? (
             <Text style={[styles.status, { color: colors.mutedText }]}>
               Checking your account...
             </Text>
           ) : user ? (
-            <Text style={[styles.status, { color: colors.text }]}>
-              Signed in as {user.displayName}
+            <Text style={[sharedStyles.homeTitle, { color: colors.text }]}>
+              Welcome, {user.displayName}!
             </Text>
           ) : (
-            <View style={styles.authForm}>
+            <View style={authStyles.form}>
               <Text style={[styles.authTitle, { color: colors.text }]}>
+                Welcome !
+              </Text>
+              <Text
+                style={[
+                  sharedStyles.homeDescription,
+                  styles.descriptionSpacing,
+                  { color: colors.mutedText },
+                ]}
+              >
                 Sign in to your account
               </Text>
 
@@ -113,7 +154,7 @@ export default function Home() {
               />
 
               <CustomButton
-                title={isSubmitting ? "Signing in..." : "Log In"}
+                title={isSubmitting ? "Signing in..." : "Login"}
                 onPress={() => void handleLogin()}
                 disabled={isSubmitting}
                 style={[styles.button, { backgroundColor: colors.primary }]}
@@ -143,42 +184,24 @@ export default function Home() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  titleFont: {
+    fontFamily: Platform.OS === "ios" ? "HelveticaNeue-Bold" : "Roboto-Bold",
   },
-  scrollContent: {
-    flexGrow: 1,
-    justifyContent: "center",
-    padding: 24,
+  brandLogo: {
+    alignItems: "center",
+    marginBottom: 12,
   },
-  content: {
-    width: "100%",
-    maxWidth: 450,
-    alignSelf: "center",
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: "bold",
-    textAlign: "center",
-    marginBottom: 16,
-  },
-  welcome: {
-    fontSize: 18,
-    textAlign: "center",
-    marginBottom: 10,
-  },
-  description: {
-    fontSize: 16,
-    textAlign: "center",
+  descriptionSpacing: {
     marginBottom: 28,
+  },
+  imageContainer: {
+    alignItems: "center",
+    marginBottom: 20,
   },
   status: {
     fontSize: 16,
     textAlign: "center",
     marginTop: 16,
-  },
-  authForm: {
-    width: "100%",
   },
   authTitle: {
     fontSize: 20,

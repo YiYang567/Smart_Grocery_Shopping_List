@@ -17,6 +17,7 @@ import { ITEM_CATEGORIES } from "@/constants/itemCategories";
 import { useShoppingItems } from "../context/shoppingItemsContext";
 import { useTheme } from "../context/themeContext";
 import type { ShoppingItemData } from "../types/shoppingItem";
+import { sharedStyles } from "../styles/sharedStyles";
 
 export default function EditItemScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -29,12 +30,12 @@ export default function EditItemScreen() {
   if (!item) {
     return (
       <SafeAreaView
-        style={[styles.container, { backgroundColor: colors.background }]}
+        style={[sharedStyles.itemFormContainer, { backgroundColor: colors.background }]}
         edges={["bottom", "left", "right"]}
       >
         <Stack.Screen options={{ title: "Edit Item", headerShown: true }} />
 
-        <View style={styles.content}>
+        <View style={sharedStyles.itemFormContent}>
           <Text style={{ color: colors.text }}>
             Item not found. It may have been deleted, or the app was refreshed.
           </Text>
@@ -50,7 +51,7 @@ export default function EditItemScreen() {
             }}
             style={[styles.button, { backgroundColor: colors.primary }]}
           >
-            <Text style={[styles.buttonText, { color: colors.onPrimary }]}>
+            <Text style={[sharedStyles.buttonText, { color: colors.onPrimary }]}>
               Go back
             </Text>
           </Pressable>
@@ -196,7 +197,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
   return (
     <SafeAreaView
       edges={["bottom", "left", "right"]}
-      style={[styles.container, { backgroundColor: colors.background }]}
+      style={[sharedStyles.itemFormContainer, { backgroundColor: colors.background }]}
     >
       <Stack.Screen
         options={{
@@ -209,16 +210,16 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
       />
 
       <KeyboardAvoidingView
-        style={styles.container}
+        style={sharedStyles.itemFormContainer}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView
-          contentContainerStyle={styles.content}
+          contentContainerStyle={sharedStyles.itemFormContent}
           keyboardShouldPersistTaps="handled"
         >
           {fields.map((field) => (
             <View key={field.label}>
-              <Text style={[styles.label, { color: colors.text }]}>
+              <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
                 {field.label}
               </Text>
 
@@ -351,24 +352,24 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
             </View>
           ))}
 
-          <Text style={[styles.label, { color: colors.text }]}>
+          <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
             Estimated subtotal
           </Text>
 
-          <Text style={[styles.subtotal, { color: colors.primary }]}>
+          <Text style={[sharedStyles.itemSubtotal, { color: colors.primary }]}>
             {validSubtotal && subtotalCents !== null
               ? `€${(subtotalCents / 100).toFixed(2)}`
               : "—"}
           </Text>
 
-          <Text style={[styles.hint, { color: colors.mutedText }]}>
+          <Text style={[sharedStyles.itemFormHint, { color: colors.mutedText }]}>
             Unit price × quantity. Calculated automatically.
           </Text>
 
           {error !== "" && (
             <Text
               accessibilityRole="alert"
-              style={[styles.error, { color: colors.danger }]}
+              style={[sharedStyles.itemFormError, { color: colors.danger }]}
             >
               {error}
             </Text>
@@ -379,7 +380,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
             onPress={handleSave}
             style={[styles.button, { backgroundColor: colors.primary }]}
           >
-            <Text style={[styles.buttonText, { color: colors.onPrimary }]}>
+            <Text style={[sharedStyles.buttonText, { color: colors.onPrimary }]}>
               Save Changes
             </Text>
           </Pressable>
@@ -392,7 +393,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
               { borderWidth: 1, borderColor: colors.border },
             ]}
           >
-            <Text style={[styles.buttonText, { color: colors.text }]}>
+            <Text style={[sharedStyles.buttonText, { color: colors.text }]}>
               Cancel
             </Text>
           </Pressable>
@@ -408,7 +409,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
               },
             ]}
           >
-            <Text style={[styles.buttonText, { color: colors.danger }]}>
+            <Text style={[sharedStyles.buttonText, { color: colors.danger }]}>
               Delete Item
             </Text>
           </Pressable>
@@ -444,7 +445,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
               onPress={handleConfirmDelete}
               style={[styles.button, { backgroundColor: colors.danger }]}
             >
-              <Text style={[styles.buttonText, { color: "#FFFFFF" }]}>
+              <Text style={[sharedStyles.buttonText, { color: "#FFFFFF" }]}>
                 Delete
               </Text>
             </Pressable>
@@ -460,7 +461,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
                 },
               ]}
             >
-              <Text style={[styles.buttonText, { color: colors.text }]}>
+              <Text style={[sharedStyles.buttonText, { color: colors.text }]}>
                 Keep Item
               </Text>
             </Pressable>
@@ -561,10 +562,6 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 10,
     marginTop: 12,
-  },
-  buttonText: {
-    fontSize: 16,
-    fontWeight: "600",
   },
   modalOverlay: {
     flex: 1,
