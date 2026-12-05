@@ -9,15 +9,26 @@ import {
   Text,
   View,
 } from "react-native";
+<<<<<<< HEAD
 import { useTheme } from "../context/themeContext";
 import AuthInput from "../components/AuthInput";
 import CustomButton from "../components/CustomButton";
 import { useAuth } from "../context/AuthContext";
+=======
+
+import AuthInput from "../components/AuthInput";
+import CustomButton from "../components/CustomButton";
+import { useAuth } from "../context/authContext";
+import { useTheme } from "../context/themeContext";
+>>>>>>> 80ff63f4fe2de931ee7e95fb191d73abdeb0dea3
 
 export default function Register() {
   const { colors } = useTheme();
   const { signUp } = useAuth();
+<<<<<<< HEAD
   const { register } = useAuth();
+=======
+>>>>>>> 80ff63f4fe2de931ee7e95fb191d73abdeb0dea3
   const router = useRouter();
 
   const [name, setName] = useState("");
@@ -27,19 +38,28 @@ export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+<<<<<<< HEAD
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleRegister = async async () => {
+=======
+
+  const handleRegister = async () => {
+>>>>>>> 80ff63f4fe2de931ee7e95fb191d73abdeb0dea3
     setMessage("");
     const displayName = name.trim();
     const normalizedEmail = email.trim();
 
+<<<<<<< HEAD
     if (
       !displayName ||
       !normalizedEmail ||
       !password ||
       !confirmPassword
     ) {
+=======
+    if (!name.trim() || !email.trim() || !password || !confirmPassword) {
+>>>>>>> 80ff63f4fe2de931ee7e95fb191d73abdeb0dea3
       setMessage("Please fill in all fields.");
       return;
     }
@@ -59,6 +79,7 @@ export default function Register() {
       return;
     }
 
+<<<<<<< HEAD
     setIsSubmitting(true);
 
     try {
@@ -72,6 +93,22 @@ export default function Register() {
       );
     } finally {
       setIsSubmitting(false);
+=======
+    try {
+      setIsLoading(true);
+
+      await signUp(name.trim(), email.trim().toLowerCase(), password);
+
+      router.replace("/(tabs)/home");
+    } catch (error) {
+      if (error instanceof Error) {
+        setMessage(error.message);
+      } else {
+        setMessage("Registration failed. Please try again.");
+      }
+    } finally {
+      setIsLoading(false);
+>>>>>>> 80ff63f4fe2de931ee7e95fb191d73abdeb0dea3
     }
   };
 
@@ -161,6 +198,7 @@ export default function Register() {
             />
 
             <CustomButton
+<<<<<<< HEAD
               title={isSubmitting ? "Creating account..." : "Register"}
               onPress={() => void handleRegister()}
               disabled={isSubmitting}
@@ -175,6 +213,15 @@ export default function Register() {
                 {message}
               </Text>
             )}
+=======
+              title={isLoading ? "Registering..." : "Register"}
+              onPress={handleRegister}
+              disabled={isLoading}
+              style={styles.registerButton}
+            />
+
+            {message !== "" && <Text style={styles.message}>{message}</Text>}
+>>>>>>> 80ff63f4fe2de931ee7e95fb191d73abdeb0dea3
 
             <View style={styles.loginContainer}>
               <Text style={{ color: colors.mutedText }}>
