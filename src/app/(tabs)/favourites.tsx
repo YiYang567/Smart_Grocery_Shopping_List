@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -7,10 +8,9 @@ import {
   Text,
   View,
 } from "react-native";
-import { useRouter } from "expo-router";
 
-import CustomButton from "../../components/CustomButton";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
+import CustomButton from "../../components/CustomButton";
 import { useFavourites } from "../../context/favouritesContext";
 import { useTheme } from "../../context/themeContext";
 import { sharedStyles } from "../../styles/sharedStyles";
@@ -95,7 +95,7 @@ export default function Favourites() {
                   {item.name}
                 </Text>
                 <Text style={[styles.itemInfo, { color: colors.mutedText }]}>
-                  {item.category} · {item.quantity} × {item.price.toFixed(2)}
+                  {item.category} · {item.quantity}
                 </Text>
               </View>
               <View style={styles.actions}>
