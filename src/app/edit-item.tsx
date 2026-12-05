@@ -49,7 +49,11 @@ export default function EditItemScreen() {
                 router.replace("/item-test");
               }
             }}
-            style={[styles.button, { backgroundColor: colors.primary }]}
+            style={[
+              sharedStyles.itemFormButton,
+              styles.button,
+              { backgroundColor: colors.primary },
+            ]}
           >
             <Text style={[sharedStyles.buttonText, { color: colors.onPrimary }]}>
               Go back
@@ -378,7 +382,11 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
           <Pressable
             accessibilityRole="button"
             onPress={handleSave}
-            style={[styles.button, { backgroundColor: colors.primary }]}
+            style={[
+              sharedStyles.itemFormButton,
+              styles.button,
+              { backgroundColor: colors.primary },
+            ]}
           >
             <Text style={[sharedStyles.buttonText, { color: colors.onPrimary }]}>
               Save Changes
@@ -389,6 +397,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
             accessibilityRole="button"
             onPress={goBack}
             style={[
+              sharedStyles.itemFormButton,
               styles.button,
               { borderWidth: 1, borderColor: colors.border },
             ]}
@@ -401,6 +410,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
             accessibilityRole="button"
             onPress={() => setShowDeleteConfirm(true)}
             style={[
+              sharedStyles.itemFormButton,
               styles.button,
               {
                 borderWidth: 1,
@@ -443,7 +453,11 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
             <Pressable
               accessibilityRole="button"
               onPress={handleConfirmDelete}
-              style={[styles.button, { backgroundColor: colors.danger }]}
+              style={[
+                sharedStyles.itemFormButton,
+                styles.button,
+                { backgroundColor: colors.danger },
+              ]}
             >
               <Text style={[sharedStyles.buttonText, { color: "#FFFFFF" }]}>
                 Delete
@@ -454,6 +468,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
               accessibilityRole="button"
               onPress={() => setShowDeleteConfirm(false)}
               style={[
+                sharedStyles.itemFormButton,
                 styles.button,
                 {
                   borderWidth: 1,
@@ -558,9 +573,6 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   button: {
-    alignItems: "center",
-    padding: 16,
-    borderRadius: 10,
     marginTop: 12,
   },
   modalOverlay: {

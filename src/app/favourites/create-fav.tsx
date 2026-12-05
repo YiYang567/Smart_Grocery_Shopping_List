@@ -7,6 +7,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -15,6 +16,19 @@ import { useFavourites } from "../../context/favouritesContext";
 import { useTheme } from "../../context/themeContext";
 import type { Favourite } from "../../types/favourites";
 import { sharedStyles } from "../../styles/sharedStyles";
+
+const ITEM_CATEGORIES = [
+  { label: "Fruits", value: "Fruits", color: "#4CAF50" },
+  { label: "Vegetables", value: "Vegetables", color: "#2E7D32" },
+  { label: "Dairy", value: "Dairy", color: "#2196F3" },
+  { label: "Meat & Fish", value: "Meat & Fish", color: "#F44336" },
+  { label: "Bakery", value: "Bakery", color: "#FF9800" },
+  { label: "Drinks", value: "Drinks", color: "#00BCD4" },
+  { label: "Snacks", value: "Snacks", color: "#9C27B0" },
+  { label: "Frozen Foods", value: "Frozen Foods", color: "#3F51B5" },
+  { label: "Household", value: "Household", color: "#607D8B" },
+  { label: "Other", value: "Other", color: "#FFC107" },
+];
 
 export default function CreateFavourite() {
   const router = useRouter();
@@ -35,11 +49,15 @@ export default function CreateFavourite() {
 
   const [name, setName] = useState("");
   const [category, setCategory] = useState("");
+  const [categoryDropdownVisible, setCategoryDropdownVisible] = useState(false);
   const [quantity, setQuantity] = useState("1");
   const [price, setPrice] = useState("");
   const [error, setError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
 
+  const selectedCategory = ITEM_CATEGORIES.find(
+    (item) => item.value === category,
+  );
 
   useEffect(() => {
     if (!existingFavourite) {
@@ -189,23 +207,103 @@ export default function CreateFavourite() {
         <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
           {t("favouriteForm.category")}
         </Text>
-        <TextInput
-          accessibilityLabel={t("favouriteForm.category")}
-          autoCapitalize="words"
-          maxLength={50}
-          onChangeText={setCategory}
-          placeholder={t("favouriteForm.categoryPlaceholder")}
-          placeholderTextColor={colors.mutedText}
-          style={[
-            sharedStyles.formInput,
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Select category"
+          accessibilityState={{ expanded: categoryDropdownVisible }}
+          onPress={() => setCategoryDropdownVisible((visible) => !visible)}
+          style={({ pressed }) => [
+            sharedStyles.categoryPicker,
             {
               backgroundColor: colors.card,
               borderColor: colors.border,
-              color: colors.text,
+              opacity: pressed ? 0.7 : 1,
             },
           ]}
-          value={category}
-        />
+        >
+          <View style={sharedStyles.categorySelected}>
+            {selectedCategory ? (
+              <View
+                style={[
+                  sharedStyles.categoryDot,
+                  { backgroundColor: selectedCategory.color },
+                ]}
+              />
+            ) : null}
+            <Text
+              style={[
+                sharedStyles.categoryPickerText,
+                {
+                  color: selectedCategory
+                    ? selectedCategory.color
+                    : colors.mutedText,
+                },
+              ]}
+            >
+              {selectedCategory
+                ? selectedCategory.label
+                : "Select a category"}
+            </Text>
+          </View>
+          <Text style={[sharedStyles.dropdownArrow, { color: colors.text }]}>
+            {categoryDropdownVisible ? "▲" : "▼"}
+          </Text>
+        </Pressable>
+
+        {categoryDropdownVisible ? (
+          <View
+            style={[
+              sharedStyles.categoryDropdown,
+              {
+                backgroundColor: colors.card,
+                borderColor: colors.border,
+              },
+            ]}
+          >
+            {ITEM_CATEGORIES.map((item) => (
+              <Pressable
+                key={item.value}
+                accessibilityRole="button"
+                accessibilityLabel={item.label}
+                onPress={() => {
+                  setCategory(item.value);
+                  setCategoryDropdownVisible(false);
+                  setError("");
+                }}
+                style={({ pressed }) => [
+                  sharedStyles.categoryOption,
+                  {
+                    backgroundColor: pressed
+                      ? colors.background
+                      : "transparent",
+                  },
+                ]}
+              >
+                <View
+                  style={[
+                    sharedStyles.categoryDot,
+                    { backgroundColor: item.color },
+                  ]}
+                />
+                <Text
+                  style={[
+                    sharedStyles.categoryOptionText,
+                    { color: colors.text },
+                  ]}
+                >
+                  {item.label}
+                </Text>
+                {category === item.value ? (
+                  <Text
+                    style={[sharedStyles.checkMark, { color: item.color }]}
+                  >
+                    ✓
+                  </Text>
+                ) : null}
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
 
         <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
           {t("favouriteForm.quantity")}
