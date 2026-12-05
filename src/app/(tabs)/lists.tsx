@@ -1,10 +1,19 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
+import AppImage from "../../components/AppImage";
 import ShoppingListCard from "../../components/ShoppingListCard";
 import { useShoppingItems } from "../../context/shoppingItemsContext";
 import { useTheme } from "../../context/themeContext";
+import { sharedStyles } from "../../styles/sharedStyles";
 
 type ShoppingList = {
   id: string;
@@ -16,6 +25,8 @@ export default function Lists() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
+  const { width: screenWidth } = useWindowDimensions();
+  const listImageWidth = Math.min(screenWidth - 40, 450);
   const { newList } = useLocalSearchParams<{ newList?: string }>();
 
   const [shoppingLists, setShoppingLists] = useState<ShoppingList[]>([
@@ -40,12 +51,15 @@ export default function Lists() {
   }, [newList, router]);
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <Text style={[styles.title, { color: colors.text }]}>
+    <ScrollView
+      style={{ backgroundColor: colors.background }}
+      contentContainerStyle={styles.content}
+    >
+      <Text style={[sharedStyles.sectionTitle, { color: colors.text }]}>
         {t("listsScreen.title")}
       </Text>
 
-      <Text style={[styles.subtitle, { color: colors.mutedText }]}>
+      <Text style={[sharedStyles.collectionSubtitle, { color: colors.mutedText }]}>
         {t("listsScreen.subtitle")}
       </Text>
 
@@ -53,7 +67,7 @@ export default function Lists() {
         style={[styles.createButton, { backgroundColor: colors.primary }]}
         onPress={() => router.push("/list/create")}
       >
-        <Text style={[styles.buttonText, { color: colors.onPrimary }]}>
+        <Text style={[sharedStyles.buttonText, { color: colors.onPrimary }]}>
           + Create New List
         </Text>
       </Pressable>
@@ -75,23 +89,22 @@ export default function Lists() {
           }
         />
       ))}
-    </View>
+
+      <View style={styles.imageContainer}>
+        <AppImage
+          source={require("../../../assets/images/list-page-image.jpeg")}
+          width={listImageWidth}
+          height={listImageWidth * 0.56}
+        />
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  content: {
+    flexGrow: 1,
     padding: 20,
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: "bold",
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 16,
-    marginBottom: 20,
   },
   createButton: {
     padding: 15,
@@ -99,8 +112,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 20,
   },
-  buttonText: {
-    fontSize: 16,
-    fontWeight: "600",
+  imageContainer: {
+    alignItems: "center",
+    marginTop: 8,
   },
 });

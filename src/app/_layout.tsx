@@ -16,7 +16,7 @@ export default function RootLayout() {
               <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
               <Stack.Screen name="list/create" options={{ headerShown: false }} />
               <Stack.Screen
-                name="favourites/create"
+                name="favourites/create-fav"
                 options={{ headerShown: false }}
               />
             </Stack>

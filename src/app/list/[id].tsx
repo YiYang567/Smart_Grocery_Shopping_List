@@ -8,6 +8,7 @@ import ListHeader from "../../components/ListHeader";
 import PriceSummary from "../../components/PriceSummary";
 import ShoppingItem from "../../components/ShoppingItem";
 import { useTheme } from "../../context/themeContext";
+import { sharedStyles } from "../../styles/sharedStyles";
 
 export default function ListDetailsScreen() {
   const router = useRouter();
@@ -61,7 +62,7 @@ export default function ListDetailsScreen() {
       <FlatList
         data={listItems}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={sharedStyles.itemFormContent}
         ListHeaderComponent={
           <View>
             <ListHeader title={listTitle} itemCount={listItems.length} />
@@ -77,7 +78,7 @@ export default function ListDetailsScreen() {
                 },
               ]}
             >
-              <Text style={[styles.addButtonText, { color: colors.onPrimary }]}>
+              <Text style={[sharedStyles.buttonText, { color: colors.onPrimary }]}>
                 + Add Item
               </Text>
             </Pressable>
@@ -107,18 +108,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  content: {
-    padding: 20,
-    paddingBottom: 40,
-  },
   addButton: {
     alignItems: "center",
     padding: 14,
     borderRadius: 10,
     marginBottom: 16,
-  },
-  addButtonText: {
-    fontSize: 16,
-    fontWeight: "600",
   },
 });

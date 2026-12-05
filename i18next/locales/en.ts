@@ -17,8 +17,8 @@ const en = {
   },
 
   home: {
-    title: "Smart Grocery Shopping List",
-    welcome: "Welcome to your smart grocery shopping list!",
+    title: "ShopMart", 
+    welcome: "Never Forget Things Again!",
     description: "Create and manage your shopping lists easily.",
   },
 

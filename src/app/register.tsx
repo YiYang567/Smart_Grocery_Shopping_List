@@ -8,17 +8,22 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from "react-native";
 import { useTheme } from "../context/themeContext";
 import AuthInput from "../components/AuthInput";
 import CustomButton from "../components/CustomButton";
 import { useAuth } from "../context/AuthContext";
+import { authStyles } from "../styles/authStyles";
+import AppImage from "../components/AppImage";
 
 export default function Register() {
   const { colors } = useTheme();
   const { register } = useAuth();
   const router = useRouter();
+  const { width: screenWidth } = useWindowDimensions();
+  const registerImageWidth = Math.min(screenWidth - 48, 450);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -81,19 +86,17 @@ export default function Register() {
   return (
     <KeyboardAvoidingView
       style={[
-        styles.container,
+        authStyles.container,
         { backgroundColor: colors.background },
       ]}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={authStyles.scrollContent}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.content}>
-          <Text style={styles.logo}>🛒</Text>
-
-          <Text style={[styles.title, { color: colors.text }]}>
+        <View style={authStyles.content}>
+          <Text style={[authStyles.title, { color: colors.text }]}>
             Create Account
           </Text>
 
@@ -101,7 +104,7 @@ export default function Register() {
             Join us and start shopping!
           </Text>
 
-          <View style={styles.form}>
+          <View style={authStyles.form}>
             <AuthInput
               label="Full Name"
               placeholder="Enter your full name"
@@ -126,7 +129,7 @@ export default function Register() {
               autoCorrect={false}
             />
 
-            <View style={styles.passwordSection}>
+            <View style={authStyles.passwordSection}>
               <AuthInput
                 label="Password"
                 placeholder="At least 6 characters"
@@ -141,10 +144,10 @@ export default function Register() {
               />
 
               <Pressable
-                style={styles.showPasswordButton}
+                style={authStyles.showPasswordButton}
                 onPress={() => setShowPassword(!showPassword)}
               >
-                <Text style={styles.showPasswordText}>
+                <Text style={authStyles.showPasswordText}>
                   {showPassword ? "Hide" : "Show"}
                 </Text>
               </Pressable>
@@ -166,28 +169,38 @@ export default function Register() {
               title={isSubmitting ? "Creating account..." : "Register"}
               onPress={() => void handleRegister()}
               disabled={isSubmitting}
-              style={styles.registerButton}
+              style={{ backgroundColor: colors.primary }}
+              textStyle={{ color: colors.onPrimary }}
             />
 
             {message !== "" && (
               <Text
                 accessibilityRole="alert"
-                style={[styles.message, { color: colors.danger }]}
+                style={[authStyles.message, { color: colors.danger }]}
               >
                 {message}
               </Text>
             )}
 
-            <View style={styles.loginContainer}>
+            <View style={authStyles.footerContainer}>
               <Text style={{ color: colors.mutedText }}>
                 Already have an account?
               </Text>
 
               <Pressable onPress={handleLogin}>
-                <Text style={styles.loginText}>
+                <Text style={authStyles.footerLink}>
                   {" "}Login
                 </Text>
               </Pressable>
+              
+            </View>
+            <View style={styles.imageContainer}>
+              <AppImage
+                source={require("../../assets/images/register-image.jpeg")}
+                width={registerImageWidth}
+                height={registerImageWidth * 0.56}
+                resizeMode="cover"
+              />
             </View>
           </View>
         </View>
@@ -197,85 +210,17 @@ export default function Register() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-
-  scrollContent: {
-    flexGrow: 1,
-    justifyContent: "center",
-    padding: 24,
-  },
-
-  content: {
-    width: "100%",
-    maxWidth: 450,
-    alignSelf: "center",
-  },
-
-  logo: {
-    fontSize: 48,
-    textAlign: "center",
-    marginBottom: 20,
-  },
-
-  title: {
-    fontSize: 28,
-    fontWeight: "bold",
-    textAlign: "center",
-    marginBottom: 8,
-  },
-
   subtitle: {
     fontSize: 16,
     textAlign: "center",
     marginBottom: 30,
   },
 
-  form: {
-    width: "100%",
-  },
-
-  passwordSection: {
-    position: "relative",
-  },
-
   passwordInputContainer: {
     marginBottom: 18,
   },
-
-  showPasswordButton: {
-    position: "absolute",
-    right: 14,
-    top: 38,
-    zIndex: 1,
-  },
-
-  showPasswordText: {
-    color: "#4A90E2",
-    fontWeight: "600",
-  },
-
-  registerButton: {
-    backgroundColor: "#4A90E2",
-    marginTop: 8,
-  },
-
-  message: {
-    fontSize: 14,
-    textAlign: "center",
-    marginTop: 16,
-  },
-
-  loginContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
+  imageContainer: {
     alignItems: "center",
-    marginTop: 25,
-  },
-
-  loginText: {
-    color: "#4A90E2",
-    fontWeight: "bold",
+    marginTop: 20,
   },
 });

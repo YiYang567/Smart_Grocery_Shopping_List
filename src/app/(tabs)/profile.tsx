@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import CustomButton from "../../components/CustomButton";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/themeContext";
+import { sharedStyles } from "../../styles/sharedStyles";
 
 export default function Profile() {
   const { colors } = useTheme();
@@ -88,7 +89,7 @@ export default function Profile() {
         onPress={() => void handleLogout()}
         disabled={isSubmitting}
         style={[styles.button, { backgroundColor: colors.danger }]}
-        textStyle={[styles.buttonText, { color: colors.onPrimary }]}
+        textStyle={[sharedStyles.buttonText, { color: colors.onPrimary }]}
       />
 
       {message ? (
@@ -153,10 +154,6 @@ const styles = StyleSheet.create({
     minHeight: 50,
     borderRadius: 10,
     marginTop: 8,
-  },
-  buttonText: {
-    fontSize: 16,
-    fontWeight: "600",
   },
   message: {
     marginTop: 16,

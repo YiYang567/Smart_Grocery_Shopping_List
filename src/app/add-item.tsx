@@ -14,6 +14,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useShoppingItems } from "../context/shoppingItemsContext";
 import { useTheme } from "../context/themeContext";
+import { sharedStyles } from "../styles/sharedStyles";
 
 export default function AddItemScreen() {
   const router = useRouter();
@@ -120,7 +121,7 @@ export default function AddItemScreen() {
   return (
     <SafeAreaView
       edges={["bottom", "left", "right"]}
-      style={[styles.container, { backgroundColor: colors.background }]}
+      style={[sharedStyles.itemFormContainer, { backgroundColor: colors.background }]}
     >
       <Stack.Screen
         options={{
@@ -133,17 +134,17 @@ export default function AddItemScreen() {
       />
 
       <KeyboardAvoidingView
-        style={styles.container}
+        style={sharedStyles.itemFormContainer}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView
-          contentContainerStyle={styles.content}
+          contentContainerStyle={sharedStyles.itemFormContent}
           keyboardShouldPersistTaps="handled"
         >
-          <Text style={[styles.label, { color: colors.text }]}>Item name</Text>
+          <Text style={[sharedStyles.formLabel, { color: colors.text }]}>Item name</Text>
           <TextInput
             accessibilityLabel="Item name"
-            style={[styles.input, inputColors]}
+            style={[sharedStyles.itemFormInput, inputColors]}
             value={name}
             onChangeText={setName}
             placeholder="e.g. Apples"
@@ -151,10 +152,10 @@ export default function AddItemScreen() {
             maxLength={100}
           />
 
-          <Text style={[styles.label, { color: colors.text }]}>Quantity</Text>
+          <Text style={[sharedStyles.formLabel, { color: colors.text }]}>Quantity</Text>
           <TextInput
             accessibilityLabel="Quantity"
-            style={[styles.input, inputColors]}
+            style={[sharedStyles.itemFormInput, inputColors]}
             value={quantity}
             onChangeText={setQuantity}
             keyboardType="decimal-pad"
@@ -162,10 +163,10 @@ export default function AddItemScreen() {
             placeholderTextColor={colors.mutedText}
           />
 
-          <Text style={[styles.label, { color: colors.text }]}>Category</Text>
+          <Text style={[sharedStyles.formLabel, { color: colors.text }]}>Category</Text>
           <TextInput
             accessibilityLabel="Category"
-            style={[styles.input, inputColors]}
+            style={[sharedStyles.itemFormInput, inputColors]}
             value={category}
             onChangeText={setCategory}
             placeholder="e.g. Fruit"
@@ -173,13 +174,13 @@ export default function AddItemScreen() {
             maxLength={50}
           />
 
-          <Text style={[styles.label, { color: colors.text }]}>
+          <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
             Unit price (€)
           </Text>
 
           <TextInput
             accessibilityLabel="Unit price in euros"
-            style={[styles.input, inputColors]}
+            style={[sharedStyles.itemFormInput, inputColors]}
             value={unitPrice}
             onChangeText={setUnitPrice}
             keyboardType="decimal-pad"
@@ -187,24 +188,24 @@ export default function AddItemScreen() {
             placeholderTextColor={colors.mutedText}
           />
 
-          <Text style={[styles.label, { color: colors.text }]}>
+          <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
             Estimated subtotal
           </Text>
 
-          <Text style={[styles.subtotal, { color: colors.primary }]}>
+          <Text style={[sharedStyles.itemSubtotal, { color: colors.primary }]}>
             {validSubtotal && subtotalCents !== null
               ? `€${(subtotalCents / 100).toFixed(2)}`
               : "—"}
           </Text>
 
-          <Text style={[styles.hint, { color: colors.mutedText }]}>
+          <Text style={[sharedStyles.itemFormHint, { color: colors.mutedText }]}>
             Unit price × quantity. Calculated automatically.
           </Text>
 
           {error !== "" && (
             <Text
               accessibilityRole="alert"
-              style={[styles.error, { color: colors.danger }]}
+              style={[sharedStyles.itemFormError, { color: colors.danger }]}
             >
               {error}
             </Text>
@@ -222,7 +223,7 @@ export default function AddItemScreen() {
                 },
               ]}
             >
-              <Text style={[styles.buttonText, { color: colors.onPrimary }]}>
+              <Text style={[sharedStyles.buttonText, { color: colors.onPrimary }]}>
                 Add Item
               </Text>
             </Pressable>
@@ -239,7 +240,7 @@ export default function AddItemScreen() {
                 },
               ]}
             >
-              <Text style={[styles.buttonText, { color: colors.text }]}>
+              <Text style={[sharedStyles.buttonText, { color: colors.text }]}>
                 Cancel
               </Text>
             </Pressable>
@@ -251,34 +252,6 @@ export default function AddItemScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  content: {
-    padding: 20,
-    paddingBottom: 40,
-  },
-  label: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 8,
-  },
-  input: {
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 16,
-    marginBottom: 18,
-  },
-  hint: {
-    fontSize: 13,
-    marginBottom: 16,
-  },
-  error: {
-    fontSize: 14,
-    marginBottom: 16,
-  },
   buttons: {
     gap: 12,
     marginTop: 8,
@@ -287,14 +260,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     padding: 16,
     borderRadius: 10,
-  },
-  buttonText: {
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  subtotal: {
-    fontSize: 24,
-    fontWeight: "bold",
-    marginBottom: 8,
   },
 });
