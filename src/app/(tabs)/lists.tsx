@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import {
+  Modal,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -100,6 +101,15 @@ const handleConfirmDelete = () => {
   />
 ))}
 
+<View style={styles.imageContainer}>
+  <AppImage
+    source={require("../../../assets/images/list-page-image.jpeg")}
+    width={listImageWidth}
+    height={listImageWidth * 0.56}
+    resizeMode="cover"
+  />
+</View>
+
 <Modal
   visible={listToDelete !== null}
   transparent
@@ -130,7 +140,7 @@ const handleConfirmDelete = () => {
         onPress={handleConfirmDelete}
         style={[styles.modalButton, { backgroundColor: colors.danger }]}
       >
-        <Text style={[styles.buttonText, { color: "#FFFFFF" }]}>
+        <Text style={[sharedStyles.buttonText, { color: "#FFFFFF" }]}>
           Delete List
         </Text>
       </Pressable>
@@ -146,14 +156,14 @@ const handleConfirmDelete = () => {
           },
         ]}
       >
-        <Text style={[styles.buttonText, { color: colors.text }]}>
+        <Text style={[sharedStyles.buttonText, { color: colors.text }]}>
           Keep List
         </Text>
       </Pressable>
     </View>
   </View>
 </Modal>
-    </View>
+    </ScrollView>
   );
 }
 
