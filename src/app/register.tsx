@@ -1,6 +1,5 @@
-
-import { useState } from "react";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -17,6 +16,7 @@ import { useAuth } from "../context/AuthContext";
 
 export default function Register() {
   const { colors } = useTheme();
+  const { signUp } = useAuth();
   const { register } = useAuth();
   const router = useRouter();
 
@@ -26,9 +26,10 @@ export default function Register() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleRegister = async () => {
+  const handleRegister = async async () => {
     setMessage("");
     const displayName = name.trim();
     const normalizedEmail = email.trim();
@@ -43,13 +44,13 @@ export default function Register() {
       return;
     }
 
-    if (!normalizedEmail.includes("@")) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setMessage("Please enter a valid email address.");
       return;
     }
 
-    if (password.length < 6) {
-      setMessage("Password must be at least 6 characters.");
+    if (password.length < 8) {
+      setMessage("Password must be at least 8 characters.");
       return;
     }
 
@@ -80,10 +81,7 @@ export default function Register() {
 
   return (
     <KeyboardAvoidingView
-      style={[
-        styles.container,
-        { backgroundColor: colors.background },
-      ]}
+      style={[styles.container, { backgroundColor: colors.background }]}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
@@ -129,7 +127,7 @@ export default function Register() {
             <View style={styles.passwordSection}>
               <AuthInput
                 label="Password"
-                placeholder="At least 6 characters"
+                placeholder="At least 8 characters"
                 value={password}
                 onChangeText={(value) => {
                   setPassword(value);
@@ -184,9 +182,7 @@ export default function Register() {
               </Text>
 
               <Pressable onPress={handleLogin}>
-                <Text style={styles.loginText}>
-                  {" "}Login
-                </Text>
+                <Text style={styles.loginText}> Login</Text>
               </Pressable>
             </View>
           </View>

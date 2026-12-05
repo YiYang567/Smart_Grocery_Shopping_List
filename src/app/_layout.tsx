@@ -5,17 +5,26 @@ import "../../i18next/i18next";
 import { FavouritesProvider } from "../context/favouritesContext";
 import { ShoppingItemsProvider } from "../context/shoppingItemsContext";
 import { ThemeProvider } from "../context/themeContext";
+
+export const unstable_settings = {
+  initialRouteName: "login",
+};
 import { ShoppingListsProvider } from "../context/shoppingListsContext";
 
 export default function RootLayout() {
   return (
     <ThemeProvider>
       <AuthProvider>
+        <AuthProvider>
         <FavouritesProvider>
           <ShoppingListsProvider>
             <ShoppingItemsProvider>
               <Stack>
-                <Stack.Screen
+          <Stack.Screen name="login" options={{ headerShown: false }} />
+
+          <Stack.Screen name="register" options={{ headerShown: false }} />
+
+                  <Stack.Screen
                   name="(tabs)"
                   options={{ headerShown: false }}
                 />
@@ -27,7 +36,8 @@ export default function RootLayout() {
                   name="favourites/create"
                   options={{ headerShown: false }}
                 />
-              </Stack>
+                </Stack>
+      </AuthProvider>
             </ShoppingItemsProvider>
           </ShoppingListsProvider>
         </FavouritesProvider>

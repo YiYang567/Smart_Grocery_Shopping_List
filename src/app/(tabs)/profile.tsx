@@ -1,3 +1,16 @@
+import { useRouter } from "expo-router";
+import { useEffect, useState } from "react";
+import {
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+
+import { useAuth } from "../../context/authContext";
 import { useState } from "react";
 
 import { ScrollView, StyleSheet, Text, View } from "react-native";
@@ -52,6 +65,22 @@ export default function Profile() {
       </View>
     );
   }
+  const { user, isLoading, updateProfile, signOut } = useAuth();
+  const router = useRouter();
+
+  const [name, setName] = useState("");
+  const [bio, setBio] = useState("");
+  const [isEditing, setIsEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [logoutMessage, setLogoutMessage] = useState("");
+
+  useEffect(() => {
+    if (user) {
+      setName(user.displayName);
+      setBio(user.bio ?? "");
+    }
+  }, [user]);
 
   const initials =
     user.displayName
