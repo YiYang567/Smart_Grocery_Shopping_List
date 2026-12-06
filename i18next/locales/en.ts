@@ -6,6 +6,7 @@ const en = {
     edit: "Edit",
     add: "Add",
     close: "Close",
+    saving: "Saving...",
   },
 
   navigation: {
@@ -62,9 +63,25 @@ const en = {
     saveFailed: "The favourite could not be saved.",
   },
 
-  profile:{
-    title:"My Profile",
-    subtitle:"This is my profile."
+  profile: {
+    title: "My Profile",
+    subtitle: "This is my profile.",
+    name: "Full Name",
+    email: "Email Address",
+    editName: "Edit full name",
+    editEmail: "Edit email address",
+    emailHint: "Use this address the next time you sign in.",
+    nameRequired: "Enter your name.",
+    emailRequired: "Enter your email address.",
+    invalidName: "Name must be 1-100 characters.",
+    invalidEmail: "Enter a valid email address.",
+    nameUpdated: "Your name was updated.",
+    emailUpdated: "Your email was updated. Use the new address next time you sign in.",
+    updateFailed: "Could not update your profile.",
+    loading: "Loading profile...",
+    signIn: "Sign in from Home to view your profile.",
+    logout: "Log Out",
+    loggingOut: "Logging out...",
   },
 
   settings: {
@@ -73,6 +90,9 @@ const en = {
     changeLanguage: "Change language",
     english: "English",
     finnish: "Finnish",
+    appearance: "Appearance",
+    lightMode: "Light Mode",
+    darkMode: "Dark Mode",
   },
 
   shopping: {

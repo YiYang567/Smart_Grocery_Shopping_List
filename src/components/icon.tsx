@@ -3,6 +3,8 @@ import type { ColorValue, StyleProp, ViewStyle } from "react-native";
 
 const icon = {
     check: { ios: "checkmark", android: "check", web: "check" },
+    person: { ios: "person.fill", android: "person", web: "person" },
+    email: { ios: "envelope.fill", android: "mail", web: "mail" },
     sun: {ios: "sun.max.fill", android: "light_mode", web: "light_mode" },
     moon: {ios: "moon.fill", android: "dark_mode", web: "dark_mode" },
     globe: { ios: "globe", android: "language", web: "language" },

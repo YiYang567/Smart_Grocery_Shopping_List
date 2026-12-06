@@ -11,6 +11,7 @@ import {
 
 import { useShoppingLists } from "../../context/shoppingListsContext";
 import { useTheme } from "../../context/themeContext";
+import { sharedStyles } from "../../styles/sharedStyles";
 
 export default function EditListScreen() {
   const router = useRouter();
@@ -48,11 +49,11 @@ export default function EditListScreen() {
 
   return (
     <View
-      style={[styles.container, { backgroundColor: colors.background }]}
+      style={[sharedStyles.paddedScreen, { backgroundColor: colors.background }]}
     >
       <Stack.Screen options={{ title: "Edit Shopping List" }} />
 
-      <Text style={[styles.label, { color: colors.text }]}>
+      <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
         List name
       </Text>
 
@@ -78,7 +79,7 @@ export default function EditListScreen() {
           { backgroundColor: colors.primary },
         ]}
       >
-        <Text style={[styles.saveButtonText, { color: colors.onPrimary }]}>
+        <Text style={[sharedStyles.buttonText, { color: colors.onPrimary }]}>
           Save Changes
         </Text>
       </Pressable>
@@ -87,15 +88,6 @@ export default function EditListScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-  },
-  label: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 8,
-  },
   input: {
     borderWidth: 1,
     borderRadius: 10,
@@ -107,9 +99,5 @@ const styles = StyleSheet.create({
     padding: 15,
     borderRadius: 10,
     alignItems: "center",
-  },
-  saveButtonText: {
-    fontSize: 16,
-    fontWeight: "600",
   },
 });

@@ -189,10 +189,6 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     marginBottom: 16,
   },
-  addButtonText: {
-    fontSize: 16,
-    fontWeight: "600",
-  },
   filterButton: {
     flex: 1,
     alignItems: "center",
