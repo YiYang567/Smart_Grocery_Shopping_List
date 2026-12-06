@@ -1,6 +1,5 @@
-
-import { useState } from "react";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -11,35 +10,50 @@ import {
   View,
 } from "react-native";
 
-import { useTheme } from "../context/themeContext";
 import AuthInput from "../components/AuthInput";
 import CustomButton from "../components/CustomButton";
+import { authStyles } from "../styles/authStyles";
+import AppLogo from "../components/AppLogo";
 
 export default function Login() {
   const { colors } = useTheme();
+  const { t } = useTranslation();
   const router = useRouter();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     setMessage("");
 
-    if (!email.trim() || !password.trim()) {
+    if (!email.trim() || !password) {
       setMessage("Please enter your email and password.");
       return;
     }
 
-    if (!email.includes("@")) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setMessage("Please enter a valid email address.");
       return;
     }
 
-    setMessage(
-      "Login function will be connected to the backend later."
-    );
+    try {
+      setIsLoading(true);
+
+      await signIn(email.trim().toLowerCase(), password);
+
+      router.replace("/(tabs)/home");
+    } catch (error) {
+      if (error instanceof Error) {
+        setMessage(error.message);
+      } else {
+        setMessage("Login failed. Please try again.");
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleRegister = () => {
@@ -49,19 +63,24 @@ export default function Login() {
   return (
     <KeyboardAvoidingView
       style={[
-        styles.container,
+        authStyles.container,
         { backgroundColor: colors.background },
       ]}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={authStyles.scrollContent}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.content}>
-          <Text style={styles.logo}>🛒</Text>
+        <View style={authStyles.content}>
+          <View style={styles.branding}>
+            <AppLogo size={110} />
+            <Text style={[styles.brandTitle, { color: colors.brand }]}>
+              {t("home.title")}
+            </Text>
+          </View>
 
-          <Text style={[styles.title, { color: colors.text }]}>
+          <Text style={[authStyles.title, { color: colors.text }]}>
             Welcome Back!
           </Text>
 
@@ -69,7 +88,7 @@ export default function Login() {
             Sign in to your account
           </Text>
 
-          <View style={styles.form}>
+          <View style={authStyles.form}>
             <AuthInput
               label="Email"
               placeholder="Enter your email"
@@ -83,7 +102,7 @@ export default function Login() {
               autoCorrect={false}
             />
 
-            <View style={styles.passwordSection}>
+            <View style={authStyles.passwordSection}>
               <AuthInput
                 label="Password"
                 placeholder="Enter your password"
@@ -98,34 +117,35 @@ export default function Login() {
               />
 
               <Pressable
-                style={styles.showPasswordButton}
+                style={authStyles.showPasswordButton}
                 onPress={() => setShowPassword(!showPassword)}
               >
-                <Text style={styles.showPasswordText}>
+                <Text style={authStyles.showPasswordText}>
                   {showPassword ? "Hide" : "Show"}
                 </Text>
               </Pressable>
             </View>
 
             <CustomButton
-              title="Login"
+              title={isLoading ? "Logging in..." : "Login"}
               onPress={handleLogin}
-              style={styles.loginButton}
+              style={{ backgroundColor: colors.primary }}
+              textStyle={{ color: colors.onPrimary }}
             />
 
             {message !== "" && (
-              <Text style={styles.message}>
+              <Text style={[authStyles.message, styles.message]}>
                 {message}
               </Text>
             )}
 
-            <View style={styles.registerContainer}>
+            <View style={authStyles.footerContainer}>
               <Text style={{ color: colors.mutedText }}>
                 Don't have an account?
               </Text>
 
               <Pressable onPress={handleRegister}>
-                <Text style={styles.registerText}>
+                <Text style={authStyles.footerLink}>
                   {" "}Register
                 </Text>
               </Pressable>
@@ -138,85 +158,27 @@ export default function Login() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-
-  scrollContent: {
-    flexGrow: 1,
-    justifyContent: "center",
-    padding: 24,
-  },
-
-  content: {
-    width: "100%",
-    maxWidth: 450,
-    alignSelf: "center",
-  },
-
-  logo: {
-    fontSize: 48,
-    textAlign: "center",
+  branding: {
+    alignItems: "center",
     marginBottom: 20,
   },
-
-  title: {
-    fontSize: 28,
+  brandTitle: {
+    fontSize: 24,
     fontWeight: "bold",
     textAlign: "center",
-    marginBottom: 8,
+    marginTop: 8,
   },
-
   subtitle: {
     fontSize: 16,
     textAlign: "center",
     marginBottom: 35,
   },
 
-  form: {
-    width: "100%",
-  },
-
-  passwordSection: {
-    position: "relative",
-  },
-
   passwordInputContainer: {
     marginBottom: 25,
   },
 
-  showPasswordButton: {
-    position: "absolute",
-    right: 14,
-    top: 38,
-    zIndex: 1,
-  },
-
-  showPasswordText: {
-    color: "#4A90E2",
-    fontWeight: "600",
-  },
-
-  loginButton: {
-    backgroundColor: "#4A90E2",
-  },
-
   message: {
     color: "#4A90E2",
-    fontSize: 14,
-    textAlign: "center",
-    marginTop: 16,
-  },
-
-  registerContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    marginTop: 25,
-  },
-
-  registerText: {
-    color: "#4A90E2",
-    fontWeight: "bold",
   },
 });

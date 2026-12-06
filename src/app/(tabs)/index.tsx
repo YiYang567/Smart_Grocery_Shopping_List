@@ -2,8 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { useTheme } from "../../context/themeContext";
-
-
+import { sharedStyles } from "../../styles/sharedStyles";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -11,15 +10,15 @@ export default function Home() {
   
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <Text style={[styles.title, { color: colors.text }]}>
+      <Text style={[sharedStyles.homeTitle, { color: colors.brand }]}>
         {t("home.title")}
       </Text>
 
-      <Text style={[styles.welcome, { color: colors.text }]}>
+      <Text style={[sharedStyles.homeWelcome, { color: colors.text }]}>
         {t("home.welcome")}
       </Text>
 
-      <Text style={[styles.description, { color: colors.mutedText }]}>
+      <Text style={[sharedStyles.homeDescription, { color: colors.mutedText }]}>
         {t("home.description")}
       </Text>
       
@@ -33,20 +32,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     padding: 20,
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: "bold",
-    textAlign: "center",
-    marginBottom: 16,
-  },
-  welcome: {
-    fontSize: 18,
-    textAlign: "center",
-    marginBottom: 10,
-  },
-  description: {
-    fontSize: 16,
-    textAlign: "center",
   },
 });

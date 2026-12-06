@@ -3,6 +3,7 @@ export type ThemeColors = {
   card: string;
   text: string;
   mutedText: string;
+  brand: string;
   primary: string;
   onPrimary: string;
   danger: string;
@@ -15,17 +16,20 @@ export const Colors: Record<"light" | "dark", ThemeColors> = {
     card: "#FFFFFF",
     text: "#1A1C1E",
     mutedText: "#6B7280",
-    primary: "#2563EB",
+    brand: "#2E7D32",
+    primary: "#2E7D32",
     onPrimary: "#FFFFFF",
     danger: "#DC2626",
     border: "#E2E4E8",
+    
   },
   dark: {
     background: "#111315",
     card: "#1D2024",
     text: "#F3F4F6",
     mutedText: "#9CA3AF",
-    primary: "#60A5FA",
+    brand: "#81C784",
+    primary: "#81C784",
     onPrimary: "#0B1220",
     danger: "#F87171",
     border: "#2E3238",

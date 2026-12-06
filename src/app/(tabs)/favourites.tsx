@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -7,12 +8,12 @@ import {
   Text,
   View,
 } from "react-native";
-import { useRouter } from "expo-router";
 
-import CustomButton from "../../components/CustomButton";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
+import CustomButton from "../../components/CustomButton";
 import { useFavourites } from "../../context/favouritesContext";
 import { useTheme } from "../../context/themeContext";
+import { sharedStyles } from "../../styles/sharedStyles";
 
 export default function Favourites() {
   const { t } = useTranslation();
@@ -42,20 +43,20 @@ export default function Favourites() {
 
   return (
     <View
-      style={[styles.container, { backgroundColor: colors.background }]}
+      style={[sharedStyles.paddedScreen, { backgroundColor: colors.background }]}
     >
-      <Text style={[styles.title, { color: colors.text }]}>
+      <Text style={[sharedStyles.sectionTitle, { color: colors.text }]}>
         {t("favourites.title")}
       </Text>
-      <Text style={[styles.subtitle, { color: colors.mutedText }]}>
+      <Text style={[sharedStyles.collectionSubtitle, { color: colors.mutedText }]}>
         {t("favourites.subtitle")}
       </Text>
 
       <CustomButton
         title={t("favourites.add")}
-        onPress={() => router.push("/favourites/create")}
+        onPress={() => router.push("/favourites/create-fav")}
         style={[styles.addButton, { backgroundColor: colors.primary }]}
-        textStyle={[styles.addButtonText, { color: colors.onPrimary }]}
+        textStyle={[sharedStyles.buttonText, { color: colors.onPrimary }]}
       />
 
       {actionError ? (
@@ -94,7 +95,7 @@ export default function Favourites() {
                   {item.name}
                 </Text>
                 <Text style={[styles.itemInfo, { color: colors.mutedText }]}>
-                  {item.category} · {item.quantity} × {item.price.toFixed(2)}
+                  {item.category} · {item.quantity}
                 </Text>
               </View>
               <View style={styles.actions}>
@@ -103,7 +104,7 @@ export default function Favourites() {
                   accessibilityLabel={`${t("common.edit")} ${item.name}`}
                   onPress={() =>
                     router.push({
-                      pathname: "/favourites/create",
+                      pathname: "/favourites/create-fav",
                       params: { id: item.id },
                     })
                   }
@@ -154,29 +155,12 @@ export default function Favourites() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: "bold",
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 16,
-    marginBottom: 20,
-  },
   addButton: {
     minHeight: 52,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 16,
-  },
-  addButtonText: {
-    fontSize: 16,
-    fontWeight: "600",
   },
   listContent: {
     flexGrow: 1,

@@ -9,17 +9,23 @@ import ListHeader from "../../components/ListHeader";
 import PriceSummary from "../../components/PriceSummary";
 import ShoppingItem from "../../components/ShoppingItem";
 import { useTheme } from "../../context/themeContext";
+import { sharedStyles } from "../../styles/sharedStyles";
 
 type ItemFilter = "All" | "Remaining" | "Purchased";
 
 const FILTER_OPTIONS: ItemFilter[] = ["All", "Remaining", "Purchased"];
 
 export default function ListDetailsScreen() {
+
   const router = useRouter();
-  const { id, title } = useLocalSearchParams<{
-    id: string;
-    title?: string;
+
+  const { id: routeId, title } = useLocalSearchParams<{
+    id: string | string[];
+    title?: string | string[];
   }>();
+
+  const id = Array.isArray(routeId) ? routeId[0] : routeId;
+  const listTitleParam = Array.isArray(title) ? title[0] : title;
 
   const { colors } = useTheme();
   const { items, togglePurchased } = useShoppingItems();
@@ -27,7 +33,7 @@ export default function ListDetailsScreen() {
   const [activeFilter, setActiveFilter] = useState<ItemFilter>("All");
 
   const listTitle =
-    title ||
+    listTitleParam ||
     (id === "1"
       ? "Weekly Groceries"
       : id === "2"
@@ -131,7 +137,7 @@ export default function ListDetailsScreen() {
       <FlatList
         data={filteredItems}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={sharedStyles.itemFormContent}
         ListHeaderComponent={
           <View>
             <ListHeader title={listTitle} itemCount={listItems.length} />
@@ -147,7 +153,7 @@ export default function ListDetailsScreen() {
                 },
               ]}
             >
-              <Text style={[styles.addButtonText, { color: colors.onPrimary }]}>
+              <Text style={[sharedStyles.buttonText, { color: colors.onPrimary }]}>
                 + Add Item
               </Text>
             </Pressable>
@@ -176,10 +182,6 @@ export default function ListDetailsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  content: {
-    padding: 20,
-    paddingBottom: 40,
   },
   addButton: {
     alignItems: "center",

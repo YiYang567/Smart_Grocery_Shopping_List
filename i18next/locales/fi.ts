@@ -17,7 +17,7 @@ const fi = {
   },
 
   home: {
-    title: "Älykäs ostoslista",
+    title: "KauppaKeskus",
     welcome: "Tervetuloa käyttämään älykästä ostoslistaa!",
     description: "Luo ja hallinnoi ostoslistojasi helposti.",
   },

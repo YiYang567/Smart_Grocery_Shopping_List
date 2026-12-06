@@ -1,51 +1,63 @@
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
+import AppImage from "../../components/AppImage";
 import ShoppingListCard from "../../components/ShoppingListCard";
 import { useShoppingItems } from "../../context/shoppingItemsContext";
+import { useShoppingLists } from "../../context/shoppingListsContext";
 import { useTheme } from "../../context/themeContext";
+import { sharedStyles } from "../../styles/sharedStyles";
 
-type ShoppingList = {
-  id: string;
-  title: string;
-  itemCount: number;
-};
 
 export default function Lists() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
+  const { width: screenWidth } = useWindowDimensions();
+  const listImageWidth = Math.min(screenWidth - 40, 450);
   const { newList } = useLocalSearchParams<{ newList?: string }>();
 
-  const [shoppingLists, setShoppingLists] = useState<ShoppingList[]>([
-    { id: "1", title: "Weekly Groceries", itemCount: 5 },
-    { id: "2", title: "Weekend Shopping", itemCount: 3 },
-  ]);
-  const { items } = useShoppingItems();
+  const { shoppingLists, deleteList } = useShoppingLists();
+  const { items, deleteItem } = useShoppingItems();
 
-  useEffect(() => {
-    if (typeof newList === "string" && newList.trim()) {
-      setShoppingLists((currentLists) => [
-        ...currentLists,
-        {
-          id: Date.now().toString(),
-          title: newList.trim(),
-          itemCount: 0,
-        },
-      ]);
+const [listToDelete, setListToDelete] = useState<{
+  id: string;
+  title: string;
+} | null>(null);
 
-      router.setParams({ newList: undefined });
-    }
-  }, [newList, router]);
+const handleDeleteList = (id: string, title: string) => {
+  setListToDelete({ id, title });
+};
+
+const handleConfirmDelete = () => {
+  if (!listToDelete) return;
+
+  items
+    .filter((item) => item.listId === listToDelete.id)
+    .forEach((item) => deleteItem(item.id));
+
+  deleteList(listToDelete.id);
+  setListToDelete(null);
+};
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <Text style={[styles.title, { color: colors.text }]}>
+    <ScrollView
+      style={{ backgroundColor: colors.background }}
+      contentContainerStyle={styles.content}
+    >
+      <Text style={[sharedStyles.sectionTitle, { color: colors.text }]}>
         {t("listsScreen.title")}
       </Text>
 
-      <Text style={[styles.subtitle, { color: colors.mutedText }]}>
+      <Text style={[sharedStyles.collectionSubtitle, { color: colors.mutedText }]}>
         {t("listsScreen.subtitle")}
       </Text>
 
@@ -53,45 +65,102 @@ export default function Lists() {
         style={[styles.createButton, { backgroundColor: colors.primary }]}
         onPress={() => router.push("/list/create")}
       >
-        <Text style={[styles.buttonText, { color: colors.onPrimary }]}>
+        <Text style={[sharedStyles.buttonText, { color: colors.onPrimary }]}>
           + Create New List
         </Text>
       </Pressable>
 
       {shoppingLists.map((list) => (
-        <ShoppingListCard
-          key={list.id}
-          title={list.title}
-          itemCount={items.filter((item) => item.listId === list.id).length}
-          onPress={() =>
-            router.push({
-              pathname: "/list/[id]",
-              params: {
-                id: list.id,
-                title: list.title,
-                itemCount: list.itemCount.toString(),
-              },
-            })
-          }
-        />
-      ))}
+  <ShoppingListCard
+    key={list.id}
+    title={list.title}
+    itemCount={items.filter((item) => item.listId === list.id).length}
+    onPress={() =>
+      router.push({
+        pathname: "/list/[id]",
+        params: {
+          id: list.id,
+          title: list.title,
+          itemCount: items
+            .filter((item) => item.listId === list.id)
+            .length.toString(),
+        },
+      })
+    }
+    onEdit={() =>
+      router.push({
+        pathname: "/list/edit",
+        params: {
+          id: list.id,
+          title: list.title,
+        },
+      })
+    }
+    onDelete={() => handleDeleteList(list.id, list.title)}
+  />
+))}
+
+<Modal
+  visible={listToDelete !== null}
+  transparent
+  animationType="fade"
+  onRequestClose={() => setListToDelete(null)}
+>
+  <View style={styles.modalOverlay}>
+    <View
+      style={[
+        styles.modalCard,
+        {
+          backgroundColor: colors.card,
+          borderColor: colors.border,
+        },
+      ]}
+    >
+      <Text style={[styles.modalTitle, { color: colors.text }]}>
+        Delete shopping list?
+      </Text>
+
+      <Text style={[styles.modalMessage, { color: colors.mutedText }]}>
+        Delete "{listToDelete?.title}"? All items in this list will also
+        be deleted. This cannot be undone.
+      </Text>
+
+      <Pressable
+        accessibilityRole="button"
+        onPress={handleConfirmDelete}
+        style={[styles.modalButton, { backgroundColor: colors.danger }]}
+      >
+        <Text style={[styles.buttonText, { color: "#FFFFFF" }]}>
+          Delete List
+        </Text>
+      </Pressable>
+
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => setListToDelete(null)}
+        style={[
+          styles.modalButton,
+          {
+            borderWidth: 1,
+            borderColor: colors.border,
+          },
+        ]}
+      >
+        <Text style={[styles.buttonText, { color: colors.text }]}>
+          Keep List
+        </Text>
+      </Pressable>
+    </View>
+  </View>
+</Modal>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  content: {
+    flexGrow: 1,
     padding: 20,
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: "bold",
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 16,
-    marginBottom: 20,
   },
   createButton: {
     padding: 15,
@@ -99,8 +168,40 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 20,
   },
-  buttonText: {
-    fontSize: 16,
-    fontWeight: "600",
+  imageContainer: {
+    alignItems: "center",
+    marginTop: 8,
   },
+
+  modalOverlay: {
+  flex: 1,
+  backgroundColor: "rgba(0, 0, 0, 0.5)",
+  justifyContent: "center",
+  alignItems: "center",
+  padding: 24,
+},
+modalCard: {
+  width: "100%",
+  maxWidth: 400,
+  padding: 24,
+  borderRadius: 16,
+  borderWidth: 1,
+},
+modalTitle: {
+  fontSize: 20,
+  fontWeight: "bold",
+  marginBottom: 12,
+},
+modalMessage: {
+  fontSize: 16,
+  lineHeight: 24,
+  marginBottom: 12,
+},
+modalButton: {
+  alignItems: "center",
+  padding: 16,
+  borderRadius: 10,
+  marginTop: 12,
+},
 });
+
