@@ -41,6 +41,55 @@ export const sharedStyles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 18,
   },
+  categoryPicker: {
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    marginBottom: 18,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  categorySelected: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  categoryPickerText: {
+    fontSize: 16,
+    fontWeight: "500",
+  },
+  dropdownArrow: {
+    fontSize: 12,
+  },
+  categoryDropdown: {
+    borderWidth: 1,
+    borderRadius: 10,
+    marginTop: -10,
+    marginBottom: 18,
+    overflow: "hidden",
+  },
+  categoryOption: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    gap: 10,
+  },
+  categoryDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
+  categoryOptionText: {
+    fontSize: 15,
+    flex: 1,
+  },
+  checkMark: {
+    fontSize: 18,
+    fontWeight: "bold",
+  },
   buttonText: {
     fontSize: 16,
     fontWeight: "600",
@@ -67,6 +116,11 @@ export const sharedStyles = StyleSheet.create({
   itemFormError: {
     fontSize: 14,
     marginBottom: 16,
+  },
+  itemFormButton: {
+    alignItems: "center",
+    padding: 16,
+    borderRadius: 10,
   },
   itemSubtotal: {
     fontSize: 24,

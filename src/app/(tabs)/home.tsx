@@ -15,7 +15,7 @@ import AuthInput from "../../components/AuthInput";
 import AppImage from "../../components/AppImage";
 import AppLogo from "../../components/AppLogo";
 import CustomButton from "../../components/CustomButton";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/authContext";
 import { useTheme } from "../../context/themeContext";
 import { authStyles } from "../../styles/authStyles";
 import { sharedStyles } from "../../styles/sharedStyles";

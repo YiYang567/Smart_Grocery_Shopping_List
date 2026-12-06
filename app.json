@@ -33,14 +33,17 @@
           "imageWidth": 76
         }
       ],
-<<<<<<< HEAD
       "expo-secure-store",
       "expo-image",
       "expo-status-bar",
-      "expo-web-browser"
-=======
-      "expo-secure-store"
->>>>>>> 80ff63f4fe2de931ee7e95fb191d73abdeb0dea3
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Group 8 to access your photos so you can choose a profile picture.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

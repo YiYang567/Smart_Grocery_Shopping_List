@@ -18,6 +18,10 @@ import {
   initializeSession,
   endSession,
 } from "../services/api";
+import {
+  updateCurrentUser,
+  type UserProfileChanges,
+} from "../services/userService";
 
 type AuthContextType = {
   user: User | null;
@@ -28,6 +32,7 @@ type AuthContextType = {
     displayName: string,
   ) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
+  updateProfile: (changes: UserProfileChanges) => Promise<void>;
   logout: () => Promise<void>;
 };
 
@@ -76,6 +81,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   }
 
+  async function handleUpdateProfile(changes: UserProfileChanges) {
+    if (!user) {
+      throw new Error("You must be signed in to update your profile.");
+    }
+
+    const updatedUser = await updateCurrentUser(changes);
+    setUser(updatedUser);
+  }
+
   return (
     <AuthContext.Provider
       value={{
@@ -83,6 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         loading,
         register: handleRegister,
         login: handleLogin,
+        updateProfile: handleUpdateProfile,
         logout: handleLogout,
       }}
     >

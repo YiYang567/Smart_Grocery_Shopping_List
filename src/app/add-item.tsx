@@ -187,7 +187,9 @@ export default function AddItemScreen() {
           />
 
           {/* Category dropdown */}
-          <Text style={[styles.label, { color: colors.text }]}>Category</Text>
+          <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
+            Category
+          </Text>
 
           <Pressable
             accessibilityRole="button"
@@ -197,16 +199,16 @@ export default function AddItemScreen() {
             }}
             onPress={() => setCategoryDropdownVisible(!categoryDropdownVisible)}
             style={({ pressed }) => [
-              styles.categoryPicker,
+              sharedStyles.categoryPicker,
               inputColors,
               { opacity: pressed ? 0.7 : 1 },
             ]}
           >
-            <View style={styles.categorySelected}>
+            <View style={sharedStyles.categorySelected}>
               {selectedCategory && (
                 <View
                   style={[
-                    styles.categoryDot,
+                    sharedStyles.categoryDot,
                     { backgroundColor: selectedCategory.color },
                   ]}
                 />
@@ -214,7 +216,7 @@ export default function AddItemScreen() {
 
               <Text
                 style={[
-                  styles.categoryPickerText,
+                  sharedStyles.categoryPickerText,
                   {
                     color: selectedCategory
                       ? selectedCategory.color
@@ -228,7 +230,7 @@ export default function AddItemScreen() {
               </Text>
             </View>
 
-            <Text style={[styles.dropdownArrow, { color: colors.text }]}>
+            <Text style={[sharedStyles.dropdownArrow, { color: colors.text }]}>
               {categoryDropdownVisible ? "▲" : "▼"}
             </Text>
           </Pressable>
@@ -236,7 +238,7 @@ export default function AddItemScreen() {
           {categoryDropdownVisible && (
             <View
               style={[
-                styles.categoryDropdown,
+                sharedStyles.categoryDropdown,
                 {
                   backgroundColor: colors.card,
                   borderColor: colors.border,
@@ -254,7 +256,7 @@ export default function AddItemScreen() {
                     setError("");
                   }}
                   style={({ pressed }) => [
-                    styles.categoryOption,
+                    sharedStyles.categoryOption,
                     {
                       backgroundColor: pressed
                         ? colors.background
@@ -264,19 +266,24 @@ export default function AddItemScreen() {
                 >
                   <View
                     style={[
-                      styles.categoryDot,
+                      sharedStyles.categoryDot,
                       { backgroundColor: item.color },
                     ]}
                   />
 
                   <Text
-                    style={[styles.categoryOptionText, { color: colors.text }]}
+                    style={[
+                      sharedStyles.categoryOptionText,
+                      { color: colors.text },
+                    ]}
                   >
                     {item.label}
                   </Text>
 
                   {category === item.value && (
-                    <Text style={[styles.checkMark, { color: item.color }]}>
+                    <Text
+                      style={[sharedStyles.checkMark, { color: item.color }]}
+                    >
                       ✓
                     </Text>
                   )}
@@ -327,7 +334,7 @@ export default function AddItemScreen() {
               accessibilityRole="button"
               onPress={handleSave}
               style={({ pressed }) => [
-                styles.button,
+                sharedStyles.itemFormButton,
                 {
                   backgroundColor: colors.primary,
                   opacity: pressed ? 0.7 : 1,
@@ -343,7 +350,7 @@ export default function AddItemScreen() {
               accessibilityRole="button"
               onPress={goBack}
               style={({ pressed }) => [
-                styles.button,
+                sharedStyles.itemFormButton,
                 {
                   borderWidth: 1,
                   borderColor: colors.border,
@@ -363,92 +370,8 @@ export default function AddItemScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  content: {
-    padding: 20,
-    paddingBottom: 40,
-  },
-  label: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 8,
-  },
-  input: {
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 16,
-    marginBottom: 18,
-  },
-
-  categoryPicker: {
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    marginBottom: 18,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  categorySelected: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-  },
-  categoryPickerText: {
-    fontSize: 16,
-    fontWeight: "500",
-  },
-  dropdownArrow: {
-    fontSize: 12,
-  },
-  categoryDropdown: {
-    borderWidth: 1,
-    borderRadius: 10,
-    marginTop: -10,
-    marginBottom: 18,
-    overflow: "hidden",
-  },
-  categoryOption: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    gap: 10,
-  },
-  categoryDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-  },
-  categoryOptionText: {
-    fontSize: 15,
-    flex: 1,
-  },
-  checkMark: {
-    fontSize: 18,
-    fontWeight: "bold",
-  },
-
-  hint: {
-    fontSize: 13,
-    marginBottom: 16,
-  },
-  error: {
-    fontSize: 14,
-    marginBottom: 16,
-  },
   buttons: {
     gap: 12,
     marginTop: 8,
-  },
-  button: {
-    alignItems: "center",
-    padding: 16,
-    borderRadius: 10,
   },
 });

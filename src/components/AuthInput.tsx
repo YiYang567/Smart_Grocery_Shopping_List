@@ -10,6 +10,7 @@ import {
 } from "react-native";
 
 import { useTheme } from "../context/themeContext";
+import { sharedStyles } from "../styles/sharedStyles";
 
 type AuthInputProps = TextInputProps & {
   label: string;
@@ -27,7 +28,7 @@ export default function AuthInput({
 
   return (
     <View style={[styles.container, containerStyle]}>
-      <Text style={[styles.label, { color: colors.text }]}>
+      <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
         {label}
       </Text>
 
@@ -53,11 +54,6 @@ const styles = StyleSheet.create({
   container: {
     width: "100%",
     marginBottom: 18,
-  },
-  label: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 8,
   },
   input: {
     height: 50,

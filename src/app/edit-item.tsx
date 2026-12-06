@@ -49,7 +49,11 @@ export default function EditItemScreen() {
                 router.replace("/item-test");
               }
             }}
-            style={[styles.button, { backgroundColor: colors.primary }]}
+            style={[
+              sharedStyles.itemFormButton,
+              styles.button,
+              { backgroundColor: colors.primary },
+            ]}
           >
             <Text style={[sharedStyles.buttonText, { color: colors.onPrimary }]}>
               Go back
@@ -235,18 +239,18 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
                       setCategoryDropdownVisible(!categoryDropdownVisible)
                     }
                     style={[
-                      styles.categoryPicker,
+                      sharedStyles.categoryPicker,
                       {
                         backgroundColor: colors.card,
                         borderColor: colors.border,
                       },
                     ]}
                   >
-                    <View style={styles.categorySelected}>
+                    <View style={sharedStyles.categorySelected}>
                       {selectedCategory && (
                         <View
                           style={[
-                            styles.categoryDot,
+                            sharedStyles.categoryDot,
                             { backgroundColor: selectedCategory.color },
                           ]}
                         />
@@ -254,7 +258,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
 
                       <Text
                         style={[
-                          styles.categoryPickerText,
+                          sharedStyles.categoryPickerText,
                           {
                             color: selectedCategory
                               ? selectedCategory.color
@@ -269,7 +273,10 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
                     </View>
 
                     <Text
-                      style={[styles.dropdownArrow, { color: colors.text }]}
+                      style={[
+                        sharedStyles.dropdownArrow,
+                        { color: colors.text },
+                      ]}
                     >
                       {categoryDropdownVisible ? "▲" : "▼"}
                     </Text>
@@ -278,7 +285,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
                   {categoryDropdownVisible && (
                     <View
                       style={[
-                        styles.categoryDropdown,
+                        sharedStyles.categoryDropdown,
                         {
                           backgroundColor: colors.card,
                           borderColor: colors.border,
@@ -296,7 +303,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
                             setError("");
                           }}
                           style={({ pressed }) => [
-                            styles.categoryOption,
+                            sharedStyles.categoryOption,
                             {
                               backgroundColor: pressed
                                 ? colors.background
@@ -306,14 +313,14 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
                         >
                           <View
                             style={[
-                              styles.categoryDot,
+                              sharedStyles.categoryDot,
                               { backgroundColor: entry.color },
                             ]}
                           />
 
                           <Text
                             style={[
-                              styles.categoryOptionText,
+                              sharedStyles.categoryOptionText,
                               { color: colors.text },
                             ]}
                           >
@@ -322,7 +329,10 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
 
                           {category === entry.value && (
                             <Text
-                              style={[styles.checkMark, { color: entry.color }]}
+                              style={[
+                                sharedStyles.checkMark,
+                                { color: entry.color },
+                              ]}
                             >
                               ✓
                             </Text>
@@ -340,7 +350,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
                   keyboardType={field.keyboardType}
                   maxLength={field.maxLength}
                   style={[
-                    styles.input,
+                    sharedStyles.itemFormInput,
                     {
                       color: colors.text,
                       backgroundColor: colors.card,
@@ -378,7 +388,11 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
           <Pressable
             accessibilityRole="button"
             onPress={handleSave}
-            style={[styles.button, { backgroundColor: colors.primary }]}
+            style={[
+              sharedStyles.itemFormButton,
+              styles.button,
+              { backgroundColor: colors.primary },
+            ]}
           >
             <Text style={[sharedStyles.buttonText, { color: colors.onPrimary }]}>
               Save Changes
@@ -389,6 +403,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
             accessibilityRole="button"
             onPress={goBack}
             style={[
+              sharedStyles.itemFormButton,
               styles.button,
               { borderWidth: 1, borderColor: colors.border },
             ]}
@@ -401,6 +416,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
             accessibilityRole="button"
             onPress={() => setShowDeleteConfirm(true)}
             style={[
+              sharedStyles.itemFormButton,
               styles.button,
               {
                 borderWidth: 1,
@@ -443,7 +459,11 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
             <Pressable
               accessibilityRole="button"
               onPress={handleConfirmDelete}
-              style={[styles.button, { backgroundColor: colors.danger }]}
+              style={[
+                sharedStyles.itemFormButton,
+                styles.button,
+                { backgroundColor: colors.danger },
+              ]}
             >
               <Text style={[sharedStyles.buttonText, { color: "#FFFFFF" }]}>
                 Delete
@@ -454,6 +474,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
               accessibilityRole="button"
               onPress={() => setShowDeleteConfirm(false)}
               style={[
+                sharedStyles.itemFormButton,
                 styles.button,
                 {
                   borderWidth: 1,
@@ -473,94 +494,7 @@ function EditItemForm({ item }: { item: ShoppingItemData }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  content: {
-    padding: 20,
-    paddingBottom: 40,
-  },
-  label: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 8,
-  },
-  input: {
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 16,
-    marginBottom: 18,
-  },
-
-  categoryPicker: {
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    marginBottom: 18,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  categorySelected: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-  },
-  categoryPickerText: {
-    fontSize: 16,
-    fontWeight: "500",
-  },
-  dropdownArrow: {
-    fontSize: 12,
-  },
-  categoryDropdown: {
-    borderWidth: 1,
-    borderRadius: 10,
-    marginTop: -10,
-    marginBottom: 18,
-    overflow: "hidden",
-  },
-  categoryOption: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    gap: 10,
-  },
-  categoryDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-  },
-  categoryOptionText: {
-    fontSize: 15,
-    flex: 1,
-  },
-  checkMark: {
-    fontSize: 18,
-    fontWeight: "bold",
-  },
-
-  subtotal: {
-    fontSize: 24,
-    fontWeight: "bold",
-    marginBottom: 8,
-  },
-  hint: {
-    fontSize: 13,
-    marginBottom: 16,
-  },
-  error: {
-    fontSize: 14,
-    marginBottom: 16,
-  },
   button: {
-    alignItems: "center",
-    padding: 16,
-    borderRadius: 10,
     marginTop: 12,
   },
   modalOverlay: {

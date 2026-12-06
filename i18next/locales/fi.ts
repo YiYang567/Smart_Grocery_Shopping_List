@@ -6,6 +6,7 @@ const fi = {
     edit: "Muokkaa",
     add: "Lisää",
     close: "Sulje",
+    saving: "Tallennetaan...",
   },
 
   navigation: {
@@ -63,6 +64,23 @@ const fi = {
   profile: {
     title: "Profiili",
     subtitle: "Tämä on mun profiili.",
+    name: "Koko nimi",
+    email: "Sähköpostiosoite",
+    editName: "Muokkaa koko nimeä",
+    editEmail: "Muokkaa sähköpostiosoitetta",
+    emailHint: "Käytä tätä osoitetta seuraavalla kirjautumiskerralla.",
+    nameRequired: "Anna nimesi.",
+    emailRequired: "Anna sähköpostiosoitteesi.",
+    invalidName: "Nimen on oltava 1–100 merkkiä.",
+    invalidEmail: "Anna kelvollinen sähköpostiosoite.",
+    nameUpdated: "Nimi päivitettiin.",
+    emailUpdated:
+      "Sähköposti päivitettiin. Käytä uutta osoitetta seuraavalla kirjautumiskerralla.",
+    updateFailed: "Profiilia ei voitu päivittää.",
+    loading: "Ladataan profiilia...",
+    signIn: "Näet profiilisi kirjautumalla sisään etusivulta.",
+    logout: "Kirjaudu ulos",
+    loggingOut: "Kirjaudutaan ulos...",
   },
 
   settings: {
@@ -71,6 +89,9 @@ const fi = {
     changeLanguage: "Vaihda kieltä",
     english: "Englanti",
     finnish: "Suomi",
+    appearance: "Ulkoasu",
+    lightMode: "Vaalea tila",
+    darkMode: "Tumma tila",
   },
 
   shopping: {

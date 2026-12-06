@@ -13,6 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useTheme } from "../../context/themeContext";
 import { useShoppingLists } from "../../context/shoppingListsContext";
+import { sharedStyles } from "../../styles/sharedStyles";
 
 export default function CreateList() {
   const router = useRouter();

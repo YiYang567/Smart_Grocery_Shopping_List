@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 
 import { useTheme } from "../context/themeContext";
+import { sharedStyles } from "../styles/sharedStyles";
 
 type SummaryItem = {
   estimatedPrice: number;
@@ -48,7 +49,7 @@ export default function PriceSummary({ items }: PriceSummaryProps) {
         <Text style={[styles.label, { color: colors.mutedText }]}>
           Purchased
         </Text>
-        <Text style={[styles.amount, { color: colors.text }]}>
+        <Text style={[sharedStyles.buttonText, { color: colors.text }]}>
           {formatPrice(purchasedCents)}
         </Text>
       </View>
@@ -57,7 +58,7 @@ export default function PriceSummary({ items }: PriceSummaryProps) {
         <Text style={[styles.label, { color: colors.mutedText }]}>
           Remaining
         </Text>
-        <Text style={[styles.amount, { color: colors.primary }]}>
+        <Text style={[sharedStyles.buttonText, { color: colors.primary }]}>
           {formatPrice(remainingCents)}
         </Text>
       </View>
@@ -97,10 +98,6 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     flexShrink: 1,
-  },
-  amount: {
-    fontSize: 16,
-    fontWeight: "600",
   },
   totalRow: {
     flexDirection: "row",
