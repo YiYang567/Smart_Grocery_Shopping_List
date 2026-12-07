@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   KeyboardAvoidingView,
@@ -11,9 +11,9 @@ import {
   View,
 } from "react-native";
 
-import AuthInput from "../../components/AuthInput";
 import AppImage from "../../components/AppImage";
 import AppLogo from "../../components/AppLogo";
+import AuthInput from "../../components/AuthInput";
 import CustomButton from "../../components/CustomButton";
 import { useAuth } from "../../context/authContext";
 import { useTheme } from "../../context/themeContext";
@@ -52,7 +52,9 @@ export default function Home() {
       await login(normalizedEmail, password);
     } catch (error: unknown) {
       setMessage(
-        error instanceof Error ? error.message : "Login failed. Please try again.",
+        error instanceof Error
+          ? error.message
+          : "Login failed. Please try again.",
       );
     } finally {
       setIsSubmitting(false);

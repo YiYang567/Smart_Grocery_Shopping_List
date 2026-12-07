@@ -10,15 +10,19 @@ import {
   View,
 } from "react-native";
 
+import { useTranslation } from "react-i18next";
+import AppLogo from "../components/AppLogo";
 import AuthInput from "../components/AuthInput";
 import CustomButton from "../components/CustomButton";
+import { useAuth } from "../context/authContext";
+import { useTheme } from "../context/themeContext";
 import { authStyles } from "../styles/authStyles";
-import AppLogo from "../components/AppLogo";
 
 export default function Login() {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const router = useRouter();
+  const { login } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -42,7 +46,7 @@ export default function Login() {
     try {
       setIsLoading(true);
 
-      await signIn(email.trim().toLowerCase(), password);
+      await login(email.trim().toLowerCase(), password);
 
       router.replace("/(tabs)/home");
     } catch (error) {
@@ -62,10 +66,7 @@ export default function Login() {
 
   return (
     <KeyboardAvoidingView
-      style={[
-        authStyles.container,
-        { backgroundColor: colors.background },
-      ]}
+      style={[authStyles.container, { backgroundColor: colors.background }]}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
@@ -145,9 +146,7 @@ export default function Login() {
               </Text>
 
               <Pressable onPress={handleRegister}>
-                <Text style={authStyles.footerLink}>
-                  {" "}Register
-                </Text>
+                <Text style={authStyles.footerLink}> Register</Text>
               </Pressable>
             </View>
           </View>

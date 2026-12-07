@@ -1,11 +1,13 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { ImageSourcePropType } from "react-native";
 
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useEffect } from "react";
+import { ITEMS_CATALOG } from "../data/items";
 import type {
   ShoppingItemData,
   ShoppingItemInput,
 } from "../types/shoppingItem";
-import { ITEMS_CATALOG } from "../data/items";
 
 type ShoppingItemsContextType = {
   items: ShoppingItemData[];
@@ -80,9 +82,45 @@ const INITIAL_ITEMS: ShoppingItemData[] = [
     isPurchased: false,
   },
 ];
-
+const STORAGE_KEY = "@shopping_items";
 export function ShoppingItemsProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<ShoppingItemData[]>(INITIAL_ITEMS);
+
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Load saved shopping items when the app starts
+  useEffect(() => {
+    const loadItems = async () => {
+      try {
+        const savedItems = await AsyncStorage.getItem(STORAGE_KEY);
+
+        if (savedItems !== null) {
+          setItems(JSON.parse(savedItems) as ShoppingItemData[]);
+        }
+      } catch (error) {
+        console.error("Failed to load shopping items:", error);
+      } finally {
+        setIsLoaded(true);
+      }
+    };
+
+    loadItems();
+  }, []);
+
+  // Save shopping items whenever they change
+  useEffect(() => {
+    if (!isLoaded) return;
+
+    const saveItems = async () => {
+      try {
+        await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (error) {
+        console.error("Failed to save shopping items:", error);
+      }
+    };
+
+    saveItems();
+  }, [items, isLoaded]);
 
   const addItem = (input: ShoppingItemInput) => {
     const newItem: ShoppingItemData = {
@@ -129,7 +167,7 @@ export function ShoppingItemsProvider({ children }: { children: ReactNode }) {
         togglePurchased,
       }}
     >
-      {children}
+      {isLoaded ? children : null}
     </ShoppingItemsContext.Provider>
   );
 }
