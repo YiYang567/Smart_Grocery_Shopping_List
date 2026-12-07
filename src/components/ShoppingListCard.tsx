@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { useTheme } from "../context/themeContext";
@@ -105,7 +105,20 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     borderWidth: 1,
     borderRadius: 10,
+    ...Platform.select({
+      ios: {
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+      },
+      android: {
+        elevation: 3,
+      },
+      default: {},
+    }),
   },
+
   cardContent: {
     flex: 1,
   },
@@ -136,7 +149,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingVertical: 5,
   },
-    menuOption: {
+  menuOption: {
     paddingHorizontal: 14,
     paddingVertical: 12,
   },
