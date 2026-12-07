@@ -121,6 +121,7 @@ function RootNavigator() {
           name="favourites/create-fav"
           options={{ headerShown: false }}
         />
+        <Stack.Screen name="settings" options={{ headerShown: false }} />
       </Stack>
     </View>
   );

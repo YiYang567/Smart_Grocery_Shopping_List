@@ -20,6 +20,12 @@ const icon = {
     search: { ios: "magnifyingglass", android: "search", web: "search" },
     eye: { ios: "eye.fill", android: "visibility", web: "visibility" },
     eyeOff: { ios: "eye.slash.fill", android: "visibility_off", web: "visibility_off" },
+    bell: { ios: "bell.fill", android: "notifications", web: "notifications" },
+    help: { ios: "questionmark.circle.fill", android: "help", web: "help" },
+    privacy: { ios: "lock.fill", android: "lock", web: "lock" },
+    terms: { ios: "doc.text.fill", android: "description", web: "description" },
+    back: { ios: "chevron.left", android: "arrow_back", web: "arrow_back" },
+    chevron: { ios: "chevron.right", android: "chevron_right", web: "chevron_right" },
 } satisfies Record<string, SymbolViewProps["name"]>;
 
 export type IconName = keyof typeof icon;

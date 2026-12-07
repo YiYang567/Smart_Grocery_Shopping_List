@@ -7,6 +7,7 @@ const en = {
     add: "Add",
     close: "Close",
     saving: "Saving...",
+    ok: "OK",
   },
 
   navigation: {
@@ -99,6 +100,18 @@ const en = {
     appearance: "Appearance",
     lightMode: "Light Mode",
     darkMode: "Dark Mode",
+    notifications: "Notifications",
+    about: "About",
+    helpSupport: "Help & Support",
+    privacyPolicy: "Privacy Policy",
+    termsOfService: "Terms of Service",
+    openDescription: "Language, appearance and more.",
+    helpPlaceholder: "Support information will be available here soon.",
+    privacyPlaceholder: "Privacy policy information will be available here soon.",
+    termsPlaceholder: "Terms of service information will be available here soon.",
+    version: "Version {{version}}",
+    errorTitle: "Settings",
+    languageChangeFailed: "Could not change the language.",
   },
 
   shopping: {

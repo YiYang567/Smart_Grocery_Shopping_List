@@ -1,4 +1,4 @@
-import { Tabs } from "expo-router";
+import { Tabs, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
@@ -28,6 +28,24 @@ function ThemeToggle() {
   );
 }
 
+function SettingsShortcut() {
+  const router = useRouter();
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t("settings.title")}
+      onPress={() => router.push("/settings")}
+      hitSlop={10}
+      style={{ paddingHorizontal: 8, paddingVertical: 6 }}
+    >
+      <Icon name="settings" size={23} color={colors.text} />
+    </Pressable>
+  );
+}
+
 export default function TabLayout() {
   const { t } = useTranslation();
   const { scheme, colors } = useTheme();
@@ -44,6 +62,7 @@ export default function TabLayout() {
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
               <LanguageSelector />
               <ThemeToggle />
+              <SettingsShortcut />
             </View>
           ),
           tabBarStyle: {

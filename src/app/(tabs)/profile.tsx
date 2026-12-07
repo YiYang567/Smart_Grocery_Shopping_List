@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import {
-  Alert,
   Modal,
   Pressable,
   ScrollView,
@@ -11,6 +10,7 @@ import {
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { File, Paths } from "expo-file-system";
+import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 
 import CustomButton from "../../components/CustomButton";
@@ -24,8 +24,9 @@ const profileImageKey = (userId: string) => `@group-8/profile-image/${userId}`;
 type EditableProfileField = "displayName" | "email";
 
 export default function Profile() {
-  const { t, i18n } = useTranslation();
-  const { colors, scheme, toggleTheme } = useTheme();
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { colors } = useTheme();
   const { user, loading, logout, updateProfile } = useAuth();
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -37,12 +38,6 @@ export default function Profile() {
   const [isProfileSaving, setIsProfileSaving] = useState(false);
   const userId = user?.id;
   const avatarUrl = user?.avatarUrl;
-  const currentLanguage = (
-    i18n.resolvedLanguage ?? i18n.language
-  ).toLowerCase();
-  const languageLabel = currentLanguage.startsWith("fi")
-    ? t("settings.finnish")
-    : t("settings.english");
 
   useEffect(() => {
     let isActive = true;
@@ -177,51 +172,6 @@ export default function Profile() {
     }
   };
 
-  const handleLanguageChange = async (language: "en" | "fi") => {
-    setMessage("");
-    try {
-      await i18n.changeLanguage(language);
-    } catch (error: unknown) {
-      setMessage(
-        error instanceof Error ? error.message : "Could not change language.",
-      );
-    }
-  };
-
-  const showLanguageOptions = () => {
-    Alert.alert(t("settings.language"), undefined, [
-      {
-        text: t("settings.english"),
-        onPress: () => void handleLanguageChange("en"),
-      },
-      {
-        text: t("settings.finnish"),
-        onPress: () => void handleLanguageChange("fi"),
-      },
-      { text: t("common.cancel"), style: "cancel" },
-    ]);
-  };
-
-  const showAppearanceOptions = () => {
-    const changeAppearance = (appearance: "light" | "dark") => {
-      if (scheme !== appearance) {
-        toggleTheme();
-      }
-    };
-
-    Alert.alert(t("settings.appearance"), undefined, [
-      {
-        text: t("settings.lightMode"),
-        onPress: () => changeAppearance("light"),
-      },
-      {
-        text: t("settings.darkMode"),
-        onPress: () => changeAppearance("dark"),
-      },
-      { text: t("common.cancel"), style: "cancel" },
-    ]);
-  };
-
   const handleLogout = async () => {
     setMessage("");
     setIsSubmitting(true);
@@ -346,43 +296,18 @@ export default function Profile() {
 
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${t("settings.language")}, ${languageLabel}`}
-          onPress={showLanguageOptions}
-          style={[
-            styles.settingRow,
-            styles.settingRowBorder,
-            { borderBottomColor: colors.border },
-          ]}
-        >
-          <Icon name="globe" size={24} color={colors.primary} />
-          <View style={styles.settingText}>
-            <Text style={[styles.settingTitle, { color: colors.text }]}>
-              {t("settings.language")}
-            </Text>
-            <Text style={[styles.settingValue, { color: colors.mutedText }]}>
-              {languageLabel}
-            </Text>
-          </View>
-          <Text style={[styles.chevron, { color: colors.mutedText }]}>›</Text>
-        </Pressable>
-
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`${t("settings.appearance")}, ${t(`settings.${scheme}Mode`)}`}
-          onPress={showAppearanceOptions}
+          accessibilityLabel={t("settings.title")}
+          accessibilityHint={t("settings.openDescription")}
+          onPress={() => router.push("/settings")}
           style={styles.settingRow}
         >
-          <Icon
-            name={scheme === "dark" ? "moon" : "sun"}
-            size={24}
-            color={colors.primary}
-          />
+          <Icon name="settings" size={24} color={colors.primary} />
           <View style={styles.settingText}>
             <Text style={[styles.settingTitle, { color: colors.text }]}>
-              {t("settings.appearance")}
+              {t("settings.title")}
             </Text>
             <Text style={[styles.settingValue, { color: colors.mutedText }]}>
-              {t(`settings.${scheme}Mode`)}
+              {t("settings.openDescription")}
             </Text>
           </View>
           <Text style={[styles.chevron, { color: colors.mutedText }]}>›</Text>
