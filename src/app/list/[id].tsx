@@ -29,7 +29,7 @@ export default function ListDetailsScreen() {
   const listTitleParam = Array.isArray(title) ? title[0] : title;
 
   const { colors } = useTheme();
-  const { items, togglePurchased } = useShoppingItems();
+  const { items, togglePurchased, updateItemImage } = useShoppingItems();
 
   const [activeFilter, setActiveFilter] = useState<ItemFilter>("All");
 
@@ -179,6 +179,7 @@ export default function ListDetailsScreen() {
           <ShoppingItem
             {...item}
             onTogglePurchase={togglePurchased}
+            onImageChange={updateItemImage}
             onPress={handleEditItem}
           />
         )}

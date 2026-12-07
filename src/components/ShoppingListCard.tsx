@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { useTheme } from "../context/themeContext";
+import { sharedStyles } from "../styles/sharedStyles";
 
 type ShoppingListCardProps = {
   title: string;
@@ -70,12 +71,13 @@ export default function ShoppingListCard({
           onPress={() => setMenuVisible((visible) => !visible)}
           style={styles.menuButton}
         >
-          <Text style={[styles.menuIcon, { color: colors.text }]}>⋮</Text>
+          <Text style={[sharedStyles.menuIcon, { color: colors.text }]}>⋮</Text>
         </Pressable>
 
         {menuVisible && (
           <View
             style={[
+              sharedStyles.overflowMenu,
               styles.menu,
               {
                 backgroundColor: colors.card,
@@ -83,11 +85,17 @@ export default function ShoppingListCard({
               },
             ]}
           >
-            <Pressable style={styles.menuOption} onPress={handleEdit}>
+            <Pressable
+              style={[sharedStyles.menuOption, styles.menuOption]}
+              onPress={handleEdit}
+            >
               <Text style={{ color: colors.text }}>Edit List</Text>
             </Pressable>
 
-            <Pressable style={styles.menuOption} onPress={handleDelete}>
+            <Pressable
+              style={[sharedStyles.menuOption, styles.menuOption]}
+              onPress={handleDelete}
+            >
               <Text style={{ color: "#DC2626" }}>Delete List</Text>
             </Pressable>
           </View>
@@ -121,23 +129,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  menuIcon: {
-    fontSize: 24,
-    fontWeight: "bold",
-  },
   menu: {
-    position: "absolute",
     top: 35,
-    right: 0,
-    zIndex: 10,
-    elevation: 5,
-    minWidth: 130,
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingVertical: 5,
   },
-    menuOption: {
-    paddingHorizontal: 14,
+  menuOption: {
     paddingVertical: 12,
   },
   menuWrapper: {

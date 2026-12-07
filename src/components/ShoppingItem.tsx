@@ -1,8 +1,14 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type ImageSourcePropType,
+} from "react-native";
 
 import { useTheme } from "../context/themeContext";
 import CategoryBadge from "./CategoryBadge";
-import AppImage from "./AppImage";
+import ItemImagePicker from "./ItemImagePicker";
 
 export interface ShoppingItemProps {
   id: string;
@@ -10,9 +16,10 @@ export interface ShoppingItemProps {
   quantity: number;
   category: string;
   estimatedPrice: number;
-  image?: number;
+  image?: ImageSourcePropType;
   isPurchased: boolean;
   onTogglePurchase: (id: string) => void;
+  onImageChange: (id: string, image: ImageSourcePropType) => void;
   onPress: (id: string) => void;
 }
 
@@ -25,6 +32,7 @@ export default function ShoppingItem({
   image,
   isPurchased,
   onTogglePurchase,
+  onImageChange,
   onPress,
 }: ShoppingItemProps) {
   const { colors } = useTheme();
@@ -62,11 +70,12 @@ export default function ShoppingItem({
 
       {image !== undefined ? (
         <View style={styles.productImage}>
-          <AppImage
-            source={image}
-            width={56}
-            height={56}
-            borderRadius={10}
+          <ItemImagePicker
+            title={name}
+            image={image}
+            onImageSelected={(imageUri) =>
+              onImageChange(id, { uri: imageUri })
+            }
           />
         </View>
       ) : null}

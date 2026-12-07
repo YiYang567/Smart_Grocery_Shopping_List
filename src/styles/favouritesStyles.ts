@@ -47,24 +47,11 @@ export const favouritesStyles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  menuIcon: {
-    fontSize: 24,
-    fontWeight: "bold",
-  },
   menu: {
-    position: "absolute",
     top: 40,
-    right: 0,
-    zIndex: 10,
-    elevation: 5,
-    minWidth: 130,
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingVertical: 5,
   },
   menuOption: {
     minHeight: 44,
     justifyContent: "center",
-    paddingHorizontal: 14,
   },
 });

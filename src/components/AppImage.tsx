@@ -1,7 +1,12 @@
-import { Image, StyleSheet, View } from "react-native";
+import {
+  Image,
+  StyleSheet,
+  View,
+  type ImageSourcePropType,
+} from "react-native";
 
 type AppImageProps = {
-  source: any;
+  source: ImageSourcePropType;
   width?: number;
   height?: number;
   borderRadius?: number;

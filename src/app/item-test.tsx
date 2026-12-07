@@ -6,7 +6,7 @@ import { useShoppingItems } from "../context/shoppingItemsContext";
 
 export default function ItemTestScreen() {
   const router = useRouter();
-  const { items, togglePurchased } = useShoppingItems();
+  const { items, togglePurchased, updateItemImage } = useShoppingItems();
 
   const testItems = items.filter((item) => item.listId === "test");
 
@@ -30,6 +30,7 @@ export default function ItemTestScreen() {
           <ShoppingItem
             {...item}
             onTogglePurchase={togglePurchased}
+            onImageChange={updateItemImage}
             onPress={(id) =>
               router.push({
                 pathname: "/edit-item",

@@ -2,10 +2,11 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
-import AppImage from "./AppImage";
+import ItemImagePicker from "./ItemImagePicker";
 import { useFavourites } from "../context/favouritesContext";
 import { useTheme } from "../context/themeContext";
 import { ITEMS_CATALOG, type ItemsCatalogItem } from "../data/items";
+import { catalogStyles } from "../styles/CatalogStyles";
 
 type FavouriteCatalogPickerProps = {
   onAdded?: () => void;
@@ -21,6 +22,7 @@ export default function FavouriteCatalogPicker({
   const [search, setSearch] = useState("");
   const [pendingProductId, setPendingProductId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [customImages, setCustomImages] = useState<Record<string, string>>({});
 
   const filteredProducts = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
@@ -29,22 +31,50 @@ export default function FavouriteCatalogPicker({
     );
   }, [search]);
 
+  const findExistingFavourite = (product: ItemsCatalogItem) =>
+    favourites.find(
+      (favourite) =>
+        favourite.image === product.id ||
+        (favourite.name.trim().toLowerCase() ===
+          product.name.toLowerCase() &&
+          favourite.category === product.category),
+    );
+
+  const handleImageSelected = async (
+    product: ItemsCatalogItem,
+    imageUri: string,
+  ) => {
+    setActionError(null);
+    const existingFavourite = findExistingFavourite(product);
+
+    if (existingFavourite) {
+      try {
+        await updateFavourite(existingFavourite.id, { image: imageUri });
+      } catch (error) {
+        setActionError(
+          error instanceof Error ? error.message : t("favourites.error"),
+        );
+        return;
+      }
+    }
+
+    setCustomImages((current) => ({
+      ...current,
+      [product.id]: imageUri,
+    }));
+  };
+
   const addProductToFavourites = async (product: ItemsCatalogItem) => {
     setActionError(null);
     setPendingProductId(product.id);
 
     try {
-      const existingFavourite = favourites.find(
-        (favourite) =>
-          favourite.image === product.id ||
-          (favourite.name.trim().toLowerCase() ===
-            product.name.toLowerCase() &&
-            favourite.category === product.category),
-      );
+      const existingFavourite = findExistingFavourite(product);
+      const image = customImages[product.id] ?? product.id;
 
       if (existingFavourite) {
-        if (existingFavourite.image !== product.id) {
-          await updateFavourite(existingFavourite.id, { image: product.id });
+        if (existingFavourite.image !== image) {
+          await updateFavourite(existingFavourite.id, { image });
         }
       } else {
         await addFavourite({
@@ -54,7 +84,7 @@ export default function FavouriteCatalogPicker({
           quantity: 1,
           unitprice: product.unitPrice,
           price: product.unitPrice,
-          image: product.id,
+          image,
           isPurchased: false,
         });
       }
@@ -69,35 +99,39 @@ export default function FavouriteCatalogPicker({
   };
 
   const renderProduct = (product: ItemsCatalogItem) => {
-    const existingFavourite = favourites.find(
-      (favourite) =>
-        favourite.image === product.id ||
-        (favourite.name.trim().toLowerCase() === product.name.toLowerCase() &&
-          favourite.category === product.category),
-    );
-    const alreadyAdded = existingFavourite?.image === product.id;
+    const existingFavourite = findExistingFavourite(product);
+    const alreadyAdded = existingFavourite !== undefined;
     const isPending = pendingProductId === product.id;
     const isSaving = pendingProductId !== null;
+    const imageUri =
+      customImages[product.id] ??
+      (existingFavourite?.image && existingFavourite.image !== product.id
+        ? existingFavourite.image
+        : undefined);
+    const imageSource = imageUri ? { uri: imageUri } : product.image;
 
     return (
       <View
         key={product.id}
         style={[
-          styles.productCard,
+          catalogStyles.productCard,
           { backgroundColor: colors.card, borderColor: colors.border },
         ]}
       >
-        <AppImage
-          source={product.image}
-          width={56}
-          height={56}
-          borderRadius={10}
+        <ItemImagePicker
+          title={product.name}
+          image={imageSource}
+          onImageSelected={(image) =>
+            void handleImageSelected(product, image)
+          }
         />
-        <View style={styles.productDetails}>
-          <Text style={[styles.productName, { color: colors.text }]}>
+        <View style={catalogStyles.productDetails}>
+          <Text style={[catalogStyles.productName, { color: colors.text }]}>
             {product.name}
           </Text>
-          <Text style={[styles.productPrice, { color: colors.mutedText }]}>
+          <Text
+            style={[catalogStyles.productPrice, { color: colors.mutedText }]}
+          >
             €{product.unitPrice.toFixed(2)}
           </Text>
         </View>
@@ -155,6 +189,7 @@ export default function FavouriteCatalogPicker({
         placeholderTextColor={colors.mutedText}
         returnKeyType="search"
         style={[
+          catalogStyles.searchInput,
           styles.searchInput,
           {
             backgroundColor: colors.card,
@@ -168,7 +203,7 @@ export default function FavouriteCatalogPicker({
       {filteredProducts.length > 0 ? (
         filteredProducts.map(renderProduct)
       ) : (
-        <Text style={[styles.emptyMessage, { color: colors.mutedText }]}>
+        <Text style={[catalogStyles.emptyMessage, { color: colors.mutedText }]}>
           {t("favourites.catalogEmpty")}
         </Text>
       )}
@@ -199,31 +234,7 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     minHeight: 46,
-    borderWidth: 1,
     borderRadius: 23,
-    paddingHorizontal: 16,
-    marginBottom: 12,
-    fontSize: 16,
-  },
-  productCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 10,
-    marginBottom: 8,
-    borderWidth: 1,
-    borderRadius: 12,
-  },
-  productDetails: {
-    flex: 1,
-    marginHorizontal: 12,
-  },
-  productName: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 4,
-  },
-  productPrice: {
-    fontSize: 14,
   },
   addButton: {
     width: 40,
@@ -248,9 +259,5 @@ const styles = StyleSheet.create({
   addedHeartText: {
     fontSize: 24,
     lineHeight: 28,
-  },
-  emptyMessage: {
-    paddingVertical: 16,
-    textAlign: "center",
   },
 });

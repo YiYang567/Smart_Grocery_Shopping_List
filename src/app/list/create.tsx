@@ -60,7 +60,8 @@ export default function CreateList() {
 
         <TextInput
           style={[
-            styles.input,
+            sharedStyles.formInput,
+            styles.inputSpacing,
             {
               backgroundColor: colors.card,
               color: colors.text,
@@ -102,11 +103,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     marginBottom: 30,
   },
-  input: {
-    borderWidth: 1,
-    borderRadius: 10,
-    padding: 14,
-    fontSize: 16,
+  inputSpacing: {
     marginBottom: 24,
   },
   createButton: {

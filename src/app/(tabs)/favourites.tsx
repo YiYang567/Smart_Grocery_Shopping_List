@@ -8,10 +8,10 @@ import {
   View,
 } from "react-native";
 
-import AppImage from "../../components/AppImage";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
 import CustomButton from "../../components/CustomButton";
 import FavouriteCatalogPicker from "../../components/FavouriteCatalogPicker";
+import ItemImagePicker from "../../components/ItemImagePicker";
 import { useFavourites } from "../../context/favouritesContext";
 import { useTheme } from "../../context/themeContext";
 import { ITEMS_CATALOG } from "../../data/items";
@@ -27,6 +27,7 @@ export default function Favourites() {
     isLoading,
     loadError,
     removeFavourite,
+    updateFavourite,
   } = useFavourites();
   const [actionError, setActionError] = useState<string | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
@@ -43,6 +44,15 @@ export default function Favourites() {
 
   const confirmRemove = (id: string) => {
     setPendingDeleteId(id);
+  };
+
+  const updateFavouriteImage = (id: string, imageUri: string) => {
+    setActionError(null);
+    void updateFavourite(id, { image: imageUri }).catch((error: unknown) => {
+      setActionError(
+        error instanceof Error ? error.message : t("favourites.error"),
+      );
+    });
   };
 
   const listHeader = (
@@ -107,6 +117,9 @@ export default function Favourites() {
           const catalogProduct = ITEMS_CATALOG.find(
             (product) => product.id === item.image,
           );
+          const imageSource =
+            catalogProduct?.image ??
+            (item.image ? { uri: item.image } : undefined);
 
           return (
             <View
@@ -120,13 +133,15 @@ export default function Favourites() {
                 },
               ]}
             >
-              {catalogProduct ? (
+              {imageSource ? (
                 <View style={styles.itemImage}>
-                  <AppImage
-                    source={catalogProduct.image}
-                    width={54}
-                    height={54}
-                    borderRadius={10}
+                  <ItemImagePicker
+                    title={item.name}
+                    image={imageSource}
+                    size={54}
+                    onImageSelected={(imageUri) =>
+                      updateFavouriteImage(item.id, imageUri)
+                    }
                   />
                 </View>
               ) : null}
@@ -155,7 +170,7 @@ export default function Favourites() {
                   }
                   style={styles.menuButton}
                 >
-                  <Text style={[styles.menuIcon, { color: colors.text }]}>
+                  <Text style={[sharedStyles.menuIcon, { color: colors.text }]}>
                     ⋮
                   </Text>
                 </Pressable>
@@ -163,6 +178,7 @@ export default function Favourites() {
                   <View
                     style={[
                       styles.menu,
+                      sharedStyles.overflowMenu,
                       {
                         backgroundColor: colors.card,
                         borderColor: colors.border,
@@ -178,7 +194,7 @@ export default function Favourites() {
                           params: { id: item.id },
                         });
                       }}
-                      style={styles.menuOption}
+                      style={[sharedStyles.menuOption, styles.menuOption]}
                     >
                       <Text style={{ color: colors.text }}>
                         {t("common.edit")}
@@ -190,7 +206,7 @@ export default function Favourites() {
                         setOpenMenuId(null);
                         confirmRemove(item.id);
                       }}
-                      style={styles.menuOption}
+                      style={[sharedStyles.menuOption, styles.menuOption]}
                     >
                       <Text style={{ color: colors.danger }}>
                         {t("common.delete")}

@@ -94,6 +94,23 @@ export const sharedStyles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "600",
   },
+  overflowMenu: {
+    position: "absolute",
+    right: 0,
+    zIndex: 10,
+    elevation: 5,
+    minWidth: 130,
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingVertical: 5,
+  },
+  menuIcon: {
+    fontSize: 24,
+    fontWeight: "bold",
+  },
+  menuOption: {
+    paddingHorizontal: 14,
+  },
   itemFormContainer: {
     flex: 1,
   },

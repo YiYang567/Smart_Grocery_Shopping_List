@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
-import AppImage from "./AppImage";
 import { useShoppingItems } from "../context/shoppingItemsContext";
 import { useTheme } from "../context/themeContext";
 import { ITEMS_CATALOG, type ItemsCatalogItem } from "../data/items";
+import { catalogStyles } from "../styles/CatalogStyles";
+import ItemImagePicker from "./ItemImagePicker";
 
 type ItemCatalogPickerProps = {
   listId?: string;
@@ -22,6 +23,7 @@ export default function ItemCatalogPicker({
     Record<string, number>
   >({});
   const [error, setError] = useState("");
+  const [customImages, setCustomImages] = useState<Record<string, string>>({});
 
   const filteredProducts = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
@@ -77,7 +79,9 @@ export default function ItemCatalogPicker({
         unitPrice: product.unitPrice,
         estimatedPrice:
           Math.round(product.unitPrice * quantity * 100) / 100,
-        image: product.image,
+        image: customImages[product.id]
+          ? { uri: customImages[product.id] }
+          : product.image,
       });
     });
 
@@ -86,26 +90,35 @@ export default function ItemCatalogPicker({
 
   const renderProduct = (product: ItemsCatalogItem) => {
     const quantity = selectedQuantities[product.id] ?? 0;
+    const imageSource = customImages[product.id]
+      ? { uri: customImages[product.id] }
+      : product.image;
 
     return (
       <View
         key={product.id}
         style={[
-          styles.productCard,
+          catalogStyles.productCard,
           { backgroundColor: colors.card, borderColor: colors.border },
         ]}
       >
-        <AppImage
-          source={product.image}
-          width={56}
-          height={56}
-          borderRadius={10}
+        <ItemImagePicker
+          title={product.name}
+          image={imageSource}
+          onImageSelected={(imageUri) =>
+            setCustomImages((current) => ({
+              ...current,
+              [product.id]: imageUri,
+            }))
+          }
         />
-        <View style={styles.productDetails}>
-          <Text style={[styles.productName, { color: colors.text }]}>
+        <View style={catalogStyles.productDetails}>
+          <Text style={[catalogStyles.productName, { color: colors.text }]}>
             {product.name}
           </Text>
-          <Text style={[styles.productPrice, { color: colors.mutedText }]}>
+          <Text
+            style={[catalogStyles.productPrice, { color: colors.mutedText }]}
+          >
             €{product.unitPrice.toFixed(2)}
           </Text>
         </View>
@@ -182,6 +195,7 @@ export default function ItemCatalogPicker({
         placeholderTextColor={colors.mutedText}
         returnKeyType="search"
         style={[
+          catalogStyles.searchInput,
           styles.searchInput,
           {
             backgroundColor: colors.card,
@@ -195,7 +209,7 @@ export default function ItemCatalogPicker({
       {filteredProducts.length > 0 ? (
         filteredProducts.map(renderProduct)
       ) : (
-        <Text style={[styles.emptyMessage, { color: colors.mutedText }]}>
+        <Text style={[catalogStyles.emptyMessage, { color: colors.mutedText }]}>
           No products match your search.
         </Text>
       )}
@@ -223,6 +237,7 @@ export default function ItemCatalogPicker({
           Add to List{selectedCount > 0 ? ` (${selectedCount})` : ""}
         </Text>
       </Pressable>
+
     </View>
   );
 }
@@ -244,31 +259,7 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     minHeight: 48,
-    borderWidth: 1,
     borderRadius: 24,
-    paddingHorizontal: 16,
-    marginBottom: 12,
-    fontSize: 16,
-  },
-  productCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 10,
-    marginBottom: 8,
-    borderWidth: 1,
-    borderRadius: 12,
-  },
-  productDetails: {
-    flex: 1,
-    marginHorizontal: 12,
-  },
-  productName: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 4,
-  },
-  productPrice: {
-    fontSize: 14,
   },
   addProductButton: {
     width: 40,
@@ -298,10 +289,6 @@ const styles = StyleSheet.create({
     minWidth: 18,
     textAlign: "center",
     fontWeight: "600",
-  },
-  emptyMessage: {
-    paddingVertical: 16,
-    textAlign: "center",
   },
   addSelectedButton: {
     minHeight: 54,

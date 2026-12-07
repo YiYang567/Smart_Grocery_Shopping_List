@@ -1,3 +1,5 @@
+import type { ImageSourcePropType } from "react-native";
+
 export type ShoppingItemData = {
   id: string;
   listId: string;
@@ -6,7 +8,7 @@ export type ShoppingItemData = {
   category: string;
   unitPrice: number;
   estimatedPrice: number; // Subtotal for the entered quantity
-  image?: number;
+  image?: ImageSourcePropType;
   isPurchased: boolean;
 };
 

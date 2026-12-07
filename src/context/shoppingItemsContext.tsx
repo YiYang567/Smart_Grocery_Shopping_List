@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
+import type { ImageSourcePropType } from "react-native";
 
 import type {
   ShoppingItemData,
@@ -10,6 +11,7 @@ type ShoppingItemsContextType = {
   items: ShoppingItemData[];
   addItem: (input: ShoppingItemInput) => void;
   updateItem: (id: string, input: ShoppingItemInput) => void;
+  updateItemImage: (id: string, image: ImageSourcePropType) => void;
   deleteItem: (id: string) => void;
   togglePurchased: (id: string) => void;
 };
@@ -98,6 +100,12 @@ export function ShoppingItemsProvider({ children }: { children: ReactNode }) {
     );
   };
 
+  const updateItemImage = (id: string, image: ImageSourcePropType) => {
+    setItems((current) =>
+      current.map((item) => (item.id === id ? { ...item, image } : item)),
+    );
+  };
+
   const deleteItem = (id: string) => {
     setItems((current) => current.filter((item) => item.id !== id));
   };
@@ -116,6 +124,7 @@ export function ShoppingItemsProvider({ children }: { children: ReactNode }) {
         items,
         addItem,
         updateItem,
+        updateItemImage,
         deleteItem,
         togglePurchased,
       }}
