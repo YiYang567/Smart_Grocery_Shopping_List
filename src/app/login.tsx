@@ -10,10 +10,13 @@ import {
   View,
 } from "react-native";
 
+import AppLogo from "../components/AppLogo";
 import AuthInput from "../components/AuthInput";
 import CustomButton from "../components/CustomButton";
+import { useTheme } from "../context/themeContext";
 import { authStyles } from "../styles/authStyles";
-import AppLogo from "../components/AppLogo";
+import { useTranslation } from "react-i18next";
+import { login } from "../services/auth";
 
 export default function Login() {
   const { colors } = useTheme();
@@ -25,8 +28,14 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const isLoginDisabled =
+    email.trim().length === 0 || password.length === 0 || isLoading;
 
   const handleLogin = async () => {
+    if (isLoginDisabled) {
+      return;
+    }
+
     setMessage("");
 
     if (!email.trim() || !password) {
@@ -42,7 +51,7 @@ export default function Login() {
     try {
       setIsLoading(true);
 
-      await signIn(email.trim().toLowerCase(), password);
+      await login(email.trim().toLowerCase(), password);
 
       router.replace("/(tabs)/home");
     } catch (error) {
@@ -129,7 +138,11 @@ export default function Login() {
             <CustomButton
               title={isLoading ? "Logging in..." : "Login"}
               onPress={handleLogin}
-              style={{ backgroundColor: colors.primary }}
+              disabled={isLoginDisabled}
+              style={{
+                backgroundColor: colors.primary,
+                opacity: isLoginDisabled ? 0.65 : 1,
+              }}
               textStyle={{ color: colors.onPrimary }}
             />
 

@@ -8,6 +8,18 @@ const icon = {
     sun: {ios: "sun.max.fill", android: "light_mode", web: "light_mode" },
     moon: {ios: "moon.fill", android: "dark_mode", web: "dark_mode" },
     globe: { ios: "globe", android: "language", web: "language" },
+    home: { ios: "house.fill", android: "home", web: "home" },
+    list: { ios: "list.bullet", android: "list", web: "list" },
+    heart: { ios: "heart.fill", android: "favorite", web: "favorite" },
+    cart: { ios: "cart.fill", android: "shopping_cart", web: "shopping_cart" },
+    settings: { ios: "gearshape.fill", android: "settings", web: "settings" },
+    profile: { ios: "person.crop.circle.fill", android: "account_circle", web: "account_circle" },
+    add: { ios: "plus", android: "add", web: "add" },
+    edit: { ios: "pencil", android: "edit", web: "edit" },
+    delete: { ios: "trash", android: "delete", web: "delete" },
+    search: { ios: "magnifyingglass", android: "search", web: "search" },
+    eye: { ios: "eye.fill", android: "visibility", web: "visibility" },
+    eyeOff: { ios: "eye.slash.fill", android: "visibility_off", web: "visibility_off" },
 } satisfies Record<string, SymbolViewProps["name"]>;
 
 export type IconName = keyof typeof icon;

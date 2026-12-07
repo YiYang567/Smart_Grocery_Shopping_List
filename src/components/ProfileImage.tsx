@@ -12,12 +12,14 @@ import {
 import * as ImagePicker from "expo-image-picker";
 
 import { useTheme } from "../context/themeContext";
+import { Icon } from "./icon";
 
-interface ProfileImageProps {
+
+type ProfileImageProps ={
   imageUri?: string | null;
   initials: string;
   onImageSelected: (uri: string | null) => void | Promise<void>;
-}
+};
 
 export default function ProfileImage({
   imageUri,
@@ -125,9 +127,7 @@ export default function ProfileImage({
         )}
 
         <View style={[styles.editIcon, { backgroundColor: colors.primary }]}>
-          <Text style={[styles.editIconText, { color: colors.onPrimary }]}>
-            Edit
-          </Text>
+          <Icon name="edit" size={16} color={colors.onPrimary} />
         </View>
       </Pressable>
 

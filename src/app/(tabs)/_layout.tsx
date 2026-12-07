@@ -55,12 +55,44 @@ export default function TabLayout() {
         }}
       >
 
-    <Tabs.Screen name="index" options={{ href: null }} />
-    <Tabs.Screen name="home" options={{ title: t("navigation.home") }} />
-    <Tabs.Screen name="lists" options={{ title: t("navigation.lists") }} />
-    <Tabs.Screen name="favourites" options={{ title: t("navigation.favourites") }} />
-    <Tabs.Screen name="profile" options={{ title: t("navigation.profile") }} />
-  </Tabs>
+        <Tabs.Screen name="index" options={{ href: null }} />
+        <Tabs.Screen
+          name="home"
+          options={{
+            title: t("navigation.home"),
+            tabBarIcon: ({ color, size }) => (
+              <Icon name="home" size={size} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="lists"
+          options={{
+            title: t("navigation.lists"),
+            tabBarIcon: ({ color, size }) => (
+              <Icon name="list" size={size} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="favourites"
+          options={{
+            title: t("navigation.favourites"),
+            tabBarIcon: ({ color, size }) => (
+              <Icon name="heart" size={size} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="profile"
+          options={{
+            title: t("navigation.profile"),
+            tabBarIcon: ({ color, size }) => (
+              <Icon name="profile" size={size} color={color} />
+            ),
+          }}
+        />
+      </Tabs>
     </>
   );
 }
