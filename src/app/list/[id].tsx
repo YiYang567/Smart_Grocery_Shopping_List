@@ -5,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useShoppingItems } from "@/context/shoppingItemsContext";
 import { useState } from "react";
 import EmptyState from "../../components/EmptyState";
+import ItemCatalogPicker from "../../components/ItemCatalogPicker";
 import ListHeader from "../../components/ListHeader";
 import PriceSummary from "../../components/PriceSummary";
 import ShoppingItem from "../../components/ShoppingItem";
@@ -58,7 +59,11 @@ export default function ListDetailsScreen() {
   const handleAddItem = () => {
     router.push({
       pathname: "/add-item",
-      params: { listId: id },
+      params: {
+        listId: id,
+        title: listTitle,
+        itemCount: String(listItems.length),
+      },
     });
   };
 
@@ -105,10 +110,13 @@ export default function ListDetailsScreen() {
   const renderEmptyComponent = () => {
     if (listItems.length === 0) {
       return (
-        <EmptyState
-          title="No items yet"
-          message="Tap Add Item to add your first item."
-        />
+        <View>
+          <EmptyState
+            title="No items yet"
+            message="Tap Add Item or choose a product below to get started."
+          />
+          <ItemCatalogPicker listId={id} />
+        </View>
       );
     }
 

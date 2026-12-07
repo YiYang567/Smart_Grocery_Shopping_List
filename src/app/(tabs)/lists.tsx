@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import {
-  Modal,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -11,6 +10,7 @@ import {
   View,
 } from "react-native";
 import AppImage from "../../components/AppImage";
+import { ConfirmDialog } from "../../components/ConfirmDialog";
 import ShoppingListCard from "../../components/ShoppingListCard";
 import { useShoppingItems } from "../../context/shoppingItemsContext";
 import { useShoppingLists } from "../../context/shoppingListsContext";
@@ -110,59 +110,15 @@ const handleConfirmDelete = () => {
   />
 </View>
 
-<Modal
+<ConfirmDialog
   visible={listToDelete !== null}
-  transparent
-  animationType="fade"
-  onRequestClose={() => setListToDelete(null)}
->
-  <View style={styles.modalOverlay}>
-    <View
-      style={[
-        styles.modalCard,
-        {
-          backgroundColor: colors.card,
-          borderColor: colors.border,
-        },
-      ]}
-    >
-      <Text style={[styles.modalTitle, { color: colors.text }]}>
-        Delete shopping list?
-      </Text>
-
-      <Text style={[styles.modalMessage, { color: colors.mutedText }]}>
-        Delete "{listToDelete?.title}"? All items in this list will also
-        be deleted. This cannot be undone.
-      </Text>
-
-      <Pressable
-        accessibilityRole="button"
-        onPress={handleConfirmDelete}
-        style={[styles.modalButton, { backgroundColor: colors.danger }]}
-      >
-        <Text style={[sharedStyles.buttonText, { color: "#FFFFFF" }]}>
-          Delete List
-        </Text>
-      </Pressable>
-
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => setListToDelete(null)}
-        style={[
-          styles.modalButton,
-          {
-            borderWidth: 1,
-            borderColor: colors.border,
-          },
-        ]}
-      >
-        <Text style={[sharedStyles.buttonText, { color: colors.text }]}>
-          Keep List
-        </Text>
-      </Pressable>
-    </View>
-  </View>
-</Modal>
+  title="Delete shopping list?"
+  message={`Delete "${listToDelete?.title}"? All items in this list will also be deleted. This cannot be undone.`}
+  confirmLabel="Delete List"
+  cancelLabel="Keep List"
+  onCancel={() => setListToDelete(null)}
+  onConfirm={handleConfirmDelete}
+/>
     </ScrollView>
   );
 }
@@ -183,35 +139,5 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
 
-  modalOverlay: {
-  flex: 1,
-  backgroundColor: "rgba(0, 0, 0, 0.5)",
-  justifyContent: "center",
-  alignItems: "center",
-  padding: 24,
-},
-modalCard: {
-  width: "100%",
-  maxWidth: 400,
-  padding: 24,
-  borderRadius: 16,
-  borderWidth: 1,
-},
-modalTitle: {
-  fontSize: 20,
-  fontWeight: "bold",
-  marginBottom: 12,
-},
-modalMessage: {
-  fontSize: 16,
-  lineHeight: 24,
-  marginBottom: 12,
-},
-modalButton: {
-  alignItems: "center",
-  padding: 16,
-  borderRadius: 10,
-  marginTop: 12,
-},
 });
 

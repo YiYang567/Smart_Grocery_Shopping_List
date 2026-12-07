@@ -4,6 +4,7 @@ import type {
   ShoppingItemData,
   ShoppingItemInput,
 } from "../types/shoppingItem";
+import { ITEMS_CATALOG } from "../data/items";
 
 type ShoppingItemsContextType = {
   items: ShoppingItemData[];
@@ -17,6 +18,9 @@ const ShoppingItemsContext = createContext<ShoppingItemsContextType | null>(
   null,
 );
 
+const getCatalogImage = (id: string) =>
+  ITEMS_CATALOG.find((product) => product.id === id)?.image;
+
 const INITIAL_ITEMS: ShoppingItemData[] = [
   {
     id: "test-1",
@@ -26,6 +30,7 @@ const INITIAL_ITEMS: ShoppingItemData[] = [
     category: "Dairy",
     unitPrice: 2.99,
     estimatedPrice: 5.98,
+    image: getCatalogImage("milk"),
     isPurchased: false,
   },
   {
@@ -36,6 +41,7 @@ const INITIAL_ITEMS: ShoppingItemData[] = [
     category: "Bakery",
     unitPrice: 3.49,
     estimatedPrice: 3.49,
+    image: getCatalogImage("bread"),
     isPurchased: true,
   },
   {
@@ -46,6 +52,7 @@ const INITIAL_ITEMS: ShoppingItemData[] = [
     category: "Dairy",
     unitPrice: 2.99,
     estimatedPrice: 5.98,
+    image: getCatalogImage("milk"),
     isPurchased: false,
   },
   {
@@ -56,6 +63,7 @@ const INITIAL_ITEMS: ShoppingItemData[] = [
     category: "Bakery",
     unitPrice: 3.49,
     estimatedPrice: 3.49,
+    image: getCatalogImage("bread"),
     isPurchased: true,
   },
   {
@@ -66,6 +74,7 @@ const INITIAL_ITEMS: ShoppingItemData[] = [
     category: "Seafood",
     unitPrice: 12.5,
     estimatedPrice: 12.5,
+    image: getCatalogImage("fish"),
     isPurchased: false,
   },
 ];

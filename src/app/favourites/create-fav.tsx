@@ -12,9 +12,11 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import CustomButton from "../../components/CustomButton";
+import FavouriteCatalogPicker from "../../components/FavouriteCatalogPicker";
 import { useFavourites } from "../../context/favouritesContext";
 import { useTheme } from "../../context/themeContext";
 import type { Favourite } from "../../types/favourites";
+import { ITEMS_CATALOG } from "../../data/items";
 import { sharedStyles } from "../../styles/sharedStyles";
 
 const ITEM_CATEGORIES = [
@@ -100,6 +102,11 @@ export default function CreateFavourite() {
       return;
     }
 
+    const catalogProduct = ITEMS_CATALOG.find(
+      (item) => item.name.toLowerCase() === trimmedName.toLowerCase(),
+    );
+    const image = existingFavourite?.image ?? catalogProduct?.id;
+
     const favouriteData: Omit<Favourite, "id"> & { price: number } = {
       name: trimmedName,
       category: trimmedCategory,
@@ -108,6 +115,7 @@ export default function CreateFavourite() {
       listId: existingFavourite?.listId ?? "",
       unitprice: Number(normalizedPrice),
       isPurchased: existingFavourite?.isPurchased ?? false,
+      ...(image ? { image } : {}),
     };
 
     setIsSaving(true);
@@ -373,6 +381,8 @@ export default function CreateFavourite() {
         >
           <Text style={{ color: colors.text }}>{t("common.cancel")}</Text>
         </Pressable>
+
+        <FavouriteCatalogPicker onAdded={() => router.back()} />
       </ScrollView>
     </SafeAreaView>
   );

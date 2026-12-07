@@ -38,13 +38,31 @@ function normalizeFavourite(value: unknown): Favourite | null {
     "name" in value &&
     typeof value.name === "string" &&
     "category" in value &&
-    typeof value.category === "string" &&
-    "price" in value &&
-    typeof value.price === "number" &&
-    Number.isFinite(value.price)
+    typeof value.category === "string"
   ) {
+    const storedPrice =
+      "unitprice" in value &&
+      typeof value.unitprice === "number" &&
+      Number.isFinite(value.unitprice) &&
+      value.unitprice >= 0
+        ? value.unitprice
+        : "price" in value &&
+            typeof value.price === "number" &&
+            Number.isFinite(value.price) &&
+            value.price >= 0
+          ? value.price
+          : null;
+
+    if (storedPrice === null) {
+      return null;
+    }
+
     return {
       id: value.id,
+      listId:
+        "listId" in value && typeof value.listId === "string"
+          ? value.listId
+          : "",
       name: value.name,
       category: value.category,
       quantity:
@@ -54,10 +72,20 @@ function normalizeFavourite(value: unknown): Favourite | null {
         value.quantity > 0
           ? value.quantity
           : 1,
-      price: value.price,
+      unitprice: storedPrice,
+      price:
+        "price" in value &&
+        typeof value.price === "number" &&
+        Number.isFinite(value.price)
+          ? value.price
+          : storedPrice,
       ...("image" in value && typeof value.image === "string"
         ? { image: value.image }
         : {}),
+      isPurchased:
+        "isPurchased" in value && typeof value.isPurchased === "boolean"
+          ? value.isPurchased
+          : false,
     };
   }
 

@@ -56,7 +56,7 @@ export function ConfirmDialog({
                   styles.button,
                   { backgroundColor: colors.card, borderColor: colors.primary },
                 ]}
-                textStyle={{ color: colors.primary }}
+                textStyle={{ color: colors.text }}
               />
             </View>
             <View style={styles.action}>
@@ -67,7 +67,7 @@ export function ConfirmDialog({
                   styles.button,
                   { backgroundColor: colors.card, borderColor: colors.danger },
                 ]}
-                textStyle={{ color: colors.danger }}
+                textStyle={{ color: colors.text }}
               />
             </View>
           </View>
