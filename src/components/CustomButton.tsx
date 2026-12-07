@@ -60,6 +60,7 @@ const styles = StyleSheet.create({
     opacity: 0.8,
   },
   disabled: {
-    opacity: 0.5,
+    backgroundColor: "#81C784",
+    opacity: 0.75,
   },
 });

@@ -7,6 +7,7 @@ const fi = {
     add: "Lisää",
     close: "Sulje",
     saving: "Tallennetaan...",
+    ok: "OK",
   },
 
   navigation: {
@@ -98,6 +99,18 @@ const fi = {
     appearance: "Ulkoasu",
     lightMode: "Vaalea tila",
     darkMode: "Tumma tila",
+    notifications: "Ilmoitukset",
+    about: "Tietoja",
+    helpSupport: "Ohje ja tuki",
+    privacyPolicy: "Tietosuojakäytäntö",
+    termsOfService: "Käyttöehdot",
+    openDescription: "Kieli, ulkoasu ja muut asetukset.",
+    helpPlaceholder: "Tukitiedot lisätään tähän myöhemmin.",
+    privacyPlaceholder: "Tietosuojakäytäntö lisätään tähän myöhemmin.",
+    termsPlaceholder: "Käyttöehdot lisätään tähän myöhemmin.",
+    version: "Versio {{version}}",
+    errorTitle: "Asetukset",
+    languageChangeFailed: "Kieltä ei voitu vaihtaa.",
   },
 
   shopping: {

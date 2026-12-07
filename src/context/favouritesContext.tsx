@@ -10,6 +10,8 @@ import {
 } from "react";
 
 import type { Favourite } from "../types/favourites";
+import { getAccountStorageKey } from "../hooks/useAccountScopedStorage";
+import { useAuth } from "./authContext";
 
 type FavouriteInput = Omit<Favourite, "id">;
 type FavouriteUpdates = Partial<FavouriteInput>;
@@ -19,13 +21,15 @@ type FavouritesContextType = {
   favouriteIds: string[];
   isLoading: boolean;
   loadError: string | null;
+  saveError: string | null;
+  retryLoad: () => void;
   addFavourite: (item: FavouriteInput) => Promise<void>;
   updateFavourite: (id: string, updates: FavouriteUpdates) => Promise<void>;
   removeFavourite: (id: string) => Promise<void>;
   isFavourite: (itemId: string) => boolean;
 };
 
-const STORAGE_KEY = "@group-8/favourites";
+const LEGACY_STORAGE_KEY = "@group-8/favourites";
 
 const FavouriteContext = createContext<FavouritesContextType | null>(null);
 
@@ -93,19 +97,49 @@ function normalizeFavourite(value: unknown): Favourite | null {
 }
 
 export function FavouritesProvider({ children }: { children: ReactNode }) {
+  const { user, loading: authLoading } = useAuth();
+  const userId = user?.id ?? null;
+  const storageKey = authLoading
+    ? null
+    : getAccountStorageKey("favourites", userId);
   const [favourites, setFavourites] = useState<Favourite[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [loadFailure, setLoadFailure] = useState<{
+    key: string;
+    message: string;
+  } | null>(null);
+  const [saveFailure, setSaveFailure] = useState<{
+    key: string;
+    message: string;
+  } | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const favouritesRef = useRef<Favourite[]>([]);
+  const activeStorageKeyRef = useRef<string | null>(null);
   const mutationQueueRef = useRef<Promise<void>>(Promise.resolve());
 
   useEffect(() => {
     let isActive = true;
+    activeStorageKeyRef.current = null;
+    favouritesRef.current = [];
+    setFavourites([]);
+    setLoadedKey(null);
 
     const loadFavourites = async () => {
+      if (!storageKey) {
+        return;
+      }
+
       try {
-        const storedValue = await AsyncStorage.getItem(STORAGE_KEY);
-        const parsedValue: unknown = storedValue ? JSON.parse(storedValue) : [];
+        let storedValue = await AsyncStorage.getItem(storageKey);
+        let migratingLegacyFavourites = false;
+
+        if (storedValue === null && userId === null) {
+          storedValue = await AsyncStorage.getItem(LEGACY_STORAGE_KEY);
+          migratingLegacyFavourites = storedValue !== null;
+        }
+
+        const parsedValue: unknown =
+          storedValue === null ? [] : JSON.parse(storedValue);
 
         if (!Array.isArray(parsedValue)) {
           throw new Error("Stored favourites have an invalid format.");
@@ -119,31 +153,37 @@ export function FavouritesProvider({ children }: { children: ReactNode }) {
           (item): item is Favourite => item !== null,
         );
 
-        if (
-          storedValue &&
-          JSON.stringify(parsedValue) !== JSON.stringify(validFavourites)
-        ) {
-          await AsyncStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(validFavourites),
-          );
+        if (storedValue !== null) {
+          if (
+            migratingLegacyFavourites ||
+            JSON.stringify(parsedValue) !== JSON.stringify(validFavourites)
+          ) {
+            await AsyncStorage.setItem(
+              storageKey,
+              JSON.stringify(validFavourites),
+            );
+          }
+          if (migratingLegacyFavourites) {
+            await AsyncStorage.removeItem(LEGACY_STORAGE_KEY);
+          }
         }
 
         if (isActive) {
+          activeStorageKeyRef.current = storageKey;
           favouritesRef.current = validFavourites;
           setFavourites(validFavourites);
+          setLoadedKey(storageKey);
+          setLoadFailure(null);
         }
       } catch (error) {
         if (isActive) {
-          setLoadError(
-            error instanceof Error
-              ? `Unable to load favourites: ${error.message}`
-              : "Unable to load favourites.",
-          );
-        }
-      } finally {
-        if (isActive) {
-          setIsLoading(false);
+          setLoadFailure({
+            key: storageKey,
+            message:
+              error instanceof Error
+                ? `Unable to load favourites: ${error.message}`
+                : "Unable to load favourites.",
+          });
         }
       }
     };
@@ -153,18 +193,46 @@ export function FavouritesProvider({ children }: { children: ReactNode }) {
     return () => {
       isActive = false;
     };
-  }, []);
+  }, [storageKey, userId, loadAttempt]);
 
   const mutateFavourites = (update: (current: Favourite[]) => Favourite[]) => {
+    const storageKeyAtCall = activeStorageKeyRef.current;
+    if (!storageKeyAtCall) {
+      return Promise.reject(new Error("Favourites are still loading."));
+    }
+
     const operation = mutationQueueRef.current.then(async () => {
+      if (activeStorageKeyRef.current !== storageKeyAtCall) {
+        throw new Error("The active account changed before saving favourites.");
+      }
+
       const nextFavourites = update(favouritesRef.current);
       if (nextFavourites === favouritesRef.current) {
         return;
       }
 
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(nextFavourites));
-      favouritesRef.current = nextFavourites;
-      setFavourites(nextFavourites);
+      try {
+        await AsyncStorage.setItem(
+          storageKeyAtCall,
+          JSON.stringify(nextFavourites),
+        );
+        if (activeStorageKeyRef.current === storageKeyAtCall) {
+          favouritesRef.current = nextFavourites;
+          setFavourites(nextFavourites);
+          setSaveFailure(null);
+        }
+      } catch (error) {
+        if (activeStorageKeyRef.current === storageKeyAtCall) {
+          setSaveFailure({
+            key: storageKeyAtCall,
+            message:
+              error instanceof Error
+                ? `Unable to save favourites: ${error.message}`
+                : "Unable to save favourites.",
+          });
+        }
+        throw error;
+      }
     });
 
     mutationQueueRef.current = operation.then(
@@ -174,6 +242,13 @@ export function FavouritesProvider({ children }: { children: ReactNode }) {
 
     return operation;
   };
+
+  const isLoading =
+    authLoading || storageKey === null || loadedKey !== storageKey;
+  const loadError =
+    loadFailure?.key === storageKey ? loadFailure.message : null;
+  const saveError =
+    saveFailure?.key === storageKey ? saveFailure.message : null;
 
   const ensureLoaded = () => {
     if (isLoading) {
@@ -227,6 +302,10 @@ export function FavouritesProvider({ children }: { children: ReactNode }) {
   );
 
   const isFavourite = (itemId: string) => favouriteIds.includes(itemId);
+  const retryLoad = () => {
+    setLoadFailure(null);
+    setLoadAttempt((attempt) => attempt + 1);
+  };
 
   return (
     <FavouriteContext.Provider
@@ -235,6 +314,8 @@ export function FavouritesProvider({ children }: { children: ReactNode }) {
         favouriteIds,
         isLoading,
         loadError,
+        saveError,
+        retryLoad,
         addFavourite,
         updateFavourite,
         removeFavourite,
