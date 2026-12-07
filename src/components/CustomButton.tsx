@@ -8,6 +8,8 @@ import {
   type ViewStyle,
 } from "react-native";
 
+import { sharedStyles } from "../styles/sharedStyles";
+
 type CustomButtonProps = {
   title: string;
   onPress: () => void;
@@ -35,7 +37,9 @@ export default function CustomButton({
         style,
       ]}
     >
-      <Text style={[styles.buttonText, textStyle]}>{title}</Text>
+      <Text style={[sharedStyles.buttonText, styles.buttonText, textStyle]}>
+        {title}
+      </Text>
     </Pressable>
   );
 }
@@ -51,8 +55,6 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: "#FFFFFF",
-    fontSize: 16,
-    fontWeight: "600",
   },
   pressed: {
     opacity: 0.8,

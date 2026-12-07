@@ -5,6 +5,7 @@ export type Favourite = {
   category: string;
   quantity: number;
   unitprice: number;
+  price: number;
   image?: string;
   isPurchased: boolean;
 };

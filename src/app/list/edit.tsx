@@ -63,7 +63,8 @@ export default function EditListScreen() {
         placeholder="Enter list name"
         placeholderTextColor={colors.mutedText}
         style={[
-          styles.input,
+          sharedStyles.formInput,
+          styles.inputSpacing,
           {
             color: colors.text,
             backgroundColor: colors.card,
@@ -88,11 +89,7 @@ export default function EditListScreen() {
 }
 
 const styles = StyleSheet.create({
-  input: {
-    borderWidth: 1,
-    borderRadius: 10,
-    padding: 14,
-    fontSize: 16,
+  inputSpacing: {
     marginBottom: 20,
   },
   saveButton: {

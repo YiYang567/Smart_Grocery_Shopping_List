@@ -40,7 +40,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow Group 8 to access your photos so you can choose a profile picture.",
+          "photosPermission": "Allow Group 8 to access your photos so you can choose product images.",
+          "cameraPermission": "Allow Group 8 to use your camera to take product photos.",
           "microphonePermission": false
         }
       ]

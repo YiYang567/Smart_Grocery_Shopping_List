@@ -1,7 +1,14 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type ImageSourcePropType,
+} from "react-native";
 
 import { useTheme } from "../context/themeContext";
 import CategoryBadge from "./CategoryBadge";
+import ItemImagePicker from "./ItemImagePicker";
 
 export interface ShoppingItemProps {
   id: string;
@@ -9,8 +16,10 @@ export interface ShoppingItemProps {
   quantity: number;
   category: string;
   estimatedPrice: number;
+  image?: ImageSourcePropType;
   isPurchased: boolean;
   onTogglePurchase: (id: string) => void;
+  onImageChange: (id: string, image: ImageSourcePropType) => void;
   onPress: (id: string) => void;
 }
 
@@ -20,8 +29,10 @@ export default function ShoppingItem({
   quantity,
   category,
   estimatedPrice,
+  image,
   isPurchased,
   onTogglePurchase,
+  onImageChange,
   onPress,
 }: ShoppingItemProps) {
   const { colors } = useTheme();
@@ -56,6 +67,18 @@ export default function ShoppingItem({
           <Text style={[styles.checkmark, { color: colors.onPrimary }]}>✓</Text>
         )}
       </Pressable>
+
+      {image !== undefined ? (
+        <View style={styles.productImage}>
+          <ItemImagePicker
+            title={name}
+            image={image}
+            onImageSelected={(imageUri) =>
+              onImageChange(id, { uri: imageUri })
+            }
+          />
+        </View>
+      ) : null}
 
       {/* Tap product information to edit */}
       <Pressable
@@ -127,6 +150,9 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     alignItems: "center",
     justifyContent: "center",
+    marginRight: 12,
+  },
+  productImage: {
     marginRight: 12,
   },
   checkmark: {

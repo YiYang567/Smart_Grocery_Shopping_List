@@ -12,8 +12,10 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import ProductCatalogPicker from "../components/ItemCatalogPicker";
 import { useShoppingItems } from "../context/shoppingItemsContext";
 import { useTheme } from "../context/themeContext";
+import { ITEMS_CATALOG } from "../data/items";
 import { sharedStyles } from "../styles/sharedStyles";
 
 const ITEM_CATEGORIES = [
@@ -29,13 +31,31 @@ const ITEM_CATEGORIES = [
   { label: "Other", value: "Other", color: "#FFC107" },
 ];
 
+type RouteParam = string | string[] | undefined;
+
 export default function AddItemScreen() {
   const router = useRouter();
-  const { listId } = useLocalSearchParams<{ listId?: string }>();
+  const {
+    listId: routeListId,
+    title: routeTitle,
+    itemCount: routeItemCount,
+  } = useLocalSearchParams<{
+    listId?: RouteParam;
+    title?: RouteParam;
+    itemCount?: RouteParam;
+  }>();
+  const listId = Array.isArray(routeListId) ? routeListId[0] : routeListId;
+  const listTitle =
+    (Array.isArray(routeTitle) ? routeTitle[0] : routeTitle) || "Shopping list";
+  const itemCountValue = Number.parseInt(
+    (Array.isArray(routeItemCount) ? routeItemCount[0] : routeItemCount) || "",
+    10,
+  );
+  const itemCount = Number.isFinite(itemCountValue) ? itemCountValue : 0;
+
   const { colors } = useTheme();
   const { addItem } = useShoppingItems();
 
-  // Declare state before using it.
   const [name, setName] = useState("");
   const [quantity, setQuantity] = useState("1");
   const [category, setCategory] = useState("");
@@ -49,7 +69,6 @@ export default function AddItemScreen() {
 
   const quantityText = quantity.trim().replace(",", ".");
   const quantityValue = Number(quantityText);
-
   const validQuantity =
     /^\d+(\.\d{1,3})?$/.test(quantityText) &&
     Number.isFinite(quantityValue) &&
@@ -57,7 +76,6 @@ export default function AddItemScreen() {
 
   const priceText = unitPrice.trim().replace(",", ".");
   const unitPriceCents = Math.round(Number(priceText) * 100);
-
   const validUnitPrice =
     /^\d+(\.\d{1,2})?$/.test(priceText) &&
     Number.isSafeInteger(unitPriceCents) &&
@@ -67,7 +85,6 @@ export default function AddItemScreen() {
     validQuantity && validUnitPrice
       ? Math.round(quantityValue * unitPriceCents)
       : null;
-
   const validSubtotal =
     subtotalCents !== null && Number.isSafeInteger(subtotalCents);
 
@@ -123,6 +140,10 @@ export default function AddItemScreen() {
       return;
     }
 
+    const catalogImage = ITEMS_CATALOG.find(
+      (item) => item.name.toLowerCase() === name.trim().toLowerCase(),
+    )?.image;
+
     addItem({
       listId,
       name: name.trim(),
@@ -130,6 +151,7 @@ export default function AddItemScreen() {
       category: category.trim(),
       unitPrice: unitPriceCents / 100,
       estimatedPrice: subtotalCents / 100,
+      ...(catalogImage !== undefined ? { image: catalogImage } : {}),
     });
 
     goBack();
@@ -144,7 +166,10 @@ export default function AddItemScreen() {
   return (
     <SafeAreaView
       edges={["bottom", "left", "right"]}
-      style={[sharedStyles.itemFormContainer, { backgroundColor: colors.background }]}
+      style={[
+        sharedStyles.itemFormContainer,
+        { backgroundColor: colors.background },
+      ]}
     >
       <Stack.Screen
         options={{
@@ -164,7 +189,26 @@ export default function AddItemScreen() {
           contentContainerStyle={sharedStyles.itemFormContent}
           keyboardShouldPersistTaps="handled"
         >
-          <Text style={[sharedStyles.formLabel, { color: colors.text }]}>Item name</Text>
+          <View
+            style={[
+              styles.listCard,
+              { backgroundColor: colors.card, borderColor: colors.border },
+            ]}
+          >
+            <Text style={styles.listIcon}>🛒</Text>
+            <View>
+              <Text style={[styles.listTitle, { color: colors.text }]}>
+                {listTitle}
+              </Text>
+              <Text style={[styles.itemCount, { color: colors.mutedText }]}>
+                {itemCount} {itemCount === 1 ? "item" : "items"}
+              </Text>
+            </View>
+          </View>
+
+          <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
+            Item name
+          </Text>
           <TextInput
             accessibilityLabel="Item name"
             style={[sharedStyles.itemFormInput, inputColors]}
@@ -175,7 +219,9 @@ export default function AddItemScreen() {
             maxLength={100}
           />
 
-          <Text style={[sharedStyles.formLabel, { color: colors.text }]}>Quantity</Text>
+          <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
+            Quantity
+          </Text>
           <TextInput
             accessibilityLabel="Quantity"
             style={[sharedStyles.itemFormInput, inputColors]}
@@ -186,18 +232,16 @@ export default function AddItemScreen() {
             placeholderTextColor={colors.mutedText}
           />
 
-          {/* Category dropdown */}
           <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
             Category
           </Text>
-
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Select category"
-            accessibilityState={{
-              expanded: categoryDropdownVisible,
-            }}
-            onPress={() => setCategoryDropdownVisible(!categoryDropdownVisible)}
+            accessibilityState={{ expanded: categoryDropdownVisible }}
+            onPress={() =>
+              setCategoryDropdownVisible((visible) => !visible)
+            }
             style={({ pressed }) => [
               sharedStyles.categoryPicker,
               inputColors,
@@ -205,15 +249,14 @@ export default function AddItemScreen() {
             ]}
           >
             <View style={sharedStyles.categorySelected}>
-              {selectedCategory && (
+              {selectedCategory ? (
                 <View
                   style={[
                     sharedStyles.categoryDot,
                     { backgroundColor: selectedCategory.color },
                   ]}
                 />
-              )}
-
+              ) : null}
               <Text
                 style={[
                   sharedStyles.categoryPickerText,
@@ -229,13 +272,12 @@ export default function AddItemScreen() {
                   : "Select a category"}
               </Text>
             </View>
-
             <Text style={[sharedStyles.dropdownArrow, { color: colors.text }]}>
               {categoryDropdownVisible ? "▲" : "▼"}
             </Text>
           </Pressable>
 
-          {categoryDropdownVisible && (
+          {categoryDropdownVisible ? (
             <View
               style={[
                 sharedStyles.categoryDropdown,
@@ -270,7 +312,6 @@ export default function AddItemScreen() {
                       { backgroundColor: item.color },
                     ]}
                   />
-
                   <Text
                     style={[
                       sharedStyles.categoryOptionText,
@@ -279,23 +320,21 @@ export default function AddItemScreen() {
                   >
                     {item.label}
                   </Text>
-
-                  {category === item.value && (
+                  {category === item.value ? (
                     <Text
                       style={[sharedStyles.checkMark, { color: item.color }]}
                     >
                       ✓
                     </Text>
-                  )}
+                  ) : null}
                 </Pressable>
               ))}
             </View>
-          )}
+          ) : null}
 
           <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
             Unit price (€)
           </Text>
-
           <TextInput
             accessibilityLabel="Unit price in euros"
             style={[sharedStyles.itemFormInput, inputColors]}
@@ -309,25 +348,23 @@ export default function AddItemScreen() {
           <Text style={[sharedStyles.formLabel, { color: colors.text }]}>
             Estimated subtotal
           </Text>
-
           <Text style={[sharedStyles.itemSubtotal, { color: colors.primary }]}>
             {validSubtotal && subtotalCents !== null
               ? `€${(subtotalCents / 100).toFixed(2)}`
               : "—"}
           </Text>
-
           <Text style={[sharedStyles.itemFormHint, { color: colors.mutedText }]}>
             Unit price × quantity. Calculated automatically.
           </Text>
 
-          {error !== "" && (
+          {error ? (
             <Text
               accessibilityRole="alert"
               style={[sharedStyles.itemFormError, { color: colors.danger }]}
             >
               {error}
             </Text>
-          )}
+          ) : null}
 
           <View style={styles.buttons}>
             <Pressable
@@ -341,11 +378,12 @@ export default function AddItemScreen() {
                 },
               ]}
             >
-              <Text style={[sharedStyles.buttonText, { color: colors.onPrimary }]}>
+              <Text
+                style={[sharedStyles.buttonText, { color: colors.onPrimary }]}
+              >
                 Add Item
               </Text>
             </Pressable>
-
             <Pressable
               accessibilityRole="button"
               onPress={goBack}
@@ -363,6 +401,8 @@ export default function AddItemScreen() {
               </Text>
             </Pressable>
           </View>
+
+          <ProductCatalogPicker listId={listId} onAdded={goBack} />
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -370,6 +410,26 @@ export default function AddItemScreen() {
 }
 
 const styles = StyleSheet.create({
+  listCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 14,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderRadius: 14,
+  },
+  listIcon: {
+    fontSize: 32,
+    marginRight: 14,
+  },
+  listTitle: {
+    fontSize: 18,
+    fontWeight: "600",
+  },
+  itemCount: {
+    marginTop: 4,
+    fontSize: 14,
+  },
   buttons: {
     gap: 12,
     marginTop: 8,

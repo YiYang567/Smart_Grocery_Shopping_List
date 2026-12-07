@@ -163,7 +163,14 @@ export default function Home() {
               <CustomButton
                 title="Register"
                 onPress={() => router.push("/register")}
-                style={[styles.button, { backgroundColor: colors.card }]}
+                style={[
+                  styles.button,
+                  {
+                    backgroundColor: colors.card,
+                    borderWidth: 1,
+                    borderColor: colors.primary,
+                  },
+                ]}
                 textStyle={{ color: colors.text }}
               />
 
