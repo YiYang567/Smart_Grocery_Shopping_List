@@ -9,8 +9,15 @@ import type {
   ShoppingItemInput,
 } from "../types/shoppingItem";
 
+import { useAccountScopedStorage } from "../hooks/useAccountScopedStorage";
+
 type ShoppingItemsContextType = {
   items: ShoppingItemData[];
+  isLoading: boolean;
+  loadError: string | null;
+  saveError: string | null;
+  retryLoad: () => void;
+  retrySave: () => void;
   addItem: (input: ShoppingItemInput) => void;
   updateItem: (id: string, input: ShoppingItemInput) => void;
   updateItemImage: (id: string, image: ImageSourcePropType) => void;
@@ -83,8 +90,60 @@ const INITIAL_ITEMS: ShoppingItemData[] = [
   },
 ];
 const STORAGE_KEY = "@shopping_items";
+
+function isShoppingItem(value: unknown): value is ShoppingItemData {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+
+  return (
+    "id" in value &&
+    typeof value.id === "string" &&
+    "listId" in value &&
+    typeof value.listId === "string" &&
+    "name" in value &&
+    typeof value.name === "string" &&
+    "quantity" in value &&
+    typeof value.quantity === "number" &&
+    Number.isFinite(value.quantity) &&
+    "category" in value &&
+    typeof value.category === "string" &&
+    "unitPrice" in value &&
+    typeof value.unitPrice === "number" &&
+    Number.isFinite(value.unitPrice) &&
+    "estimatedPrice" in value &&
+    typeof value.estimatedPrice === "number" &&
+    Number.isFinite(value.estimatedPrice) &&
+    "isPurchased" in value &&
+    typeof value.isPurchased === "boolean" &&
+    (!("image" in value) ||
+      typeof value.image === "number" ||
+      (typeof value.image === "object" && value.image !== null))
+  );
+}
+
+function parseShoppingItems(value: unknown): ShoppingItemData[] {
+  if (!Array.isArray(value) || !value.every(isShoppingItem)) {
+    throw new Error("Stored shopping items have an invalid format.");
+  }
+
+  return value;
+}
+
 export function ShoppingItemsProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<ShoppingItemData[]>(INITIAL_ITEMS);
+  const {
+    value: items,
+    setValue: setItems,
+    isLoading,
+    loadError,
+    saveError,
+    retryLoad,
+    retrySave,
+  } = useAccountScopedStorage(
+    "shopping-items",
+    INITIAL_ITEMS,
+    parseShoppingItems,
+  );
 
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -160,6 +219,11 @@ export function ShoppingItemsProvider({ children }: { children: ReactNode }) {
     <ShoppingItemsContext.Provider
       value={{
         items,
+        isLoading,
+        loadError,
+        saveError,
+        retryLoad,
+        retrySave,
         addItem,
         updateItem,
         updateItemImage,

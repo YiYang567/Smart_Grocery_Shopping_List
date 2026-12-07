@@ -31,8 +31,14 @@ export default function Home() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const isLoginDisabled =
+    email.trim().length === 0 || password.length === 0 || isSubmitting;
 
   const handleLogin = async () => {
+    if (isLoginDisabled) {
+      return;
+    }
+
     const normalizedEmail = email.trim();
 
     if (!normalizedEmail || !password) {
@@ -158,8 +164,14 @@ export default function Home() {
               <CustomButton
                 title={isSubmitting ? "Signing in..." : "Login"}
                 onPress={() => void handleLogin()}
-                disabled={isSubmitting}
-                style={[styles.button, { backgroundColor: colors.primary }]}
+                disabled={isLoginDisabled}
+                style={[
+                  styles.button,
+                  {
+                    backgroundColor: colors.primary,
+                    opacity: isLoginDisabled ? 0.65 : 1,
+                  },
+                ]}
                 textStyle={{ color: colors.onPrimary }}
               />
               <CustomButton

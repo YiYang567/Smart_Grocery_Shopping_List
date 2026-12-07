@@ -29,8 +29,14 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const isLoginDisabled =
+    email.trim().length === 0 || password.length === 0 || isLoading;
 
   const handleLogin = async () => {
+    if (isLoginDisabled) {
+      return;
+    }
+
     setMessage("");
 
     if (!email.trim() || !password) {
@@ -130,7 +136,11 @@ export default function Login() {
             <CustomButton
               title={isLoading ? "Logging in..." : "Login"}
               onPress={handleLogin}
-              style={{ backgroundColor: colors.primary }}
+              disabled={isLoginDisabled}
+              style={{
+                backgroundColor: colors.primary,
+                opacity: isLoginDisabled ? 0.65 : 1,
+              }}
               textStyle={{ color: colors.onPrimary }}
             />
 

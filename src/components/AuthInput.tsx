@@ -14,11 +14,13 @@ import { sharedStyles } from "../styles/sharedStyles";
 
 type AuthInputProps = TextInputProps & {
   label: string;
+  error?: string;
   containerStyle?: StyleProp<ViewStyle>;
 };
 
 export default function AuthInput({
   label,
+  error,
   style,
   containerStyle,
   placeholderTextColor,
@@ -34,11 +36,14 @@ export default function AuthInput({
 
       <TextInput
         {...inputProps}
+        accessibilityLabel={label}
+        accessibilityHint={error ? `Error: ${error}` : undefined}
+        aria-invalid={!!error}
         style={[
           styles.input,
           {
             color: colors.text,
-            borderColor: colors.mutedText,
+            borderColor: error ? colors.danger : colors.mutedText,
           },
           style,
         ]}
@@ -46,6 +51,14 @@ export default function AuthInput({
           placeholderTextColor ?? colors.mutedText
         }
       />
+      {error ? (
+      <Text
+        accessibilityRole="alert"
+        style={[styles.errorText, { color: colors.danger }]}
+      >
+        {error}
+      </Text>
+      ) : null}
     </View>
   );
 }
@@ -61,5 +74,9 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 14,
     fontSize: 16,
+  },
+  errorText: {
+    fontSize: 13,
+    marginTop: 5,
   },
 });

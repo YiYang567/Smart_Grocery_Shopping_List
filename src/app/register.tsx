@@ -18,6 +18,44 @@ import { useAuth } from "../context/authContext";
 import { useTheme } from "../context/themeContext";
 import { authStyles } from "../styles/authStyles";
 
+type RegisterField = "name" | "email" | "password" | "confirmPassword";
+type TouchedFields = Record<RegisterField, boolean>;
+
+function getNameError(value: string) {
+  return value.trim() ? undefined : "Full name is required.";
+}
+
+function getEmailError(value: string) {
+  const email = value.trim();
+  if (!email) {
+    return "Email address is required.";
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return "Enter a valid email address.";
+  }
+  return undefined;
+}
+
+function getPasswordError(value: string) {
+  if (!value) {
+    return "Password is required.";
+  }
+  if (value.length < 6) {
+    return "Password must be at least 6 characters.";
+  }
+  return undefined;
+}
+
+function getConfirmPasswordError(value: string, password: string) {
+  if (!value) {
+    return "Please confirm your password.";
+  }
+  if (value !== password) {
+    return "Passwords do not match.";
+  }
+  return undefined;
+}
+
 export default function Register() {
   const { colors } = useTheme();
   const { register } = useAuth();
@@ -32,29 +70,49 @@ export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [touched, setTouched] = useState<TouchedFields>({
+    name: false,
+    email: false,
+    password: false,
+    confirmPassword: false,
+  });
+  const errors = {
+    name: touched.name ? getNameError(name) : undefined,
+    email: touched.email ? getEmailError(email) : undefined,
+    password: touched.password ? getPasswordError(password) : undefined,
+    confirmPassword:
+      touched.confirmPassword || confirmPassword.length > 0
+        ? getConfirmPasswordError(confirmPassword, password)
+        : undefined,
+  };
+  const isRegisterDisabled =
+    name.trim().length === 0 ||
+    email.trim().length === 0 ||
+    password.length === 0 ||
+    confirmPassword.length === 0 ||
+    isSubmitting;
 
   const handleRegister = async () => {
+    if (isRegisterDisabled) {
+      return;
+    }
+
+    setTouched({
+      name: true,
+      email: true,
+      password: true,
+      confirmPassword: true,
+    });
     setMessage("");
     const displayName = name.trim();
     const normalizedEmail = email.trim();
 
-    if (!displayName || !normalizedEmail || !password || !confirmPassword) {
-      setMessage("Please fill in all fields.");
-      return;
-    }
-
-    if (!normalizedEmail.includes("@")) {
-      setMessage("Please enter a valid email address.");
-      return;
-    }
-
-    if (password.length < 6) {
-      setMessage("Password must be at least 6 characters.");
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      setMessage("Passwords do not match.");
+    if (
+      getNameError(name) ||
+      getEmailError(email) ||
+      getPasswordError(password) ||
+      getConfirmPasswordError(confirmPassword, password)
+    ) {
       return;
     }
 
@@ -101,6 +159,10 @@ export default function Register() {
                 setName(value);
                 setMessage("");
               }}
+              onBlur={() =>
+                setTouched((current) => ({ ...current, name: true }))
+              }
+              error={errors.name}
               autoCapitalize="words"
             />
 
@@ -112,6 +174,10 @@ export default function Register() {
                 setEmail(value);
                 setMessage("");
               }}
+              onBlur={() =>
+                setTouched((current) => ({ ...current, email: true }))
+              }
+              error={errors.email}
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
@@ -126,6 +192,10 @@ export default function Register() {
                   setPassword(value);
                   setMessage("");
                 }}
+                onBlur={() =>
+                  setTouched((current) => ({ ...current, password: true }))
+                }
+                error={errors.password}
                 secureTextEntry={!showPassword}
                 autoCapitalize="none"
                 containerStyle={styles.passwordInputContainer}
@@ -149,6 +219,13 @@ export default function Register() {
                 setConfirmPassword(value);
                 setMessage("");
               }}
+              onBlur={() =>
+                setTouched((current) => ({
+                  ...current,
+                  confirmPassword: true,
+                }))
+              }
+              error={errors.confirmPassword}
               secureTextEntry={!showPassword}
               autoCapitalize="none"
             />
@@ -156,8 +233,11 @@ export default function Register() {
             <CustomButton
               title={isSubmitting ? "Creating account..." : "Register"}
               onPress={() => void handleRegister()}
-              disabled={isSubmitting}
-              style={{ backgroundColor: colors.primary }}
+              disabled={isRegisterDisabled}
+              style={{
+                backgroundColor: colors.primary,
+                opacity: isRegisterDisabled ? 0.65 : 1,
+              }}
               textStyle={{ color: colors.onPrimary }}
             />
 
