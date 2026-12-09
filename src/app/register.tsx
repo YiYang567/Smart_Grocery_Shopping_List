@@ -261,7 +261,7 @@ export default function Register() {
 
             <View style={styles.imageContainer}>
               <AppImage
-                source={require("../../assets/images/register-image.jpeg")}
+                source={require("../../assets/images/register-image.png")}
                 width={registerImageWidth}
                 height={registerImageWidth * 0.56}
                 resizeMode="cover"

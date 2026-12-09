@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   KeyboardAvoidingView,
@@ -11,9 +11,9 @@ import {
   View,
 } from "react-native";
 
-import AuthInput from "../../components/AuthInput";
 import AppImage from "../../components/AppImage";
 import AppLogo from "../../components/AppLogo";
+import AuthInput from "../../components/AuthInput";
 import CustomButton from "../../components/CustomButton";
 import { useAuth } from "../../context/authContext";
 import { useTheme } from "../../context/themeContext";
@@ -105,7 +105,7 @@ export default function Home() {
 
           <View style={styles.imageContainer}>
             <AppImage
-              source={require("../../../assets/images/home-page.jpeg")}
+              source={require("../../../assets/images/home-page.png")}
               width={homeImageWidth}
               height={homeImageWidth * 0.56}
               resizeMode="cover"

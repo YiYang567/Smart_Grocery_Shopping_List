@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Pressable,
@@ -103,7 +103,7 @@ const handleConfirmDelete = () => {
 
 <View style={styles.imageContainer}>
   <AppImage
-    source={require("../../../assets/images/list-page-image.jpeg")}
+    source={require("../../../assets/images/list-page-image.png")}
     width={listImageWidth}
     height={listImageWidth * 0.56}
     resizeMode="cover"
