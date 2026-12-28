@@ -1,12 +1,12 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { ImageSourcePropType } from "react-native";
 
+import { ITEMS_CATALOG } from "../data/items";
+import { useAccountScopedStorage } from "../hooks/useAccountScopedStorage";
 import type {
   ShoppingItemData,
   ShoppingItemInput,
 } from "../types/shoppingItem";
-import { ITEMS_CATALOG } from "../data/items";
-import { useAccountScopedStorage } from "../hooks/useAccountScopedStorage";
 
 type ShoppingItemsContextType = {
   items: ShoppingItemData[];
